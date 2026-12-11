@@ -78,8 +78,7 @@ export const englishResumeContent: ResumeContent = {
     articleTypeLabel: "Blog Article",
     blogCta: "Visit My Blog",
     dateLocale: "en-US",
-    description:
-      "Notes and technical insights from my software development journey. Articles are published in Traditional Chinese.",
+    description: "Notes on code, learning and life. Articles are written in Traditional Chinese.",
     featuredHeading: "⭐ Featured Articles",
     heading: "Articles",
     latestHeading: "📰 Recent Articles",

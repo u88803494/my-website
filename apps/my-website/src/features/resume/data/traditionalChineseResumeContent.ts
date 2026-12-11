@@ -68,7 +68,7 @@ export const traditionalChineseResumeContent: ResumeContent = {
     articleTypeLabel: "Blog 文章",
     blogCta: "前往我的部落格",
     dateLocale: "zh-TW",
-    description: "分享我在軟體開發路上的學習心得與技術見解，記錄成長的每一步",
+    description: "寫程式、學習與生活的筆記，記錄成長的每一步。",
     featuredHeading: "⭐ 精選文章",
     heading: "文章 Articles",
     latestHeading: "📰 近期文章",
