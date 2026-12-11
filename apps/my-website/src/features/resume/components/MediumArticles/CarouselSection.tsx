@@ -1,18 +1,19 @@
 "use client";
 
-import { type Article } from "@packages/shared/types";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import React from "react";
+
+import type { ResumeArticle } from "@/lib/content/resume-articles";
 
 import type { MediumArticlesContent } from "../../types/resumeContent.types";
 import ArticleCard from "./ArticleCard";
 
 interface CarouselSectionProps {
-  articles: Article[];
+  articles: ResumeArticle[];
   content: MediumArticlesContent;
   currentSlide: number;
-  getCurrentSlideItems: () => Article[];
+  getCurrentSlideItems: () => ResumeArticle[];
   goToSlide: (index: number) => void;
   isPlaying: boolean;
   itemsPerSlide: number;
@@ -102,7 +103,7 @@ const CarouselSection: React.FC<CarouselSectionProps> = ({
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
                 initial={{ opacity: 0, y: 20 }}
-                key={article.title + currentSlide + idx}
+                key={article.href}
                 transition={{
                   delay: idx * 0.1,
                   duration: 0.4,

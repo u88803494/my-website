@@ -43,12 +43,12 @@ export interface FeaturedProjectsContent {
 
 export interface MediumArticlesContent {
   articleTypeLabel: string;
+  blogCta: string;
   dateLocale: "en-US" | "zh-TW";
   description: string;
   featuredHeading: string;
   heading: string;
   latestHeading: string;
-  mediumCta: string;
   mobileHeadingLines: [string, string];
   nextLabel: string;
   pauseLabel: string;

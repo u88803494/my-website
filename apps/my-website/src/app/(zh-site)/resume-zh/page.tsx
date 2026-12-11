@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import PersonJsonLd from "@/components/shared/PersonJsonLd";
 import ResumeFeature, { traditionalChineseResumeContent } from "@/features/resume";
+import { getAllPosts } from "@/lib/content/posts";
+import { buildResumeArticles } from "@/lib/content/resume-articles";
 
 const description = "Henry Lee 的繁體中文履歷，展示前端、AI 與全端 Web 開發經驗、專案作品、專業技能與技術文章。";
 const title = "Henry Lee - 資深軟體工程師繁中履歷";
@@ -38,7 +40,7 @@ const TraditionalChineseResumePage: React.FC = () => {
   return (
     <>
       <PersonJsonLd jobTitle="資深軟體工程師" url="https://henryleelab.com/resume-zh" />
-      <ResumeFeature content={traditionalChineseResumeContent} />
+      <ResumeFeature articles={buildResumeArticles(getAllPosts())} content={traditionalChineseResumeContent} />
     </>
   );
 };

@@ -39,6 +39,13 @@ describe("resume content contracts", () => {
     }
   });
 
+  it("points the articles section at the in-site blog, with no Medium wording", () => {
+    for (const content of [englishResumeContent, traditionalChineseResumeContent]) {
+      expect(JSON.stringify(content.mediumArticles)).not.toMatch(/medium/i);
+      expect(content.mediumArticles.blogCta.trim()).not.toBe("");
+    }
+  });
+
   it("keeps skill category identities aligned", () => {
     expect(englishResumeContent.skills.categories.map(({ id }) => id)).toEqual(
       traditionalChineseResumeContent.skills.categories.map(({ id }) => id),

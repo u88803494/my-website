@@ -1,11 +1,11 @@
-import { type Article } from "@packages/shared/types";
+import type { ResumeArticle } from "@/lib/content/resume-articles";
 
 /**
  * useCarousel hook 的選項
  */
 export interface UseCarouselProps {
   autoplayInterval?: number;
-  items: Article[];
+  items: ResumeArticle[];
 }
 
 /**
@@ -13,7 +13,7 @@ export interface UseCarouselProps {
  */
 export interface UseCarouselReturn {
   currentSlide: number;
-  getCurrentSlideItems: () => Article[];
+  getCurrentSlideItems: () => ResumeArticle[];
   goToSlide: (index: number) => void;
   isPlaying: boolean;
   itemsPerSlide: number;
