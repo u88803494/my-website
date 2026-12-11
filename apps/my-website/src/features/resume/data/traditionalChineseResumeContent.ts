@@ -71,7 +71,7 @@ export const traditionalChineseResumeContent: ResumeContent = {
     description: "分享我在軟體開發路上的學習心得與技術見解，記錄成長的每一步",
     featuredHeading: "⭐ 精選文章",
     heading: "文章 Articles",
-    latestHeading: "📰 最新文章",
+    latestHeading: "📰 近期文章",
     mobileHeadingLines: ["文章", "Articles"],
     nextLabel: "下一頁",
     pauseLabel: "暫停",

@@ -82,7 +82,7 @@ export const englishResumeContent: ResumeContent = {
       "Notes and technical insights from my software development journey. Articles are published in Traditional Chinese.",
     featuredHeading: "⭐ Featured Articles",
     heading: "Articles",
-    latestHeading: "📰 Latest Articles",
+    latestHeading: "📰 Recent Articles",
     mobileHeadingLines: ["Blog", "Articles"],
     nextLabel: "Next slide",
     pauseLabel: "Pause carousel",

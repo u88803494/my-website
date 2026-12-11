@@ -87,7 +87,11 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, content }) => {
         {/* Read Button */}
         <div className="mt-auto">
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link className="btn btn-outline btn-sm flex w-full items-center gap-2" href={article.href}>
+            <Link
+              aria-label={`${content.readArticleLabel}: ${article.title}`}
+              className="btn btn-outline btn-sm flex w-full items-center gap-2"
+              href={article.href}
+            >
               <ArrowRight className="h-4 w-4" />
               {content.readArticleLabel}
             </Link>
