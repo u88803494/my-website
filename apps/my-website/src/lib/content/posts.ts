@@ -11,6 +11,8 @@ import { posts as allPostsData } from "@velite/index.js";
 import { formatDateISO8601, formatDateLocalized, formatDateSimple } from "@/lib/date-formatting";
 import type { Post } from "#site/content";
 
+import { getPostPath } from "./post-path";
+
 /**
  * Returns all posts, sorted by date descending. Drafts are included in
  * development only, and always sort below published posts.
@@ -77,19 +79,8 @@ export function getAdjacentPosts(slug: string): { prev: Post | null; next: Post 
 
 const SITE_URL = "https://henryleelab.com";
 
-/**
- * The canonical path for a post, e.g. "/blog/前端中階-gulp".
- *
- * Every caller that needs a link to a post — <Link href>, canonical,
- * JSON-LD's @id, sitemap — must encode a CJK slug identically, or Google sees
- * two different URLs for the same page and a plain <Link> silently relies on
- * the browser to encode it for you. Centralizing here means a slug only gets
- * encoded once, in one place, rather than at each of those call sites
- * separately (three of which previously did, and two of which didn't).
- */
-export function getPostPath(post: Pick<Post, "slug">): string {
-  return `/blog/${encodeURIComponent(post.slug)}`;
-}
+// Re-exported so existing callers keep importing from "@/lib/content/posts".
+export { getPostPath };
 
 /** The absolute canonical URL for a post. */
 export function getPostUrl(post: Pick<Post, "slug">): string {
