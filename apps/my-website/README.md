@@ -14,11 +14,11 @@
 
 _展示網站首頁的 Hero Section，包含個人介紹、技術背景描述、關鍵成就數據以及行動按鈕_
 
-### 📝 Medium 文章展示區域
+### 📝 文章展示區域
 
-![Medium Articles Section](./public/images/screenshots/resume-article-section.png)
+![Articles Section](./public/images/screenshots/resume-article-section.png)
 
-_展示 Medium 文章自動化系統的完整佈局：「最新文章」固定展示最新兩篇，「更多文章」輪播展示其餘文章，包含自動播放控制、指示器和優雅的動畫效果_
+_展示履歷頁的文章區塊：「近期文章」展示手動挑選的兩篇，「精選文章」以輪播展示代表作，文章都連到站內部落格（截圖為改版前的畫面）_
 
 ## ✨ 主要功能
 

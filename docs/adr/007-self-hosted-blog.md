@@ -220,6 +220,12 @@ ai_context: |
 
 **與原提案的調整**：Phase 2 的內容遷移改為使用 Medium 官方「Download your information」匯出功能取得所有文章的本地 HTML，而非透過 `cheerio`/`jsdom`/`axios` 對抗未公開 GraphQL endpoint 的爬蟲手法。既有的 `scripts/batch-parse-articles.ts` 改寫為讀取本地匯出檔案而非呼叫 API，其餘 schema／驗收標準不變。
 
+**實作後的偏差（2026-12 上線後補記，上方決策與後果的原文不改）**
+
+- **slug**：沿用既有的中文 slug，沒有改成英文 kebab-case（對照「後果」中的 slug 命名轉換）。網址保持穩定，Medium canonical 已依此網址全數設定完成。
+- **圖片**：上線時仍使用 Medium CDN，沒有下載至 `public/images/blog/`（對照「決策」與方案表中的圖片欄位），自主託管另案追蹤於 [#124](https://github.com/u88803494/my-website/issues/124)。
+- **Phase issue 編號**：實際的 phase issue 為 #113（Phase 1：Velite 與 SSG）、#117（Phase 2：UI）、#114（Phase 3：Medium 匯出轉 MDX）、#115（Phase 4：收斂與驗收），與上方列出的編號不同。
+
 **相依性**
 
 - 本 ADR 需先轉為「已接受」狀態（本次更新已完成）
