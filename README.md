@@ -22,7 +22,7 @@ _展示網站首頁的 Hero Section，包含個人介紹、技術背景描述、
 
 ![Articles Section](./apps/my-website/public/images/screenshots/resume-article-section.png)
 
-_展示履歷頁的文章區塊：「近期文章」展示手動挑選的兩篇，「精選文章」以輪播展示代表作，文章都連到站內部落格（截圖為改版前的畫面）_
+_展示履歷頁的文章區塊：「近期文章」展示手動挑選的兩篇，「精選文章」以輪播展示代表作，文章都連到站內部落格_
 
 ## ✨ 主要功能
 
