@@ -1840,7 +1840,7 @@ graph TD
 
 | 功能          | 共用套件        | API Routes              | 外部 APIs | React Query        |
 | ------------- | --------------- | ----------------------- | --------- | ------------------ |
-| Resume        | ✅ articleData  | ❌                      | ❌        | ❌                 |
+| Resume        | ✅ types、utils | ❌                      | ❌        | ❌                 |
 | Blog          | ✅ types、utils | ✅ /api/medium-articles | ✅ Medium | ✅ Infinite query  |
 | AI Dictionary | ✅ types        | ✅ /api/define          | ✅ Gemini | ✅ Mutation        |
 | AI Analyzer   | ✅ types        | ✅ /api/ai-analyzer     | ✅ Gemini | ✅ Mutation        |

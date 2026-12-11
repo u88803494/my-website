@@ -49,9 +49,9 @@ ADRs 是不可變的歷史記錄。一旦撰寫完成，就不應該更改（除
   - 狀態：提議中
   - 日期：（待定）
 
-- **[007 - 自建 Blog 內容系統](./007-self-hosted-blog.md)** 📋
+- **[007 - 自建 Blog 內容系統](./007-self-hosted-blog.md)** ✅
   - 決策：採用 MDX in git + Velite 自建 blog，Medium 轉為 canonical 指回自家站的導流渠道
-  - 狀態：提議中
+  - 狀態：已接受
   - 日期：2026-08-26
 
 ### 已取代決策

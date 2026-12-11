@@ -1,13 +1,14 @@
 "use client";
 
-import { type Article } from "@packages/shared/types";
 import { motion } from "framer-motion";
+
+import type { ResumeArticle } from "@/lib/content/resume-articles";
 
 import type { MediumArticlesContent } from "../../types/resumeContent.types";
 import ArticleCard from "./ArticleCard";
 
 interface FeaturedSectionProps {
-  articles: Article[];
+  articles: ResumeArticle[];
   content: MediumArticlesContent;
 }
 
@@ -30,7 +31,7 @@ const FeaturedSection: React.FC<FeaturedSectionProps> = ({ articles, content }) 
         {articles.map((article, idx) => (
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            key={article.title + idx}
+            key={article.href}
             transition={{
               delay: idx * 0.1,
               duration: 0.5,

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import PersonJsonLd from "@/components/shared/PersonJsonLd";
 import ResumeFeature, { englishResumeContent } from "@/features/resume";
+import { getAllPosts } from "@/lib/content/posts";
+import { buildResumeArticles } from "@/lib/content/resume-articles";
 
 const description =
   "Senior Software Engineer Henry Lee's resume, featuring frontend architecture, AI-native products, full-stack engineering, and professional experience.";
@@ -39,7 +41,7 @@ const HomePage: React.FC = () => {
   return (
     <>
       <PersonJsonLd jobTitle="Senior Software Engineer" url="https://henryleelab.com/" />
-      <ResumeFeature content={englishResumeContent} />
+      <ResumeFeature articles={buildResumeArticles(getAllPosts())} content={englishResumeContent} />
     </>
   );
 };

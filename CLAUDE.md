@@ -96,24 +96,21 @@ Located in `/apps/my-website/src/app/api/`:
 - **`/api/medium-articles` (GET)** - Fetch Medium articles
   - Returns cached article data
 
-### Medium Article Automation
+### Blog Articles and the Legacy Medium Sync
 
-The site automatically syncs and displays Medium articles.
+**Current**: the blog reads MDX files in `apps/my-website/content/blog/` through Velite (`/blog`, `/blog/[slug]`). The resume page's article section links to `/blog/<slug>`; its featured and latest lists are hand-picked slug lists in `apps/my-website/src/lib/content/resume-articles.ts` (a slug with no published post fails the build).
 
-**Article Data Flow:**
+**Legacy** (still in the repo, no longer used by the resume page or the blog): the Medium sync scripts, `/api/medium-articles`, and the auto-generated `@packages/shared/data/articleData.ts` / `latestArticles.ts`. Only the old `/medium-blog` page still reads from Medium.
+
+**Legacy data flow:**
 
 1. **Source**: `article-urls.json` (list of Medium URLs)
 2. **Scripts**:
    - `sync-latest-articles.ts` - Fetches latest 2 articles
    - `batch-parse-articles.ts` - Parses full article content
 3. **Output**: `@packages/shared/data/articleData.ts` (auto-generated, don't edit manually)
-4. **Display**: Used by `blog` and `resume` features
 
-**When to Run Sync:**
-
-- **Before builds**: Automatically runs via `pnpm build`
-- **After adding new articles**: Run `pnpm sync:all-articles` manually
-- **Development**: Articles are cached, no need to sync frequently
+**When to run the sync:** `pnpm build` does not run it anymore (it runs `content:build` for Velite). Run `pnpm sync:all-articles` manually only if you still need the legacy data.
 
 ### Subagents Usage
 
@@ -215,7 +212,7 @@ The site is deployed on **Vercel**.
 
 **Build Process:**
 
-1. `pnpm build` runs `sync:all-articles` first
+1. `pnpm build` runs `content:build` (Velite) first
 2. Next.js build generates `.next/` directory
 3. Turborepo caches build outputs
 

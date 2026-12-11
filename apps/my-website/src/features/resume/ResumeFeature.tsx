@@ -1,5 +1,7 @@
 "use client";
 
+import type { ResumeArticles } from "@/lib/content/resume-articles";
+
 import Contact from "./components/Contact";
 import Education from "./components/Education";
 import FeaturedProjects from "./components/FeaturedProjects";
@@ -10,10 +12,11 @@ import WorkExperience from "./components/WorkExperience";
 import type { ResumeContent } from "./types/resumeContent.types";
 
 interface ResumeFeatureProps {
+  articles: ResumeArticles;
   content: ResumeContent;
 }
 
-const ResumeFeature: React.FC<ResumeFeatureProps> = ({ content }) => {
+const ResumeFeature: React.FC<ResumeFeatureProps> = ({ articles, content }) => {
   return (
     <main>
       <HeroSection
@@ -28,7 +31,12 @@ const ResumeFeature: React.FC<ResumeFeatureProps> = ({ content }) => {
         content={content.featuredProjects}
         sectionId="featured-projects"
       />
-      <MediumArticles backgroundClass="bg-base-200" content={content.mediumArticles} sectionId="medium-articles" />
+      <MediumArticles
+        articles={articles}
+        backgroundClass="bg-base-200"
+        content={content.mediumArticles}
+        sectionId="medium-articles"
+      />
       <Skills backgroundClass="bg-base-100" content={content.skills} sectionId="skills" />
       <Education backgroundClass="bg-base-200/30" content={content.education} sectionId="education" />
       <Contact

@@ -1,11 +1,11 @@
 "use client";
 
-import { SOCIAL_LINKS } from "@packages/shared/constants";
-import { articleList as articles } from "@packages/shared/data";
-import { latestArticles } from "@packages/shared/data";
 import { cn } from "@packages/shared/utils";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import React from "react";
+
+import type { ResumeArticles } from "@/lib/content/resume-articles";
 
 import type { MediumArticlesContent } from "../../types/resumeContent.types";
 import CarouselSection from "./CarouselSection";
@@ -14,16 +14,17 @@ import SectionHeader from "./SectionHeader";
 import { useCarousel } from "./useCarousel";
 
 interface MediumArticlesProps {
+  articles: ResumeArticles;
   backgroundClass: string;
   content: MediumArticlesContent;
   sectionId: string;
 }
 
-const MediumArticles: React.FC<MediumArticlesProps> = ({ backgroundClass, content, sectionId }) => {
+const MediumArticles: React.FC<MediumArticlesProps> = ({ articles, backgroundClass, content, sectionId }) => {
   // 使用輪播 hook 處理精選文章
   const carousel = useCarousel({
     autoplayInterval: 4000,
-    items: articles, // 使用全部文章
+    items: articles.featured,
   });
 
   return (
@@ -32,12 +33,12 @@ const MediumArticles: React.FC<MediumArticlesProps> = ({ backgroundClass, conten
         <SectionHeader content={content} />
 
         {/* 最新文章區塊 */}
-        <FeaturedSection articles={latestArticles} content={content} />
+        <FeaturedSection articles={articles.latest} content={content} />
 
         {/* 精選文章區塊 */}
-        <CarouselSection articles={articles} content={content} {...carousel} />
+        <CarouselSection articles={articles.featured} content={content} {...carousel} />
 
-        {/* 前往 Medium 文章頁面 */}
+        {/* 前往站內部落格 */}
         <motion.div
           className="mt-12 text-center"
           initial={{ opacity: 0 }}
@@ -45,16 +46,11 @@ const MediumArticles: React.FC<MediumArticlesProps> = ({ backgroundClass, conten
           viewport={{ once: true }}
           whileInView={{ opacity: 1 }}
         >
-          <motion.a
-            className={cn("btn btn-primary btn-lg", "shadow-lg transition-all hover:shadow-xl")}
-            href={SOCIAL_LINKS.MEDIUM}
-            rel="noopener noreferrer"
-            target="_blank"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            {content.mediumCta}
-          </motion.a>
+          <motion.div className="inline-block" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link className={cn("btn btn-primary btn-lg", "shadow-lg transition-all hover:shadow-xl")} href="/blog">
+              {content.blogCta}
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>
