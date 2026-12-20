@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { AIChatFeature } from "@/features/ai-chat";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://henryleelab.com/ai-chat",
+  },
   description: "與多種 AI 模型對話，支援 Gemini、Llama、Mistral 等多種模型切換",
   title: "AI Chat - Henry Lee",
 };

@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import TimeTrackerFeature from "@/features/time-tracker";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://henryleelab.com/time-tracker",
+  },
   description:
     "使用時間追蹤器記錄讀書、工作、品格等活動時間，自動計算統計資料，提升時間管理效率。支援 24 小時制輸入、週統計和本地儲存。",
   keywords: ["時間追蹤", "時間管理", "效率工具", "讀書記錄", "工作時間", "統計分析"],
