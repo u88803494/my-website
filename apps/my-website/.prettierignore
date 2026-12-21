@@ -24,3 +24,7 @@ content/blog/
 # test itself never wrote, causing the next test run to report a mismatch
 # against content the converter never actually produced.
 scripts/medium-to-mdx/__tests__/__snapshots__/
+
+# Converter test fixtures: raw Medium HTML used as test input. Reformatting
+# changes the whitespace and line breaks the tests exist to exercise.
+scripts/medium-to-mdx/__tests__/fixtures/

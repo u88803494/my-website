@@ -24,6 +24,13 @@ apps/my-website/content/blog/
 # against content the converter never actually produced.
 apps/my-website/scripts/medium-to-mdx/__tests__/__snapshots__/
 
+# Converter test fixtures (apps/my-website/scripts/medium-to-mdx/__tests__).
+# These are raw Medium HTML fed to the converter as test input. Reformatting
+# changes the whitespace and line breaks the tests exist to exercise (hard
+# breaks, backticks inside code), so the input would no longer be what Medium
+# actually produced.
+apps/my-website/scripts/medium-to-mdx/__tests__/fixtures/
+
 # Auto-generated
 apps/my-website/.velite/
 CONVERSION_CHECKLIST.md
