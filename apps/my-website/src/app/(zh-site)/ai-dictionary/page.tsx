@@ -2,6 +2,9 @@ import { AIDictionaryFeature } from "@packages/ai-dictionary";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://henryleelab.com/ai-dictionary",
+  },
   description: "運用人工智慧，以繁體中文理解中英文詞彙的常見意思與字源",
   title: "AI 中英字源字典 - Henry Lee",
 };

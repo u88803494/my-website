@@ -5,6 +5,9 @@ import { DEFAULT_OG_IMAGE_URL } from "@/components/shared/rootMetadata";
 import { getAllPosts, toPostSummary } from "@/lib/content/posts";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://henryleelab.com/blog",
+  },
   title: "部落格 - Henry Lee",
   description: "軟體工程、AI 應用與職涯成長的觀察與紀錄",
   openGraph: {

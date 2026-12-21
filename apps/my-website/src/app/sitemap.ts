@@ -41,12 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    {
-      url: `${BASE_URL}/projects`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    // /projects is a placeholder (noindex) and stays out of the sitemap until it has real content.
     {
       url: `${BASE_URL}/ai-dictionary`,
       lastModified: new Date(),

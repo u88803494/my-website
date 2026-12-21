@@ -65,6 +65,7 @@ Diataxis framework 根據使用者需求將文件分為四種類型：
 - [API Reference](./reference/api/) - REST API 規格
 - [Commitlint Rules](./reference/commitlint-rules.md) - Commit 訊息規則
 - [Git Hooks](./reference/git-hooks.md) - Git hooks 設定
+- [Vercel Settings](./reference/vercel-settings.md) - 只存在於 Vercel 控制台的設定（網域、轉址）
 - [Facebook 租屋社團清單](./reference/rental-finder/facebook-groups.md) - 18 個台北租屋社團
 - Environment Variables - 所有環境變數 _(規劃中)_
 - CLI Commands - 可用指令 _(規劃中)_
