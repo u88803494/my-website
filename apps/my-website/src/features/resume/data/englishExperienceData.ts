@@ -123,40 +123,51 @@ export const englishExperiences: Experience[] = [
     ...eucareExperience,
     company: "EUCARE Co., Ltd.",
     role: "Frontend Engineer",
-    techStackGroups: [
-      { items: eucareExperience.techStackGroups?.[0]?.items ?? [], label: "Frontend" },
-      { items: eucareExperience.techStackGroups?.[1]?.items ?? [], label: "Tools" },
-    ],
-    achievements: [
+    techStackGroups: translateTechStack(eucareExperience.techStackGroups, ["Frontend", "Tools"]),
+    achievementGroups: [
       {
-        title: "Telemedicine Platform Design and Development",
-        description:
-          "Led the planning and development of doctor, patient (LINE Mini App), and administrative interfaces for a telemedicine platform in a monorepo architecture.",
-      },
-      {
-        title: "Video Consultation and Integration",
-        description:
-          "Integrated the Twilio SDK and simplified its implementation to deliver video consultations and screen sharing for remote care.",
-      },
-      {
-        title: "Cost and Workflow Optimization",
-        description:
-          "Introduced a development approach that reduced costs by 50% and improved UI, UX, and developer experience, increasing development convenience by 60%.",
-      },
-      {
-        title: "Data Flow and Type Safety",
-        description:
-          "Improved frontend-backend data flow and strengthened type safety with TypeScript, increasing delivery efficiency and maintainability.",
-      },
-      {
-        title: "Product Upgrade and Refactoring",
-        description:
-          "Upgraded the company's React product line and refactored 99% of the codebase, improving product stability and developer experience.",
-      },
-      {
-        title: "AI-Assisted Development Adoption",
-        description:
-          "Pioneered AI-assisted development tools within the team, improving implementation speed and code quality while preparing for later AI product work.",
+        achievements: [
+          {
+            title: "Web Frontend Architecture",
+            description:
+              "Led the web architecture of the new telemedicine platform within a full-stack Nx monorepo and built its first web app; the admin, pharmacy, and other web apps all followed this architecture.",
+          },
+          {
+            title: "Multi-App Development",
+            description:
+              "Owned both the legacy and new doctor-facing apps and took over the legacy admin portal. Was responsible for the overall structure of the web apps, fixed and refactored code across them, and helped debug the patient mobile app.",
+          },
+          {
+            title: "Patient LINE Mini App",
+            description:
+              "Built the booking, department and time slot selection, consultation, and video flows, with LINE LIFF login.",
+          },
+          {
+            title: "Video Consultations",
+            description:
+              "Studied the Twilio SDK and redesigned the integration to deliver video calls, screen sharing, and full-screen switching.",
+          },
+          {
+            title: "Product Design",
+            description:
+              "Proposed a floating video window so doctors could write prescriptions on the same page, removing the need for a separate video page and saving an estimated 50% of that feature's development cost.",
+          },
+          {
+            title: "Shared Frontend Foundation",
+            description:
+              "Split login, private routes, global state, and layouts into libraries shared across web apps, creating about 60 frontend libraries during my time there, and proposed reusing backend DTOs as shared types.",
+          },
+          {
+            title: "Technology Upgrade",
+            description:
+              "Upgraded the legacy doctor app to React 18 to deal with white-screen flashes, and added Airbnb ESLint rules, Prettier, and Husky. Fixed about 300-500 errors in three days and refactored several core components. The changes covered almost the whole project.",
+          },
+          {
+            title: "AI-Assisted Development",
+            description:
+              "Started using ChatGPT in early 2023 to research technical problems, fix TypeScript type errors, and refactor code.",
+          },
+        ],
       },
     ],
   },

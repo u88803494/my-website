@@ -86,48 +86,64 @@ const experiences: Experience[] = [
     techStackGroups: [],
   },
   {
-    achievements: [
+    achievementGroups: [
       {
-        description: (
-          <>
-            主導視訊看診系統 Web 介面的開發與規劃，包括醫生端、病人端(LINE Mini)、與行政端，採用 Mono Repo
-            架構整合多專案。
-          </>
-        ),
-        title: "協同設計與開發遠距看診系統",
-      },
-      {
-        description: (
-          <>成功部署 Twilio SDK，克服技術整合難題，簡化串接流程，實現視訊看診與螢幕分享功能，滿足醫患遠距看診需求。</>
-        ),
-        title: "視訊功能實現與流程簡化",
-      },
-      {
-        description: (
-          <>
-            提出創新開發方式，將開發成本降低 <strong>50%</strong>，並改進 UI/UX/DX 設計，顯著提升開發便利性{" "}
-            <strong>60%</strong>。
-          </>
-        ),
-        title: "成本與效能優化",
-      },
-      {
-        description: (
-          <>改進前後端數據流邏輯，透過 TypeScript 增強同步性與程式碼可讀性，顯著提升開發效率與程式碼維護性。</>
-        ),
-        title: "技術升級與數據流優化",
-      },
-      {
-        description: (
-          <>
-            完成公司 React 產品線升級至最新版本，重構程式碼 <strong>99%</strong>，全面提升產品穩定性與開發體驗(DX)。
-          </>
-        ),
-        title: "全面升級與專案重構",
-      },
-      {
-        description: <>率先在團隊導入 AI 輔助開發工具，提升程式碼撰寫效率與品質，為後續 AI 應用開發奠定基礎。</>,
-        title: "AI 輔助開發導入",
+        achievements: [
+          {
+            description: (
+              <>
+                在前後端共用的 Nx Monorepo 中主導新版遠距看診平台的 Web 架構，建立第一個 Web 專案，行政後台、藥局端等
+                Web 專案都沿用這套架構
+              </>
+            ),
+            title: "Web 前端架構",
+          },
+          {
+            description: (
+              <>
+                主責新舊版醫生端並接手舊版行政後台；負責各 Web 端的整體結構，持續修正與重構其他端的程式碼，也協助病人端
+                App 除錯
+              </>
+            ),
+            title: "多端開發",
+          },
+          {
+            description: <>完成掛號、選科別與時段、看診與視訊流程，並整合 LINE LIFF 登入</>,
+            title: "病人端 LINE Mini App",
+          },
+          { description: <>研究 Twilio SDK 後重新設計串接方式，完成視訊、螢幕分享與全螢幕切換</>, title: "視訊看診" },
+          {
+            description: (
+              <>
+                提議把視訊改成浮動小窗，醫生可在同一頁開處方，不必另做一套視訊頁，估計
+                <strong>省下該功能約 50% 的開發成本</strong>
+              </>
+            ),
+            title: "產品設計",
+          },
+          {
+            description: (
+              <>
+                把登入、權限路由、全域狀態與版面拆成各 Web 端共用的函式庫，任職期間建立
+                <strong>約 60 個前端函式庫</strong>，並提議沿用後端 DTO 作為共用型別
+              </>
+            ),
+            title: "共用前端基礎",
+          },
+          {
+            description: (
+              <>
+                為了解決畫面閃白，把舊版醫生端升級到 <strong>React 18</strong>，改用 Airbnb ESLint 並導入
+                Prettier、Husky；<strong>三天內修正約 300～500 個錯誤</strong>並重構多個核心元件，改動幾乎遍及整個專案
+              </>
+            ),
+            title: "技術升級",
+          },
+          {
+            description: <>2023 年初開始用 ChatGPT 查技術問題、排除 TypeScript 型別錯誤與重構程式碼</>,
+            title: "AI 輔助開發",
+          },
+        ],
       },
     ],
     company: "健康益友股份有限公司",
@@ -136,13 +152,19 @@ const experiences: Experience[] = [
     role: "前端工程師",
     techStackGroups: [
       {
-        items: ["Nextjs", "TypeScript", "styled-components", "MUI", "Nxjs(mono)", "React-Query", "Line LIFF"],
-        label: "前端相關",
+        items: [
+          "Next.js",
+          "TypeScript",
+          "styled-components",
+          "MUI",
+          "Nx (Monorepo)",
+          "React Query",
+          "Zustand",
+          "LINE LIFF",
+        ],
+        label: "前端",
       },
-      {
-        items: ["GitHub", "Clickup", "Figma", "Twilio"],
-        label: "其他",
-      },
+      { items: ["GitHub", "ClickUp", "Figma", "Twilio"], label: "其他" },
     ],
   },
   {
