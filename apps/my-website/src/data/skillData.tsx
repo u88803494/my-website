@@ -1,20 +1,21 @@
 import { type ComponentType, type ReactNode, type SVGProps } from "react";
 import {
+  SiClaude,
   SiExpress,
-  SiGithub,
+  SiGitlab,
   SiGooglegemini,
   SiMongodb,
   SiNextdotjs,
-  SiOpenai,
   SiReact,
   SiReactquery,
+  SiRedux,
   SiSupabase,
   SiTailwindcss,
   SiTurborepo,
   SiTypescript,
   SiVercel,
 } from "react-icons/si";
-import { TbApi, TbBrandDaysCounter, TbMessageChatbot, TbPaw } from "react-icons/tb";
+import { TbMessageChatbot } from "react-icons/tb";
 
 // 簡潔的圖標包裝函數，避免重複 className
 const icon = (IconComponent: ComponentType<SVGProps<SVGSVGElement>>): ReactNode => (
@@ -27,7 +28,7 @@ export interface Skill {
 }
 
 export interface SkillCategory {
-  id: "ai-development" | "backend" | "frontend-architecture" | "ui-tools";
+  id: "ai-applications" | "backend" | "frontend" | "tools-workflow";
   level: "expert" | "familiar" | "proficient";
   skills: Skill[];
   title: string;
@@ -35,39 +36,26 @@ export interface SkillCategory {
 
 export const skillData: SkillCategory[] = [
   {
-    id: "ai-development",
+    id: "frontend",
     level: "expert",
     skills: [
-      { icon: icon(SiVercel), name: "Vercel AI SDK" },
-      { icon: icon(SiGooglegemini), name: "Google Gemini API" },
-      { icon: icon(TbMessageChatbot), name: "Prompt Engineering" },
-      { icon: icon(TbApi), name: "Streaming UI" },
-    ],
-    title: "AI 應用開發",
-  },
-  {
-    id: "frontend-architecture",
-    level: "expert",
-    skills: [
-      { icon: icon(SiNextdotjs), name: "Next.js 16" },
       { icon: icon(SiReact), name: "React 19" },
+      { icon: icon(SiNextdotjs), name: "Next.js 16 (App Router)" },
       { icon: icon(SiTypescript), name: "TypeScript" },
       { icon: icon(SiReactquery), name: "TanStack Query" },
-      { icon: icon(TbPaw), name: "Zustand" },
+      { icon: icon(SiRedux), name: "Redux Toolkit / Zustand" },
     ],
-    title: "現代前端架構",
+    title: "前端",
   },
   {
-    id: "ui-tools",
-    level: "proficient",
+    id: "ai-applications",
+    level: "expert",
     skills: [
-      { icon: icon(SiTailwindcss), name: "Tailwind CSS / DaisyUI" },
-      { icon: icon(SiTurborepo), name: "Turborepo (Monorepo)" },
-      { icon: icon(SiOpenai), name: "Claude Code 輔助開發" },
-      { icon: icon(SiGithub), name: "Git & GitHub" },
-      { icon: icon(TbBrandDaysCounter), name: "Figma / Zeplin" },
+      { icon: icon(SiVercel), name: "Vercel AI SDK（多模型、串流）" },
+      { icon: icon(SiGooglegemini), name: "Google Gemini API" },
+      { icon: icon(TbMessageChatbot), name: "Prompt Engineering" },
     ],
-    title: "UI / 開發工具",
+    title: "AI 應用",
   },
   {
     id: "backend",
@@ -77,6 +65,17 @@ export const skillData: SkillCategory[] = [
       { icon: icon(SiMongodb), name: "MongoDB" },
       { icon: icon(SiSupabase), name: "Supabase" },
     ],
-    title: "後端經驗",
+    title: "後端",
+  },
+  {
+    id: "tools-workflow",
+    level: "proficient",
+    skills: [
+      { icon: icon(SiTurborepo), name: "Nx / Turborepo (Monorepo)" },
+      { icon: icon(SiTailwindcss), name: "Tailwind CSS" },
+      { icon: icon(SiGitlab), name: "GitLab CI/CD" },
+      { icon: icon(SiClaude), name: "Claude Code" },
+    ],
+    title: "工具與流程",
   },
 ];

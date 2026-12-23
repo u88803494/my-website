@@ -67,6 +67,10 @@ export interface SkillsContent {
   categories: LocalizedSkillCategory[];
   description: string;
   heading: string;
+  languages: {
+    heading: string;
+    items: string[];
+  };
 }
 
 export interface EducationItem {

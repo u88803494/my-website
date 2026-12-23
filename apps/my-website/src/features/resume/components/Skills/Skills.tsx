@@ -41,6 +41,17 @@ const Skills: React.FC<SkillsProps> = ({ backgroundClass, content, sectionId }) 
             />
           ))}
         </div>
+
+        <div className="not-prose mt-12 text-center">
+          <h3 className="text-base-content mb-4 text-xl font-bold">{content.languages.heading}</h3>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {content.languages.items.map((language) => (
+              <li className="badge badge-outline badge-lg" key={language}>
+                {language}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
