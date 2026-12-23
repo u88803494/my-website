@@ -1,7 +1,7 @@
 export const SOCIAL_LINKS = {
   EMAIL: "yhlscallop@gmail.com",
   GITHUB: "https://github.com/u88803494",
-  LINKEDIN: "https://www.linkedin.com/in/yu-hao-lee-a6a42179/",
+  LINKEDIN: "https://www.linkedin.com/in/henryleelab/",
   MEDIUM: "https://medium.com/@hugh-program-learning-diary-js",
   RESUME: "https://www.cake.me/yuhao-lee",
 } as const;
