@@ -175,30 +175,41 @@ export const englishExperiences: Experience[] = [
     ...wishmobileExperience,
     company: "WishMobile, Inc.",
     role: "Frontend Engineer",
-    techStackGroups: [
-      { items: wishmobileExperience.techStackGroups?.[0]?.items ?? [], label: "Frontend" },
-      { items: wishmobileExperience.techStackGroups?.[1]?.items ?? [], label: "Tools" },
-    ],
-    achievements: [
+    techStackGroups: translateTechStack(wishmobileExperience.techStackGroups, ["Frontend", "Tools"]),
+    achievementGroups: [
       {
-        title: "Frontend Mentoring and Collaboration",
-        description:
-          "Mentored two team members, including an app team lead, helping them become productive with React and develop features independently.",
-      },
-      {
-        title: "Modular Architecture",
-        description:
-          "Partnered with the app team to design a modular architecture and build reusable packages and libraries for rapid project assembly.",
-      },
-      {
-        title: "Engineering Standards and Tooling",
-        description:
-          "Established coding standards and introduced ESLint, Prettier, and Husky to improve reviews, consistency, and code quality.",
-      },
-      {
-        title: "Documentation and Cross-Team Alignment",
-        description:
-          "Documented repository initialization, folder structures, and development conventions to reduce communication overhead across teams.",
+        achievements: [
+          {
+            title: "Architecture Planning",
+            description:
+              "Led architecture planning for the web version of a loyalty marketing platform serving enterprise clients such as McDonald's and Wowprime. Compared monorepo and multi-repo, chose multi-repo, and built reusable shared packages.",
+          },
+          {
+            title: "Engineering Standards",
+            description:
+              "Set up coding standards and added ESLint, Prettier, and Husky to improve code review quality and consistency.",
+          },
+          {
+            title: "Documentation & Cross-Team Communication",
+            description:
+              "Documented repository setup, folder structure, and naming rules, so teams spent less time asking each other questions.",
+          },
+          {
+            title: "Usability Improvements",
+            description:
+              "Built form interactions such as linked fields and quick selection in the existing admin system, and organized shared validation tools.",
+          },
+          {
+            title: "Technical Mentoring",
+            description:
+              "Mentored two engineers. Helped a Java engineer on the app team move from classes and inheritance to React function components and Hooks, and helped a frontend teammate build features independently.",
+          },
+          {
+            title: "Frontend-Backend Collaboration",
+            description:
+              "Encouraged the team to agree on API specs before development, introduced Postman as a shared API testing tool, and suggested better error responses that do not expose database errors.",
+          },
+        ],
       },
     ],
   },
@@ -206,41 +217,34 @@ export const englishExperiences: Experience[] = [
     ...arisanExperience,
     company: "Arisan Intelligence Co., Ltd.",
     role: "Full-Stack Engineer",
-    techStackGroups: [
-      { items: arisanExperience.techStackGroups?.[0]?.items ?? [], label: "Frontend" },
+    techStackGroups: translateTechStack(arisanExperience.techStackGroups, ["Frontend", "Backend", "Tools"]),
+    achievementGroups: [
       {
-        items: (arisanExperience.techStackGroups?.[1]?.items ?? []).map((item) =>
-          item === "DDD 架構" ? "Domain-Driven Design (DDD)" : item,
-        ),
-        label: "Backend",
-      },
-      { items: arisanExperience.techStackGroups?.[2]?.items ?? [], label: "Tools" },
-    ],
-    achievements: [
-      {
-        title: "End-to-End Feature Development",
-        description:
-          "Independently built new features end-to-end within the team's existing DDD architecture — from MongoDB data querying and Express.js backend logic to frontend integration.",
-      },
-      {
-        title: "Critical Performance Improvement",
-        description:
-          "Collaborated to improve multi-channel video loading from more than five seconds to under one second.",
-      },
-      {
-        title: "Website Technology Migration",
-        description:
-          "Independently migrated the company website (www.arisan.io) from jQuery to React, improving interactivity and long-term maintainability.",
-      },
-      {
-        title: "Frontend Workflow Optimization",
-        description:
-          "Created more efficient SCSS practices and a shared component library, improving delivery speed for repeatable layouts by more than 50%.",
-      },
-      {
-        title: "Reusable Components and Form Architecture",
-        description:
-          "Built reusable components and redesigned the architecture and styling of full-page form components to reduce implementation time.",
+        achievements: [
+          {
+            title: "Backend APIs",
+            description:
+              "Built user and project APIs in a layered architecture, including pagination, access control, tests, and documentation.",
+          },
+          {
+            title: "Website Rewrite",
+            description: "Independently rewrote the company website (www.arisan.io) from jQuery to React.",
+          },
+          {
+            title: "Styling Efficiency",
+            description:
+              "Designed a responsive SCSS approach that removed the need to rewrite styles for each resolution, saving an estimated half of styling time; it later became the team's shared approach.",
+          },
+          {
+            title: "Surveillance System",
+            description:
+              "Worked with a teammate to find the root cause of slow multi-channel video loading; the fix cut loading time from over 5 seconds to under 1 second.",
+          },
+          {
+            title: "Shared Components",
+            description: "Refactored core components such as forms so fields were easier to add and replace.",
+          },
+        ],
       },
     ],
   },
