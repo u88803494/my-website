@@ -12,8 +12,7 @@ export interface AchievementGroup {
 }
 
 export interface Experience {
-  achievementGroups?: AchievementGroup[];
-  achievements?: Achievement[];
+  achievementGroups: AchievementGroup[];
   company: string;
   logoUrl: string;
   period: string;

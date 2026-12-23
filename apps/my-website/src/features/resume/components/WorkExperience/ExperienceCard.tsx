@@ -14,9 +14,6 @@ interface ExperienceCardProps {
 }
 
 const ExperienceCard = ({ achievementHeading, achievementSeparator, experience }: ExperienceCardProps) => {
-  const achievementGroups =
-    experience.achievementGroups ?? (experience.achievements ? [{ achievements: experience.achievements }] : []);
-
   return (
     <motion.div
       className="card bg-base-100 shadow-xl transition-shadow duration-300 hover:shadow-2xl"
@@ -43,11 +40,11 @@ const ExperienceCard = ({ achievementHeading, achievementSeparator, experience }
           </div>
         </div>
         {experience.summary && <p className="text-base-content/80 text-sm leading-relaxed">{experience.summary}</p>}
-        {achievementGroups.length > 0 && (
+        {experience.achievementGroups.length > 0 && (
           <div className="mb-6">
             <h4 className="text-base-content mb-3 text-lg font-semibold">{achievementHeading}</h4>
             <div className="space-y-6">
-              {achievementGroups.map((group, groupIndex) => (
+              {experience.achievementGroups.map((group, groupIndex) => (
                 <div key={group.title ?? groupIndex}>
                   {group.title && <h5 className="text-base-content mb-3 font-semibold">{group.title}</h5>}
                   <ul className={`grid gap-3 ${getAchievementGridClass(group.achievements.length)}`}>

@@ -1,6 +1,11 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { englishResumeContent, traditionalChineseResumeContent } from "../resumeContent";
+
+const publicDirectory = join(__dirname, "../../../../../public");
 
 describe("resume content contracts", () => {
   it("keeps experience facts aligned between languages", () => {
@@ -11,6 +16,21 @@ describe("resume content contracts", () => {
     expect(english.map(({ logoUrl, period }) => ({ logoUrl, period }))).toEqual(
       traditionalChinese.map(({ logoUrl, period }) => ({ logoUrl, period })),
     );
+  });
+
+  it("keeps achievement groups, summaries, and tech stacks aligned between languages", () => {
+    const toShape = (content: typeof englishResumeContent) =>
+      content.workExperience.experiences.map((experience) => ({
+        groups: experience.achievementGroups.map(({ achievements, title }) => ({
+          achievementCount: achievements.length,
+          hasTitle: Boolean(title),
+        })),
+        hasRole: Boolean(experience.role),
+        hasSummary: Boolean(experience.summary),
+        techStackSizes: experience.techStackGroups.map(({ items }) => items.length),
+      }));
+
+    expect(toShape(englishResumeContent)).toEqual(toShape(traditionalChineseResumeContent));
   });
 
   it("keeps project facts aligned between languages", () => {
@@ -61,6 +81,7 @@ describe("resume content contracts", () => {
     for (const content of [englishResumeContent, traditionalChineseResumeContent]) {
       expect(content.hero.resumeDownload.href).toMatch(/^\/documents\/.*\.pdf$/);
       expect(content.hero.resumeDownload.fileName).toMatch(/\.pdf$/);
+      expect(existsSync(join(publicDirectory, content.hero.resumeDownload.href))).toBe(true);
     }
   });
 });
