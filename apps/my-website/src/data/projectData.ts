@@ -6,13 +6,12 @@ export const projects: Project[] = [
     category: "AI 工具 (個人獨立專案)",
     description: {
       features: [
-        "支援多種 AI 模型切換（GPT、Claude、Gemini），統一介面體驗",
-        "Streaming UI 串流顯示，優化 LLM 回應等待體驗",
-        "完整 Markdown 渲染，支援程式碼語法高亮",
-        "對話歷史管理與匯出功能",
-        "整合 Vercel AI SDK 實現統一模型介面",
+        "多模型切換：整合 Gemini、Groq、Mistral，可依需求即時切換，不受單一模型的配額或能力限制",
+        "Streaming UI：讓 AI 回應逐字出現，不用等整段生成完",
+        "完整 Markdown 渲染，支援程式碼語法高亮、清單與標題",
+        "以 Vercel AI SDK 統一各家模型的串接介面",
       ],
-      intro: "支援多模型切換的智慧對話介面，整合 Streaming UI 實現即時回應體驗，展現 AI-Native 應用開發能力。",
+      intro: "針對 LLM 對話體驗設計的前端應用，解決「單一模型限制」與「回應延遲感」兩個問題。",
     },
     imageUrl: "/images/projects/ai-chat.png",
     links: [{ label: "預覽網站", type: "live", url: "https://henryleelab.com/ai-chat" }],
@@ -24,14 +23,13 @@ export const projects: Project[] = [
     description: {
       features: [
         "採用 Next.js 16 + TypeScript + Tailwind CSS 打造，支援 App Router",
-        "整合 AI 字典、AI 需求分析器等自研 AI 工具",
-        "Medium 文章自動同步與輪播展示",
+        "整合 AI Chat、AI Dictionary、AI Analyzer 三款自研 AI 工具，串接 Google Gemini、Groq、Mistral",
+        "自架部落格：把 Medium 文章轉成 MDX，改由自己的網站發布，支援程式碼標示與文章目錄",
         "響應式設計、豐富動畫",
         "技能矩陣、專案卡片、工作經驗時間軸等多元展示",
         "完整的 SEO 與社群分享優化",
       ],
-      intro:
-        "一個現代化的個人網站，整合履歷、專案作品、AI 工具、Medium 文章自動化等多元功能，展現全端開發與產品設計能力。",
+      intro: "整合履歷、專案作品、AI 工具與自架部落格的個人網站。",
     },
     imageUrl: "/images/screenshots/henry-lee-hero-section.png",
     links: [
@@ -50,18 +48,18 @@ export const projects: Project[] = [
     description: {
       features: [
         "查詢結果涵蓋詞義、字源、例句等多層次資訊，並以卡片方式呈現，方便學習與複習",
+        "備援機制：Gemini 模型失敗時，自動換下一個模型",
         "支援學習模式，可標記「學習完成」並支援撤銷，方便重複查看",
         "即時互動動畫，查詢成功與學習完成皆有動態提示，提升使用者體驗",
         "嚴謹的錯誤處理與查詢長度限制，確保查詢效率與準確性",
-        "整合 Google Gemini API，AI 智能分析中文字詞",
+        "整合 Google Gemini API，分析中文與英文字詞",
       ],
-      intro:
-        "運用 Google Gemini AI 技術，讓中文詞彙的含義、字源、例句等多維度資訊一站式查詢，並結合學習卡片互動，提升學習效率。",
+      intro: "結合 AI 與字源學的字典，幫助使用者了解字詞的意思與來源。",
     },
     imageUrl: "/images/projects/ai-dictionary.png",
     links: [{ label: "預覽網站", type: "live", url: "https://henryleelab.com/ai-dictionary" }],
     techStack: ["Next.js", "TypeScript", "Google Gemini API", "React Query", "Tailwind CSS"],
-    title: "AI 智能中文字典",
+    title: "AI Dictionary - 中英字源字典",
   },
   {
     category: "AI 工具 (個人獨立專案)",
@@ -118,7 +116,7 @@ export const projects: Project[] = [
     title: "新典",
   },
   {
-    category: "靜態電商網站 (AI 協作專案)",
+    category: "電商網站前端 (接案・AI 協作)",
     description: {
       features: [
         "實際成果：在 3 個工作日內完成從設計到部署的完整流程，成功驗證了 AI 輔助開發的高效率",
@@ -126,16 +124,15 @@ export const projects: Project[] = [
         "網站功能：實現了純靜態的商品類別切換、產品 Hover 互動效果，並具備完整的響應式設計 (RWD)",
         "(專案起始日期：2025/06/09)",
       ],
-      intro:
-        "一個探索 AI 協同開發流程的實踐專案。目標是在極短的時間內，利用 AI 工具輔助，從零到一建構出一個專業、現代且完全響應式的產品展示網站。",
+      intro: "接案專案，依 Figma 完成響應式首頁與商品列表頁。這也是我第一次用 AI 大量協助撰寫 UI 的專案。",
     },
-    imageUrl: "/images/projects/tzuchi-shop.png",
+    imageUrl: "/images/projects/buddhist-shop.png",
     links: [
       { label: "預覽網站", type: "live", url: "https://buddhist-shop.vercel.app/" },
       { label: "GitHub", type: "source", url: `${SOCIAL_LINKS.GITHUB}/buddhistShop` },
     ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "AI 輔助開發"],
-    title: "慈濟產品展示靜態網站",
+    title: "佛教用品電商網站",
   },
   {
     category: "React blog(學習專案)",
