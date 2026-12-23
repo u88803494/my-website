@@ -1,44 +1,123 @@
-import type { Experience } from "@packages/shared/types";
+import type { Experience, TechStackGroup } from "@packages/shared/types";
 
 import { experiences as traditionalChineseExperiences } from "@/data/experienceData";
 
-const [freelanceExperience, eucareExperience, wishmobileExperience, arisanExperience] = traditionalChineseExperiences;
+const [independentExperience, careerBreakExperience, eucareExperience, wishmobileExperience, arisanExperience] =
+  traditionalChineseExperiences;
 
-if (!freelanceExperience || !eucareExperience || !wishmobileExperience || !arisanExperience) {
+if (
+  !independentExperience ||
+  !careerBreakExperience ||
+  !eucareExperience ||
+  !wishmobileExperience ||
+  !arisanExperience
+) {
   throw new Error("Resume experience facts are incomplete");
 }
 
+const englishTechnologyNames: Record<string, string> = {
+  "DDD 架構": "Domain-Driven Design (DDD)",
+  文件驅動開發: "Documentation-Driven Development",
+  "React Hook": "React Hooks",
+};
+
+const translateTechStack = (groups: TechStackGroup[], labels: string[]): TechStackGroup[] =>
+  groups.map((group, index) => ({
+    items: group.items.map((item) => englishTechnologyNames[item] ?? item),
+    label: labels[index] ?? group.label,
+  }));
+
 export const englishExperiences: Experience[] = [
   {
-    ...freelanceExperience,
-    company: "Independent Developer / Freelancer",
+    ...independentExperience,
+    company: "Independent Development / Project Support",
     role: "Senior Software Engineer",
-    techStackGroups: [
-      { items: freelanceExperience.techStackGroups?.[0]?.items ?? [], label: "AI Development" },
-      { items: freelanceExperience.techStackGroups?.[1]?.items ?? [], label: "Frontend" },
+    techStackGroups: translateTechStack(independentExperience.techStackGroups, ["Frontend", "AI", "Workflow"]),
+    achievementGroups: [
+      {
+        title: "Project Support: Nanny-Matching Platform (Sep 2025 - Jan 2026)",
+        achievements: [
+          {
+            title: "Startup Frontend Development",
+            description:
+              "Joined a two-person frontend team and delivered the platform's main features in under four months.",
+          },
+          {
+            title: "Community & Membership",
+            description: "Built user profiles, photo albums, topics, follows, and the member center.",
+          },
+          {
+            title: "Sign-Up & Login",
+            description:
+              "Integrated four sign-up methods (Google, LINE, Facebook, and phone), with types generated from OpenAPI and data validated with zod.",
+          },
+          {
+            title: "API Layer",
+            description:
+              "Introduced TanStack Query, rewrote the API request layer, and mocked APIs with MSW so frontend work did not have to wait for the backend.",
+          },
+          {
+            title: "Account Security",
+            description:
+              "Found a password reset flow that could let someone take over another user's account, and pushed the team to change the design.",
+          },
+          {
+            title: "AI-Assisted Development",
+            description: "Used Claude Code to turn requirements into specs before implementation.",
+          },
+        ],
+      },
+      {
+        title: "Own Products: HenryLeeLab.com (Jun 2025 - Present)",
+        achievements: [
+          {
+            title: "Platform Architecture",
+            description:
+              "Built a Next.js 16 and Turborepo monorepo platform with AI Chat, AI Dictionary, AI Analyzer, and a self-hosted blog.",
+          },
+          {
+            title: "AI Dictionary",
+            description:
+              "A Chinese-English etymology dictionary that automatically switches to another Gemini model when one fails.",
+          },
+          {
+            title: "AI Chat",
+            description: "Switches between Gemini, Groq, and Mistral models with streaming responses.",
+          },
+        ],
+      },
+      {
+        title: "Overseas Study & Client Development: Australia (Jan 2026 - Aug 2026)",
+        achievements: [
+          {
+            title: "Client Development",
+            description:
+              "Spent seven months in Australia for personal development. Discussed a long-term remote project with a client in English and agreed on an hourly rate. Also collected website requirements and prepared a quote for a local renovation business.",
+          },
+        ],
+      },
+      {
+        title: "Other Projects",
+        achievements: [
+          {
+            title: "Freelance",
+            description:
+              "Built the responsive home and product listing pages of a Buddhist goods e-commerce site from Figma designs (Jun 2025).",
+          },
+          {
+            title: "Project Support",
+            description:
+              "Built a staff selector for a hospital information system (HIS), including data tables, search and filters, and API integration (Apr 2025 - May 2025).",
+          },
+        ],
+      },
     ],
-    achievements: [
-      {
-        title: "AI Product Development and Integration",
-        description:
-          "Built henryleelab.com as a personal technology platform integrating AI Chat, AI Dictionary, and AI Analyzer, demonstrating end-to-end product development capabilities.",
-      },
-      {
-        title: "AI-Native Interface Design",
-        description:
-          "Developed streaming interfaces that reduce the perceived latency of LLM responses through real-time rendering and complete Markdown support.",
-      },
-      {
-        title: "Development Workflow Innovation",
-        description:
-          "Established a documentation-driven workflow with Claude Code, enabling the delivery of one to two production-ready features per day.",
-      },
-      {
-        title: "Technical Consulting",
-        description:
-          "Provide AI integration and frontend architecture consulting to help teams adopt modern development tools and AI-native practices.",
-      },
-    ],
+  },
+  {
+    ...careerBreakExperience,
+    company: "Career Break – Personal Development",
+    summary:
+      "Took time off to improve my leadership and communication skills. Joined an overseas leadership program and used English with people from different countries.",
   },
   {
     ...eucareExperience,

@@ -2,53 +2,88 @@ import { type Experience } from "@packages/shared/types";
 
 const experiences: Experience[] = [
   {
-    achievements: [
+    achievementGroups: [
       {
-        description: (
-          <>
-            建立個人品牌技術平台 (henryleelab.com)，整合 <strong>AI Chat</strong>、<strong>AI Dictionary</strong>、
-            <strong>AI Analyzer</strong> 等多個 AI 應用模組，展現完整的產品開發能力。
-          </>
-        ),
-        title: "AI 應用開發與整合",
+        title: "專案支援：保母媒合平台（Sep 2025 ~ Jan 2026）",
+        achievements: [
+          {
+            description: (
+              <>
+                加入兩人前端團隊，<strong>不到四個月</strong>完成平台主要功能
+              </>
+            ),
+            title: "新創前端開發",
+          },
+          { description: <>完成個人主頁、相簿、話題、追蹤與會員管理中心</>, title: "社群與會員功能" },
+          {
+            description: <>整合 Google、LINE、Facebook 與手機四種註冊方式，以 OpenAPI 自動產生型別、zod 驗證資料</>,
+            title: "註冊登入",
+          },
+          {
+            description: <>導入 TanStack Query、重寫 API 請求層，用 MSW 模擬 API，前端不必等後端就能開發</>,
+            title: "API 請求層",
+          },
+          { description: <>發現忘記密碼流程可能讓帳號被冒領，推動團隊修改設計</>, title: "帳號安全" },
+          { description: <>用 Claude Code 把需求整理成規格再實作</>, title: "AI 輔助開發" },
+        ],
       },
       {
-        description: (
-          <>
-            開發 <strong>Streaming UI</strong> 互動介面，解決 LLM 回應延遲的使用者體驗問題，實現即時串流顯示與 Markdown
-            渲染。
-          </>
-        ),
-        title: "AI-Native 介面設計",
+        title: "自有產品：HenryLeeLab.com（Jun 2025 ~ 至今）",
+        achievements: [
+          {
+            description: (
+              <>以 Next.js 16 與 Turborepo 建立 Monorepo 平台，整合 AI Chat、AI Dictionary、AI Analyzer 與自架部落格</>
+            ),
+            title: "平台架構",
+          },
+          { description: <>中英字源字典，Gemini 模型失敗時自動換備援模型</>, title: "AI Dictionary" },
+          { description: <>可切換 Gemini、Groq、Mistral 的模型，支援串流回應</>, title: "AI Chat" },
+        ],
       },
       {
-        description: (
-          <>
-            建立基於 <strong>Claude Code</strong> 的文件驅動開發流程，達成每日交付 <strong>1-2 個</strong>
-            生產就緒功能的目標。
-          </>
-        ),
-        title: "開發流程創新",
+        title: "海外進修與客戶開發：澳洲（Jan 2026 ~ Aug 2026）",
+        achievements: [
+          {
+            description: (
+              <>旅居七個月進修；以英文洽談長期遠端合作並達成時薪共識，另為當地裝修業者完成網站需求訪談與報價</>
+            ),
+            title: "客戶開發",
+          },
+        ],
       },
       {
-        description: <>提供 AI 整合與前端架構諮詢，協助團隊導入現代化開發工具與 AI-Native 開發模式。</>,
-        title: "技術顧問服務",
+        title: "其他專案",
+        achievements: [
+          { description: <>佛教用品電商網站前端，依 Figma 完成響應式首頁與商品列表頁（Jun 2025）</>, title: "接案" },
+          {
+            description: (
+              <>醫院資訊系統（HIS）前端，開發人員選擇器，包含資料表格、搜尋篩選與 API 串接（Apr 2025 ~ May 2025）</>
+            ),
+            title: "專案支援",
+          },
+        ],
       },
     ],
-    company: "獨立開發 / 自由工作者",
+    company: "獨立開發 / 專案支援",
     logoUrl: "/images/logos/freelance.svg",
-    period: "Apr 2024 ~ Present",
+    period: "Nov 2024 ~ Present",
     role: "Senior Software Engineer",
     techStackGroups: [
       {
-        items: ["Vercel AI SDK", "Google Gemini API", "Claude Code", "Streaming UI"],
-        label: "AI 開發",
+        items: ["Next.js 16 (App Router)", "React 19", "TypeScript", "TanStack Query", "Tailwind CSS", "Turborepo"],
+        label: "前端",
       },
-      {
-        items: ["Next.js 16", "TypeScript", "TanStack Query", "Tailwind CSS"],
-        label: "前端技術",
-      },
+      { items: ["Vercel AI SDK", "Google Gemini API", "Prompt Engineering", "Streaming UI"], label: "AI" },
+      { items: ["Claude Code", "文件驅動開發"], label: "開發流程" },
     ],
+  },
+  {
+    achievementGroups: [],
+    company: "領導能力與溝通進修",
+    logoUrl: "/images/logos/personal-development.svg",
+    period: "Apr 2024 ~ Oct 2024",
+    summary: "進修個人能力與溝通，並赴加勒比海地區參加領導力課程，與多國學員以英文溝通。",
+    techStackGroups: [],
   },
   {
     achievements: [
