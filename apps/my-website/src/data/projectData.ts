@@ -119,9 +119,9 @@ export const projects: Project[] = [
     category: "電商網站前端 (接案・AI 協作)",
     description: {
       features: [
-        "實際成果：在 3 個工作日內完成從設計到部署的完整流程，成功驗證了 AI 輔助開發的高效率",
-        "技術棧：採用 Next.js、TypeScript 與 Tailwind CSS 打造，並透過 Vercel 進行全球部署與託管",
-        "網站功能：實現了純靜態的商品類別切換、產品 Hover 互動效果，並具備完整的響應式設計 (RWD)",
+        "3 個工作日完成切版與部署，並用 AI 協助撰寫 UI",
+        "以 Next.js、TypeScript、Tailwind CSS 開發，展示版部署在 Vercel",
+        "商品類別切換與 Hover 互動（前端展示，使用假資料）",
         "(專案起始日期：2025/06/09)",
       ],
       intro: "接案專案，依 Figma 完成響應式首頁與商品列表頁。這也是我第一次用 AI 大量協助撰寫 UI 的專案。",

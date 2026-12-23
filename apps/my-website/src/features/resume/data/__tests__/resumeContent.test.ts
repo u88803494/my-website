@@ -14,7 +14,7 @@ describe("resume content contracts", () => {
 
     expect(english).toHaveLength(traditionalChinese.length);
     expect(english.map(({ logoUrl, period }) => ({ logoUrl, period }))).toEqual(
-      traditionalChinese.map(({ logoUrl, period }) => ({ logoUrl, period })),
+      traditionalChinese.map(({ logoUrl, period }) => ({ logoUrl, period: period?.replace(" ~ ", " - ") })),
     );
   });
 

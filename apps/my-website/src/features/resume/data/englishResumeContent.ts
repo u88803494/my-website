@@ -29,17 +29,17 @@ export const englishResumeContent: ResumeContent = {
     description: "My academic background and continuing education",
     heading: "Education and Training",
     items: [
-      { description: "Participant", highlight: true, period: "Apr 2019 ~ Dec 2019", title: "Mentor Program, Cohort 3" },
+      { description: "Participant", highlight: true, period: "Apr 2019 - Dec 2019", title: "Mentor Program, Cohort 3" },
       {
         description: "Bachelor's degree, Chemical and Materials Engineering",
         highlight: false,
-        period: "2009 ~ 2011",
+        period: "2009 - 2011",
         title: "Minghsin University of Science and Technology",
       },
       {
         description: "Associate degree, Chemical Engineering",
         highlight: false,
-        period: "2007 ~ 2009",
+        period: "2007 - 2009",
         title: "I-Shou University",
       },
     ],

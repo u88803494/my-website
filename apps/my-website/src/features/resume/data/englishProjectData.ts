@@ -81,9 +81,9 @@ const projectTranslations: Array<Pick<Project, "category" | "description" | "tit
     category: "E-Commerce Frontend · Freelance · AI Collaboration",
     description: {
       features: [
-        "Completed design-to-deployment in three working days with AI-assisted development",
-        "Built with Next.js, TypeScript, and Tailwind CSS and deployed on Vercel",
-        "Includes static category switching and product hover interactions",
+        "Built and deployed in three working days, with AI helping write the UI",
+        "Built with Next.js, TypeScript, and Tailwind CSS, with a demo deployed on Vercel",
+        "Category switching and product hover interactions (frontend only, with mock data)",
         "Provides a fully responsive experience",
       ],
       intro:

@@ -2,6 +2,8 @@ import type { Experience, TechStackGroup } from "@packages/shared/types";
 
 import { experiences as traditionalChineseExperiences } from "@/data/experienceData";
 
+import { emphasize } from "../utils/emphasize";
+
 const [independentExperience, careerBreakExperience, eucareExperience, wishmobileExperience, arisanExperience] =
   traditionalChineseExperiences;
 
@@ -27,9 +29,13 @@ const translateTechStack = (groups: TechStackGroup[], labels: string[]): TechSta
     label: labels[index] ?? group.label,
   }));
 
+// The English resume writes date ranges with a hyphen; the Chinese source uses a tilde.
+const toEnglishPeriod = (period: Experience["period"]) => period?.replace(" ~ ", " - ");
+
 export const englishExperiences: Experience[] = [
   {
     ...independentExperience,
+    period: toEnglishPeriod(independentExperience.period),
     company: "Independent Development / Project Support",
     role: "Senior Software Engineer",
     techStackGroups: translateTechStack(independentExperience.techStackGroups, ["Frontend", "AI", "Workflow"]),
@@ -39,8 +45,9 @@ export const englishExperiences: Experience[] = [
         achievements: [
           {
             title: "Startup Frontend Development",
-            description:
-              "Joined a two-person frontend team and delivered the platform's main features in under four months.",
+            description: emphasize(
+              "Joined a two-person frontend team and delivered the platform's main features in **under four months**.",
+            ),
           },
           {
             title: "Community & Membership",
@@ -115,12 +122,14 @@ export const englishExperiences: Experience[] = [
   },
   {
     ...careerBreakExperience,
+    period: toEnglishPeriod(careerBreakExperience.period),
     company: "Career Break – Personal Development",
     summary:
       "Took time off to improve my leadership and communication skills. Joined an overseas leadership program and used English with people from different countries.",
   },
   {
     ...eucareExperience,
+    period: toEnglishPeriod(eucareExperience.period),
     company: "EUCARE Co., Ltd.",
     role: "Frontend Engineer",
     techStackGroups: translateTechStack(eucareExperience.techStackGroups, ["Frontend", "Tools"]),
@@ -149,18 +158,21 @@ export const englishExperiences: Experience[] = [
           },
           {
             title: "Product Design",
-            description:
-              "Proposed a floating video window so doctors could write prescriptions on the same page, removing the need for a separate video page and saving an estimated 50% of that feature's development cost.",
+            description: emphasize(
+              "Proposed a floating video window so doctors could write prescriptions on the same page, removing the need for a separate video page and **saving an estimated 50% of that feature's development cost**.",
+            ),
           },
           {
             title: "Shared Frontend Foundation",
-            description:
-              "Split login, private routes, global state, and layouts into libraries shared across web apps, creating about 60 frontend libraries during my time there, and proposed reusing backend DTOs as shared types.",
+            description: emphasize(
+              "Split login, private routes, global state, and layouts into libraries shared across web apps, creating **about 60 frontend libraries** during my time there, and proposed reusing backend DTOs as shared types.",
+            ),
           },
           {
             title: "Technology Upgrade",
-            description:
-              "Upgraded the legacy doctor app to React 18 to deal with white-screen flashes, and added Airbnb ESLint rules, Prettier, and Husky. Fixed about 300-500 errors in three days and refactored several core components. The changes covered almost the whole project.",
+            description: emphasize(
+              "Upgraded the legacy doctor app to **React 18** to deal with white-screen flashes, and added Airbnb ESLint rules, Prettier, and Husky. **Fixed about 300-500 errors in three days** and refactored several core components. The changes covered almost the whole project.",
+            ),
           },
           {
             title: "AI-Assisted Development",
@@ -173,6 +185,7 @@ export const englishExperiences: Experience[] = [
   },
   {
     ...wishmobileExperience,
+    period: toEnglishPeriod(wishmobileExperience.period),
     company: "WishMobile, Inc.",
     role: "Frontend Engineer",
     techStackGroups: translateTechStack(wishmobileExperience.techStackGroups, ["Frontend", "Tools"]),
@@ -215,6 +228,7 @@ export const englishExperiences: Experience[] = [
   },
   {
     ...arisanExperience,
+    period: toEnglishPeriod(arisanExperience.period),
     company: "Arisan Intelligence Co., Ltd.",
     role: "Full-Stack Engineer",
     techStackGroups: translateTechStack(arisanExperience.techStackGroups, ["Frontend", "Backend", "Tools"]),
@@ -232,13 +246,15 @@ export const englishExperiences: Experience[] = [
           },
           {
             title: "Styling Efficiency",
-            description:
-              "Designed a responsive SCSS approach that removed the need to rewrite styles for each resolution, saving an estimated half of styling time; it later became the team's shared approach.",
+            description: emphasize(
+              "Designed a responsive SCSS approach that removed the need to rewrite styles for each resolution, **saving an estimated half of styling time**; it later became the team's shared approach.",
+            ),
           },
           {
             title: "Surveillance System",
-            description:
-              "Worked with a teammate to find the root cause of slow multi-channel video loading; the fix cut loading time from over 5 seconds to under 1 second.",
+            description: emphasize(
+              "Worked with a teammate to find the root cause of slow multi-channel video loading; the fix **cut loading time from over 5 seconds to under 1 second**.",
+            ),
           },
           {
             title: "Shared Components",
