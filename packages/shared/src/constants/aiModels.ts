@@ -23,7 +23,6 @@ export const AI_MODEL_IDS = [
   "gpt-oss-20b",
   "mistral-large",
   "mistral-medium",
-  "codestral",
 ] as const;
 
 export type AIModelId = (typeof AI_MODEL_IDS)[number];
@@ -79,13 +78,6 @@ export const AI_MODELS: AIModelInfo[] = [
     provider: "mistral",
     description: "新一代主力模型，針對 Agentic 與程式碼場景優化",
     apiName: "mistral-medium-latest",
-  },
-  {
-    id: "codestral",
-    name: "Codestral",
-    provider: "mistral",
-    description: "程式碼專用，支援 80+ 語言",
-    apiName: "codestral-latest",
   },
 ] as const;
 

@@ -56,8 +56,7 @@ type AIModelId =
   | "gemini-2.0-flash-exp"
   | "llama-3.3-70b"
   | "deepseek-r1"
-  | "mistral-large"
-  | "codestral";
+  | "mistral-large";
 ```
 
 ### 範例
@@ -161,7 +160,6 @@ X-RateLimit-Reset: 1704531600
 | llama-3.3-70b        | Groq     | Llama 3.3 70B           |
 | deepseek-r1          | Groq     | DeepSeek R1             |
 | mistral-large        | Mistral  | Mistral Large           |
-| codestral            | Mistral  | Codestral (程式碼專用)  |
 
 ## 限制
 
@@ -254,7 +252,7 @@ const response = await fetch("/api/chat", {
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
     messages: [{ role: "user", content: "寫一個排序演算法" }],
-    model: "codestral", // 使用 Codestral 處理程式碼
+    model: "mistral-large", // 指定要使用的模型
   }),
 });
 ```
