@@ -29,7 +29,6 @@ export interface Skill {
 
 export interface SkillCategory {
   id: "ai-applications" | "backend" | "frontend" | "tools-workflow";
-  level: "expert" | "familiar" | "proficient";
   skills: Skill[];
   title: string;
 }
@@ -37,7 +36,6 @@ export interface SkillCategory {
 export const skillData: SkillCategory[] = [
   {
     id: "frontend",
-    level: "expert",
     skills: [
       { icon: icon(SiReact), name: "React 19" },
       { icon: icon(SiNextdotjs), name: "Next.js 16 (App Router)" },
@@ -49,7 +47,6 @@ export const skillData: SkillCategory[] = [
   },
   {
     id: "ai-applications",
-    level: "expert",
     skills: [
       { icon: icon(SiVercel), name: "Vercel AI SDK（多模型、串流）" },
       { icon: icon(SiGooglegemini), name: "Google Gemini API" },
@@ -59,7 +56,6 @@ export const skillData: SkillCategory[] = [
   },
   {
     id: "backend",
-    level: "familiar",
     skills: [
       { icon: icon(SiExpress), name: "Node.js / Express" },
       { icon: icon(SiMongodb), name: "MongoDB" },
@@ -69,7 +65,6 @@ export const skillData: SkillCategory[] = [
   },
   {
     id: "tools-workflow",
-    level: "proficient",
     skills: [
       { icon: icon(SiTurborepo), name: "Nx / Turborepo (Monorepo)" },
       { icon: icon(SiTailwindcss), name: "Tailwind CSS" },

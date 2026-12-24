@@ -33,9 +33,9 @@ const Skills: React.FC<SkillsProps> = ({ backgroundClass, content, sectionId }) 
         <div className="not-prose grid grid-cols-1 gap-8 md:grid-cols-2">
           {content.categories.map((category, index) => (
             <SkillCategory
+              id={category.id}
               index={index}
               key={category.id}
-              level={category.level}
               skills={category.skills}
               title={category.title}
             />
