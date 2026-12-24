@@ -221,7 +221,8 @@ my-website/
 │   │       ├── 📁 components/     # 關於我相關組件
 │   │       └── index.ts           # 導出
 │   ├── 📁 constants/              # 常量定義
-│   │   ├── socialLinks.ts         # 社交連結常量
+│   │   ├── siteConfig.ts          # 網站共用資料：職稱、連結、大頭照、履歷 PDF
+│   │   ├── socialLinks.ts         # 聯絡連結的顯示設定（網址來自 siteConfig）
 │   │   └── dictionaryConstants.ts # 字典功能常量
 │   ├── 📁 data/                   # 資料層
 │   │   ├── articleData.ts         # Medium 文章資料 (自動生成)

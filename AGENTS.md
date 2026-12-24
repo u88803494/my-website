@@ -80,6 +80,10 @@ Each feature is self-contained in `/apps/my-website/src/features/`:
 - ✅ Data files (`articleData.ts`) can be imported anywhere
 - ✅ Shared components in `/components/shared/` can be imported
 
+### Site Config
+
+Site-wide facts (site URL, job title, years of experience, email, social links, portrait, resume PDFs) live only in `apps/my-website/src/constants/siteConfig.ts`. Never hardcode them elsewhere; a test enforces this. When replacing the portrait or a PDF, add the new file under a new name and move the old path to `retiredPaths`, which redirects old links.
+
 ## File Naming Conventions
 
 - **Feature Components**: `*Feature.tsx` (e.g., `ResumeFeature.tsx`)
