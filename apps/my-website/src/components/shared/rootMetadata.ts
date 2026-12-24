@@ -33,9 +33,9 @@ export const englishRootMetadata: Metadata = {
     images: [
       {
         alt: "Portrait of Henry Lee",
-        height: 512,
+        height: 624,
         url: DEFAULT_OG_IMAGE_URL,
-        width: 512,
+        width: 624,
       },
     ],
     title: "Henry Lee - Senior Software Engineer",
@@ -72,9 +72,9 @@ export const traditionalChineseRootMetadata: Metadata = {
     images: [
       {
         alt: "Henry Lee 頭像 Henry Lee Portrait",
-        height: 512,
+        height: 624,
         url: DEFAULT_OG_IMAGE_URL,
-        width: 512,
+        width: 624,
       },
     ],
     title: "Henry Lee - 資深軟體工程師 | Henry Lee's Personal Website",

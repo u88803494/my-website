@@ -29,10 +29,15 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pino", "pino-pretty"],
 
   /**
-   * Send links to retired resume PDFs to the current version.
-   * Temporary redirects, because the target changes with every resume update.
+   * Send links to retired resume PDFs and the old portrait to the current files.
+   * Temporary redirects, because the targets change with every update.
    */
   redirects: async () => [
+    {
+      source: "/images/my-photo.jpeg",
+      destination: "/images/henry-lee-portrait.jpeg",
+      permanent: false,
+    },
     {
       source: "/documents/henry-lee-resume-20260822.pdf",
       destination: "/documents/henry-lee-resume-20261223.pdf",

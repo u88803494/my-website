@@ -74,7 +74,7 @@ const AIChatFeature: React.FC = () => {
       </header>
 
       {/* Chat Container */}
-      <main className="flex flex-1 flex-col overflow-hidden">
+      <div className="flex flex-1 flex-col overflow-hidden">
         <ChatContainer messages={messages} isLoading={isLoading} />
 
         {/* Error Display */}
@@ -102,7 +102,7 @@ const AIChatFeature: React.FC = () => {
             <ChatInput onSend={handleSend} isLoading={isLoading} />
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };

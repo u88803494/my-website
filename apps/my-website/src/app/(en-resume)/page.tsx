@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     images: [
       {
         alt: "Portrait of Henry Lee",
-        height: 512,
+        height: 624,
         url: "https://henryleelab.com/images/henry-lee-portrait.jpeg",
-        width: 512,
+        width: 624,
       },
     ],
     title,
