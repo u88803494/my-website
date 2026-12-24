@@ -18,16 +18,13 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ contactLabel, navigationMode = "client", routes }) => {
   const pathname = usePathname();
 
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
+  // Only the resume pages have a contact section. Elsewhere the link goes to the one on the homepage.
+  const handleContactClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const contactSection = document.getElementById("contact");
+    if (!contactSection) return;
 
-  // 關閉 dropdown 的函數
-  const closeDropdown = () => {
-    const dropdown = document.activeElement as HTMLElement;
-    dropdown?.blur();
+    event.preventDefault();
+    contactSection.scrollIntoView({ behavior: "smooth" });
   };
 
   // 判斷是否為當前頁面的輔助函數
@@ -41,12 +38,7 @@ const Navbar: React.FC<NavbarProps> = ({ contactLabel, navigationMode = "client"
   return (
     <nav className="navbar bg-base-100/95 fixed top-0 z-50 w-full shadow-lg backdrop-blur-sm">
       <div className="navbar-start">
-        <MobileNavbar
-          closeDropdown={closeDropdown}
-          isActivePage={isActivePage}
-          navigationMode={navigationMode}
-          routes={routes}
-        />
+        <MobileNavbar isActivePage={isActivePage} navigationMode={navigationMode} routes={routes} />
         {navigationMode === "document" ? (
           // global-not-found renders outside App Router, so this must trigger a document navigation.
           // eslint-disable-next-line @next/next/no-html-link-for-pages
@@ -69,9 +61,9 @@ const Navbar: React.FC<NavbarProps> = ({ contactLabel, navigationMode = "client"
             {contactLabel}
           </a>
         ) : (
-          <button className="btn btn-primary btn-md" onClick={scrollToContact} type="button">
+          <Link className="btn btn-primary btn-md" href="/#contact" onClick={handleContactClick}>
             {contactLabel}
-          </button>
+          </Link>
         )}
       </div>
     </nav>
