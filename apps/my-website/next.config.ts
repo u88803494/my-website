@@ -29,10 +29,18 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pino", "pino-pretty"],
 
   /**
-   * Send links to retired resume PDFs and the old portrait to the current files.
-   * Temporary redirects, because the targets change with every update.
+   * - /projects had no content of its own, so send it to the projects section
+   *   on the homepage. statusCode 301 (not `permanent: true`, which is a 308).
+   *   Delete this rule when a real /projects page ships (issue #79).
+   * - Links to retired resume PDFs and the old portrait go to the current files.
+   *   Temporary redirects, because the targets change with every update.
    */
   redirects: async () => [
+    {
+      source: "/projects",
+      destination: "/#featured-projects",
+      statusCode: 301,
+    },
     {
       source: "/images/my-photo.jpeg",
       destination: "/images/henry-lee-portrait.jpeg",
