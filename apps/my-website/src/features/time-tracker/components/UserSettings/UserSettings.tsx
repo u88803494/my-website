@@ -59,7 +59,7 @@ const UserSettings: React.FC = () => {
       <div className="bg-base-100 space-y-4 rounded-lg border p-4">
         {/* 週起始日設定 */}
         <div className="form-control">
-          <label className="label" htmlFor="week-start-day-select">
+          <label className="label text-base-content/70" htmlFor="week-start-day-select">
             <span className="label-text font-medium">週起始日</span>
             <span className="label-text-alt text-xs">設定週視圖的第一天</span>
           </label>
@@ -75,8 +75,8 @@ const UserSettings: React.FC = () => {
               </option>
             ))}
           </select>
-          <label className="label">
-            <span className="label-text-alt text-xs opacity-70">更改此設定會立即影響週視圖的顯示方式</span>
+          <label className="label text-base-content/70">
+            <span className="label-text-alt text-xs">更改此設定會立即影響週視圖的顯示方式</span>
           </label>
         </div>
 

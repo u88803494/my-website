@@ -76,7 +76,7 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ isLoading = false, onSubm
 
       {/* 描述輸入 */}
       <div className="form-control">
-        <label className="label">
+        <label className="label text-base-content/70">
           <span className="label-text font-medium">描述</span>
           <span className="label-text-alt">選填</span>
         </label>
@@ -93,7 +93,7 @@ const TimeEntryForm: React.FC<TimeEntryFormProps> = ({ isLoading = false, onSubm
           rows={3}
           value={formData.description}
         />
-        <label className="label">
+        <label className="label text-base-content/70">
           <span className="label-text-alt">{formData.description?.length || 0}/200</span>
           {getFieldError(errors, "description") && (
             <span className="label-text-alt text-error" id="description-error" role="alert">
