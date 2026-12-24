@@ -19,6 +19,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:dictionary-models": "vitest run --config vitest.live.config.ts",
     "prepare": "husky",
     "verify:deps": "bash scripts/verify-dependencies.sh",
     "docs:check-links": "tsx scripts/check-doc-links.ts"

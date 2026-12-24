@@ -8,7 +8,7 @@ import type { AIErrorType } from "@packages/shared/utils";
 import { createLogger, parseAIErrorMessage } from "@packages/shared/utils";
 
 import { buildDictionaryPrompt } from "../prompts";
-import { cleanAIResponse, requiresPartOfSpeech, validateResponse } from "../utils";
+import { cleanAIResponse, findResponseIssue, requiresPartOfSpeech } from "../utils";
 
 const logger = createLogger({ context: "ai-dictionary/service" });
 const AUTH_ERROR_MESSAGE = "AI 字典服務設定異常，請聯繫管理員。";
@@ -108,12 +108,16 @@ const buildFailureMessage = (attemptErrors: DictionaryAttemptError[]): string =>
   return DEFAULT_FAILURE_MESSAGE;
 };
 
-async function analyzeWordWithModel(
+/**
+ * 用指定的單一模型分析詞彙，不換備援模型。真實模型檢查也使用這個函式
+ */
+export async function analyzeWordWithModel(
   genAI: GoogleGenerativeAI,
   modelName: string,
-  prompt: string,
-  shouldIncludePartOfSpeech: boolean,
+  word: string,
 ): Promise<WordAnalysisResponse> {
+  const shouldIncludePartOfSpeech = requiresPartOfSpeech(word);
+  const prompt = buildDictionaryPrompt(word, shouldIncludePartOfSpeech);
   const model = genAI.getGenerativeModel({ model: modelName });
   const result = await model.generateContent(prompt);
   const text = result.response.text().trim();
@@ -127,17 +131,21 @@ async function analyzeWordWithModel(
     throw new DictionaryResponseError("AI 回應格式錯誤");
   }
 
-  if (!validateResponse(parsedResponse, shouldIncludePartOfSpeech)) {
-    throw new DictionaryResponseError("AI 回應資料結構不完整");
+  const issue = findResponseIssue(parsedResponse, shouldIncludePartOfSpeech, word);
+
+  if (issue) {
+    throw new DictionaryResponseError(`AI 回應內容不合格：${issue}`);
   }
 
+  const analysis = parsedResponse as WordAnalysisResponse;
+
   if (shouldIncludePartOfSpeech) {
-    return parsedResponse;
+    return analysis;
   }
 
   return {
-    ...parsedResponse,
-    definitions: parsedResponse.definitions.map(({ partOfSpeech: _partOfSpeech, ...definition }) => definition),
+    ...analysis,
+    definitions: analysis.definitions.map(({ partOfSpeech: _partOfSpeech, ...definition }) => definition),
   };
 }
 
@@ -154,20 +162,13 @@ export async function analyzeWord(
   }
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  const shouldIncludePartOfSpeech = requiresPartOfSpeech(word);
-  const prompt = buildDictionaryPrompt(word, shouldIncludePartOfSpeech);
   const attemptErrors: DictionaryAttemptError[] = [];
 
   for (const [index, modelName] of DICTIONARY_GEMINI_FALLBACK_MODELS.entries()) {
     const attempt = index + 1;
 
     try {
-      const response = await analyzeWordWithModel(
-        genAI,
-        modelName,
-        prompt,
-        shouldIncludePartOfSpeech,
-      );
+      const response = await analyzeWordWithModel(genAI, modelName, word);
 
       logger.info(
         { word, model: modelName, attempt },

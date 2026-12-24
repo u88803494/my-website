@@ -32,6 +32,22 @@ export default function DictionaryPage() {
 }
 ```
 
+## 換模型前的檢查
+
+一般測試使用模擬回應，測不出模型名稱錯誤或回應格式改變。更換 `DICTIONARY_GEMINI_FALLBACK_MODELS` 之前，先手動執行真實檢查：
+
+```bash
+# 檢查正式清單裡的每個模型
+pnpm test:dictionary-models
+
+# 只檢查指定的模型，可以是還沒加入清單的模型
+DICTIONARY_CHECK_MODELS=model-a,model-b pnpm test:dictionary-models
+```
+
+- 需要 `GEMINI_API_KEY`，會自動讀取 `apps/my-website/.env.local`
+- 會呼叫真實 API 並消耗額度，因此不包含在 `pnpm check` 與 CI 裡
+- 出現 503 代表 Google 端暫時忙線，稍後重跑該模型即可
+
 ## API
 
 - `AIDictionaryFeature` - 主要組件

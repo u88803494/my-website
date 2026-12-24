@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { DICTIONARY_GEMINI_FALLBACK_MODELS } from "@packages/shared/constants";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { analyzeWord } from "../dictionary.service";
@@ -20,6 +21,12 @@ vi.mock("@packages/shared/utils", async (importOriginal) => {
   };
 });
 
+// 從正式清單讀取，換模型時不需要改測試
+const [PRIMARY_MODEL, SECOND_MODEL] = DICTIONARY_GEMINI_FALLBACK_MODELS;
+
+const respondFromEveryModel = (response: unknown): Record<string, unknown> =>
+  Object.fromEntries(DICTIONARY_GEMINI_FALLBACK_MODELS.map((model) => [model, response]));
+
 const validChineseResponse = {
   queryWord: "學習",
   definitions: [
@@ -34,6 +41,13 @@ const validChineseResponse = {
       pinyin: "xué",
       zhuyin: "ㄒㄩㄝˊ",
       etymology: "與求知、模仿相關。",
+    },
+    {
+      type: "character",
+      char: "習",
+      pinyin: "xí",
+      zhuyin: "ㄒㄧˊ",
+      etymology: "本義與鳥反覆練習飛行有關。",
     },
   ],
 };
@@ -99,7 +113,7 @@ describe("analyzeWord", () => {
 
   it("uses the primary Gemini model when it succeeds", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": validChineseResponse,
+      [PRIMARY_MODEL]: validChineseResponse,
     });
 
     const result = await analyzeWord("學習", "test-api-key");
@@ -107,7 +121,7 @@ describe("analyzeWord", () => {
     expect(result).toEqual(validChineseResponse);
     expect(getGenerativeModel).toHaveBeenCalledTimes(1);
     expect(getGenerativeModel).toHaveBeenCalledWith({
-      model: "gemini-3.1-flash-lite",
+      model: PRIMARY_MODEL,
     });
   });
 
@@ -120,7 +134,7 @@ describe("analyzeWord", () => {
       ],
     };
     setupModelResponses({
-      "gemini-3.1-flash-lite": chineseResponseWithPartsOfSpeech,
+      [PRIMARY_MODEL]: chineseResponseWithPartsOfSpeech,
     });
 
     const result = await analyzeWord("學習", "test-api-key");
@@ -139,7 +153,7 @@ describe("analyzeWord", () => {
       etymologyBlocks: [{ type: "foreign", value: "由外語音譯而來。" }],
     };
     setupModelResponses({
-      "gemini-3.1-flash-lite": coffeeResponse,
+      [PRIMARY_MODEL]: coffeeResponse,
     });
 
     const result = await analyzeWord("咖啡", "test-api-key");
@@ -159,7 +173,7 @@ describe("analyzeWord", () => {
       ],
     };
     setupModelResponses({
-      "gemini-3.1-flash-lite": mixedResponse,
+      [PRIMARY_MODEL]: mixedResponse,
     });
 
     const result = await analyzeWord("AI工具", "test-api-key");
@@ -191,7 +205,7 @@ describe("analyzeWord", () => {
       })),
     };
     setupModelResponses({
-      "gemini-3.1-flash-lite": characterResponse,
+      [PRIMARY_MODEL]: characterResponse,
     });
 
     const result = await analyzeWord(queryWord, "test-api-key");
@@ -202,7 +216,7 @@ describe("analyzeWord", () => {
 
   it("preserves partOfSpeech on every English definition", async () => {
     setupModelResponses({
-      "gemini-3.1-flash-lite": validEnglishResponse,
+      [PRIMARY_MODEL]: validEnglishResponse,
     });
 
     const result = await analyzeWord("record", "test-api-key");
@@ -212,14 +226,14 @@ describe("analyzeWord", () => {
 
   it("falls back when any English definition is missing partOfSpeech", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": {
+      [PRIMARY_MODEL]: {
         ...validEnglishResponse,
         definitions: [
           validEnglishResponse.definitions[0],
           { meaning: "把聲音、影像或資訊保存下來。" },
         ],
       },
-      "gemini-2.5-flash-lite": validEnglishResponse,
+      [SECOND_MODEL]: validEnglishResponse,
     });
 
     const result = await analyzeWord("record", "test-api-key");
@@ -233,11 +247,7 @@ describe("analyzeWord", () => {
       ...validEnglishResponse,
       definitions: [{ meaning: "缺少詞性的定義。" }],
     };
-    setupModelResponses({
-      "gemini-3.1-flash-lite": incompleteEnglishResponse,
-      "gemini-2.5-flash-lite": incompleteEnglishResponse,
-      "gemini-2.5-flash": incompleteEnglishResponse,
-    });
+    setupModelResponses(respondFromEveryModel(incompleteEnglishResponse));
 
     await expect(analyzeWord("record", "test-api-key")).rejects.toThrow(
       "AI 回應格式暫時異常，請稍後再試。",
@@ -246,8 +256,8 @@ describe("analyzeWord", () => {
 
   it("falls back when the primary model fails", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": new Error("RESOURCE_EXHAUSTED: quota exceeded"),
-      "gemini-2.5-flash-lite": validChineseResponse,
+      [PRIMARY_MODEL]: new Error("RESOURCE_EXHAUSTED: quota exceeded"),
+      [SECOND_MODEL]: validChineseResponse,
     });
 
     const result = await analyzeWord("學習", "test-api-key");
@@ -255,17 +265,17 @@ describe("analyzeWord", () => {
     expect(result).toEqual(validChineseResponse);
     expect(getGenerativeModel).toHaveBeenCalledTimes(2);
     expect(getGenerativeModel).toHaveBeenNthCalledWith(1, {
-      model: "gemini-3.1-flash-lite",
+      model: PRIMARY_MODEL,
     });
     expect(getGenerativeModel).toHaveBeenNthCalledWith(2, {
-      model: "gemini-2.5-flash-lite",
+      model: SECOND_MODEL,
     });
   });
 
   it("falls back when the primary model returns invalid JSON", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": "not-json",
-      "gemini-2.5-flash-lite": validChineseResponse,
+      [PRIMARY_MODEL]: "not-json",
+      [SECOND_MODEL]: validChineseResponse,
     });
 
     const result = await analyzeWord("學習", "test-api-key");
@@ -276,12 +286,12 @@ describe("analyzeWord", () => {
 
   it("falls back when the primary model returns an incomplete response", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": {
+      [PRIMARY_MODEL]: {
         queryWord: "學習",
         definitions: [],
         etymologyBlocks: [],
       },
-      "gemini-2.5-flash-lite": validChineseResponse,
+      [SECOND_MODEL]: validChineseResponse,
     });
 
     const result = await analyzeWord("學習", "test-api-key");
@@ -292,11 +302,26 @@ describe("analyzeWord", () => {
 
   it("falls back when the primary model returns a malformed etymology block", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": {
+      [PRIMARY_MODEL]: {
         ...validChineseResponse,
         etymologyBlocks: [{ type: "foreign", value: "   " }],
       },
-      "gemini-2.5-flash-lite": validChineseResponse,
+      [SECOND_MODEL]: validChineseResponse,
+    });
+
+    const result = await analyzeWord("學習", "test-api-key");
+
+    expect(result).toEqual(validChineseResponse);
+    expect(getGenerativeModel).toHaveBeenCalledTimes(2);
+  });
+
+  it("falls back when the etymology does not match the query", async () => {
+    const { getGenerativeModel } = setupModelResponses({
+      [PRIMARY_MODEL]: {
+        ...validChineseResponse,
+        etymologyBlocks: validChineseResponse.etymologyBlocks.slice(0, 1),
+      },
+      [SECOND_MODEL]: validChineseResponse,
     });
 
     const result = await analyzeWord("學習", "test-api-key");
@@ -310,11 +335,7 @@ describe("analyzeWord", () => {
       ...validChineseResponse,
       etymologyBlocks: [{ type: "character", char: "學" }],
     };
-    setupModelResponses({
-      "gemini-3.1-flash-lite": malformedResponse,
-      "gemini-2.5-flash-lite": malformedResponse,
-      "gemini-2.5-flash": malformedResponse,
-    });
+    setupModelResponses(respondFromEveryModel(malformedResponse));
 
     await expect(analyzeWord("學習", "test-api-key")).rejects.toThrow(
       "AI 回應格式暫時異常，請稍後再試。",
@@ -323,10 +344,10 @@ describe("analyzeWord", () => {
 
   it("falls back when the primary model has a model-specific access error", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": new Error(
+      [PRIMARY_MODEL]: new Error(
         "User location is not supported for this model or access is denied",
       ),
-      "gemini-2.5-flash-lite": validChineseResponse,
+      [SECOND_MODEL]: validChineseResponse,
     });
 
     const result = await analyzeWord("學習", "test-api-key");
@@ -337,8 +358,8 @@ describe("analyzeWord", () => {
 
   it("fails fast when the API key is invalid", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": new Error("API key not valid"),
-      "gemini-2.5-flash-lite": validChineseResponse,
+      [PRIMARY_MODEL]: new Error("API key not valid"),
+      [SECOND_MODEL]: validChineseResponse,
     });
 
     await expect(analyzeWord("學習", "test-api-key")).rejects.toThrow(
@@ -349,8 +370,8 @@ describe("analyzeWord", () => {
 
   it("fails fast for generic unauthorized errors", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": new Error("401 Unauthorized access"),
-      "gemini-2.5-flash-lite": validChineseResponse,
+      [PRIMARY_MODEL]: new Error("401 Unauthorized access"),
+      [SECOND_MODEL]: validChineseResponse,
     });
 
     await expect(analyzeWord("學習", "test-api-key")).rejects.toThrow(
@@ -361,9 +382,9 @@ describe("analyzeWord", () => {
 
   it("throws a user-friendly error when all models fail", async () => {
     setupModelResponses({
-      "gemini-3.1-flash-lite": new Error("RESOURCE_EXHAUSTED: quota exceeded"),
-      "gemini-2.5-flash-lite": new Error("rate-limits exceeded"),
-      "gemini-2.5-flash": new Error("quota exceeded"),
+      ...respondFromEveryModel(new Error("quota exceeded")),
+      [PRIMARY_MODEL]: new Error("RESOURCE_EXHAUSTED: quota exceeded"),
+      [SECOND_MODEL]: new Error("rate-limits exceeded"),
     });
 
     await expect(analyzeWord("學習", "test-api-key")).rejects.toThrow(
@@ -373,7 +394,7 @@ describe("analyzeWord", () => {
 
   it("does not call Gemini for invalid input", async () => {
     const { getGenerativeModel } = setupModelResponses({
-      "gemini-3.1-flash-lite": validChineseResponse,
+      [PRIMARY_MODEL]: validChineseResponse,
     });
 
     await expect(analyzeWord("", "test-api-key")).rejects.toThrow(
