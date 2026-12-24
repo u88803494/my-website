@@ -35,7 +35,7 @@ const HeroImage: React.FC<HeroImageProps> = ({ alt }) => {
           className="h-full w-full object-cover object-top"
           height={256}
           priority
-          src="/images/my-photo.jpeg"
+          src="/images/henry-lee-portrait.jpeg"
           width={256}
         />
       </motion.div>

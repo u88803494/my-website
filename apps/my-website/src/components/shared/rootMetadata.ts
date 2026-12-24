@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 // metadata merging is object replacement, not a deep merge), so pages without a dedicated
 // share image (e.g. blog posts, the blog list) must fall back to this image explicitly —
 // it is not inherited automatically
-export const DEFAULT_OG_IMAGE_URL = "https://henryleelab.com/images/my-photo.jpeg";
+export const DEFAULT_OG_IMAGE_URL = "https://henryleelab.com/images/henry-lee-portrait.jpeg";
 
 const sharedMetadata: Metadata = {
   authors: [{ name: "Henry Lee", url: "https://henryleelab.com" }],

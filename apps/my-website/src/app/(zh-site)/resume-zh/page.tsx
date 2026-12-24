@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       {
         alt: "Henry Lee 頭像",
         height: 512,
-        url: "https://henryleelab.com/images/my-photo.jpeg",
+        url: "https://henryleelab.com/images/henry-lee-portrait.jpeg",
         width: 512,
       },
     ],
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     description,
-    images: ["https://henryleelab.com/images/my-photo.jpeg"],
+    images: ["https://henryleelab.com/images/henry-lee-portrait.jpeg"],
     title,
   },
 };
