@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://henryleelab.com/ai-chat",
   },
-  description: "與多種 AI 模型對話，支援 Gemini、Llama、Mistral 等多種模型切換",
+  description: "與多種 AI 模型對話，可切換 Gemini、Groq、Mistral 的模型",
   title: "AI Chat - Henry Lee",
 };
 

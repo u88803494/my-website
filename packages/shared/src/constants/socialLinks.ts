@@ -1,7 +1,7 @@
 export const SOCIAL_LINKS = {
   EMAIL: "yhlscallop@gmail.com",
   GITHUB: "https://github.com/u88803494",
-  LINKEDIN: "https://www.linkedin.com/in/yu-hao-lee-a6a42179/",
+  LINKEDIN: "https://www.linkedin.com/in/henryleelab/",
   MEDIUM: "https://medium.com/@hugh-program-learning-diary-js",
   RESUME: "https://www.cake.me/yuhao-lee",
 } as const;
@@ -20,10 +20,10 @@ export const CONTACT_LINKS = [
     tooltip: "LinkedIn: 我的職業檔案",
   },
   {
-    href: SOCIAL_LINKS.MEDIUM,
-    key: "medium",
-    label: "Medium",
-    tooltip: "Medium: 看我的技術文章",
+    href: "/blog",
+    key: "blog",
+    label: "Blog",
+    tooltip: "Blog: 看我的文章",
   },
   {
     href: SOCIAL_LINKS.RESUME,

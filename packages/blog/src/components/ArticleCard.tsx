@@ -24,7 +24,7 @@ export function ArticleCard({ post }: ArticleCardProps) {
 
   return (
     <article className="border-base-300 group relative border-b py-8 first:pt-0 last:border-b-0">
-      <time className="text-base-content/50 text-xs" dateTime={post.date}>
+      <time className="text-base-content/70 text-xs" dateTime={post.date}>
         {formattedDate}
       </time>
 
@@ -42,7 +42,7 @@ export function ArticleCard({ post }: ArticleCardProps) {
 
       <p className="text-base-content/70 mt-2 line-clamp-2 text-sm sm:text-base">{post.description}</p>
 
-      <div className="text-base-content/50 mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+      <div className="text-base-content/70 mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <span>{post.readTime}</span>
         {visibleTags.length > 0 && (
           <>

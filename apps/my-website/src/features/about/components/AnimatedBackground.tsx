@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const AnimatedBackground = () => {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden">
       {/* 主要粒子動畫 */}
       {[...Array(15)].map((_, i) => (
         <motion.div

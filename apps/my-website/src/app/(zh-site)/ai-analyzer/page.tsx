@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     canonical: "https://henryleelab.com/ai-analyzer",
   },
   description: "想不到怎麼下提示詞嗎？用用這個工具，或許你可以釐清你的需求。",
-  title: "AI Prompt 生成器 | Henry Lee",
+  title: "AI 需求分析器 | Henry Lee",
 };
 
 /**

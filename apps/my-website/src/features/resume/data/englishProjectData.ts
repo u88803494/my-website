@@ -7,14 +7,13 @@ const projectTranslations: Array<Pick<Project, "category" | "description" | "tit
     category: "AI Tool · Independent Project",
     description: {
       features: [
-        "Switch between multiple AI models through a consistent chat experience",
-        "Stream responses to reduce perceived LLM latency",
-        "Render complete Markdown with syntax-highlighted code",
-        "Manage and export conversation history",
-        "Use the Vercel AI SDK as a unified model interface",
+        "Switches between Gemini, Groq, and Mistral models, so users are not limited by a single model's quota or capability",
+        "Streams responses as they are generated, without waiting for the full reply",
+        "Renders full Markdown, including syntax-highlighted code, lists, and headings",
+        "Uses the Vercel AI SDK as a unified model interface",
       ],
       intro:
-        "An intelligent multi-model chat interface with streaming responses, demonstrating the delivery of AI-native product experiences.",
+        "A frontend application designed for LLM conversations, addressing two problems: being limited to a single model and slow-feeling responses.",
     },
     title: "AI Chat · Multi-Model Conversation Interface",
   },
@@ -23,14 +22,13 @@ const projectTranslations: Array<Pick<Project, "category" | "description" | "tit
     description: {
       features: [
         "Built with Next.js 16, TypeScript, Tailwind CSS, and the App Router",
-        "Integrates independently developed AI Dictionary and AI Analyzer tools",
-        "Automatically synchronizes and presents Medium articles",
+        "Integrates three self-built AI tools (AI Chat, AI Dictionary, and AI Analyzer), connected to Google Gemini, Groq, and Mistral",
+        "Self-hosted blog: converted Medium articles to MDX and now publishes them on this site, with syntax highlighting and a table of contents",
         "Responsive design with purposeful motion",
         "Presents skills, projects, and professional experience",
         "Includes SEO and social sharing metadata",
       ],
-      intro:
-        "A modern personal platform combining a resume, project portfolio, AI tools, and automated Medium content to demonstrate end-to-end product development.",
+      intro: "A personal website combining my resume, project portfolio, AI tools, and a self-hosted blog.",
     },
     title: "Henry Lee Personal Website",
   },
@@ -39,15 +37,16 @@ const projectTranslations: Array<Pick<Project, "category" | "description" | "tit
     description: {
       features: [
         "Presents definitions, etymology, and examples in structured learning cards",
+        "Model fallback: automatically switches to the next Gemini model when one fails",
         "Provides a learning mode with completion and undo actions",
         "Uses responsive feedback and animation for search and learning states",
         "Includes strict validation and error handling",
-        "Uses Google Gemini to analyze Traditional Chinese words and phrases",
+        "Uses Google Gemini to analyze Chinese and English words",
       ],
       intro:
-        "An AI-powered Traditional Chinese dictionary that combines definitions, etymology, examples, and interactive learning cards.",
+        "A dictionary combining AI and etymology to help users understand what words mean and where they come from.",
     },
-    title: "AI Traditional Chinese Dictionary",
+    title: "AI Dictionary · Chinese-English Etymology Dictionary",
   },
   {
     category: "AI Tool · Independent Project",
@@ -79,18 +78,18 @@ const projectTranslations: Array<Pick<Project, "category" | "description" | "tit
     title: "New Dictionary",
   },
   {
-    category: "Static Commerce Site · AI Collaboration Project",
+    category: "E-Commerce Frontend · Freelance · AI Collaboration",
     description: {
       features: [
-        "Completed design-to-deployment in three working days with AI-assisted development",
-        "Built with Next.js, TypeScript, and Tailwind CSS and deployed on Vercel",
-        "Includes static category switching and product hover interactions",
+        "Built and deployed in three working days, with AI helping write the UI",
+        "Built with Next.js, TypeScript, and Tailwind CSS, with a demo deployed on Vercel",
+        "Category switching and product hover interactions (frontend only, with mock data)",
         "Provides a fully responsive experience",
       ],
       intro:
-        "An experiment in AI-assisted delivery that produced a professional responsive product showcase from scratch under a tight schedule.",
+        "A freelance project: built the responsive home and product listing pages from Figma designs. It was also my first project where AI helped write much of the UI.",
     },
-    title: "Tzu Chi Product Showcase",
+    title: "Buddhist Goods E-Commerce Site",
   },
   {
     category: "React Blog · Learning Project",

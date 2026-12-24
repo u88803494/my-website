@@ -33,13 +33,24 @@ const Skills: React.FC<SkillsProps> = ({ backgroundClass, content, sectionId }) 
         <div className="not-prose grid grid-cols-1 gap-8 md:grid-cols-2">
           {content.categories.map((category, index) => (
             <SkillCategory
+              id={category.id}
               index={index}
               key={category.id}
-              level={category.level}
               skills={category.skills}
               title={category.title}
             />
           ))}
+        </div>
+
+        <div className="not-prose mt-12 text-center">
+          <h3 className="text-base-content mb-4 text-xl font-bold">{content.languages.heading}</h3>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {content.languages.items.map((language) => (
+              <li className="badge badge-outline badge-lg" key={language}>
+                {language}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

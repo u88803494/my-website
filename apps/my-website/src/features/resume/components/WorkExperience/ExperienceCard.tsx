@@ -39,27 +39,37 @@ const ExperienceCard = ({ achievementHeading, achievementSeparator, experience }
             {experience.period && <p className="text-base-content/80 text-sm">{experience.period}</p>}
           </div>
         </div>
-        <div className="mb-6">
-          <h4 className="text-base-content mb-3 text-lg font-semibold">{achievementHeading}</h4>
-          <ul className={`grid gap-3 ${getAchievementGridClass(experience.achievements.length)}`}>
-            {experience.achievements.map((achievement, achievementIndex) => (
-              <li
-                className="text-base-content/80 flex items-start gap-2 text-sm leading-relaxed"
-                key={achievementIndex}
-              >
-                <CheckCircle2 className="text-secondary mt-0.5 h-5 w-5 shrink-0" />
-                <p>
-                  <strong className="text-base-content font-bold">
-                    {achievement.title}
-                    {achievementSeparator}
-                  </strong>
-                  {achievement.description}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {experience.techStackGroups && (
+        {experience.summary && <p className="text-base-content/80 text-sm leading-relaxed">{experience.summary}</p>}
+        {experience.achievementGroups.length > 0 && (
+          <div className="mb-6">
+            <h4 className="text-base-content mb-3 text-lg font-semibold">{achievementHeading}</h4>
+            <div className="space-y-6">
+              {experience.achievementGroups.map((group, groupIndex) => (
+                <div key={group.title ?? groupIndex}>
+                  {group.title && <h5 className="text-base-content mb-3 font-semibold">{group.title}</h5>}
+                  <ul className={`grid gap-3 ${getAchievementGridClass(group.achievements.length)}`}>
+                    {group.achievements.map((achievement) => (
+                      <li
+                        className="text-base-content/80 flex items-start gap-2 text-sm leading-relaxed"
+                        key={achievement.title}
+                      >
+                        <CheckCircle2 className="text-secondary mt-0.5 h-5 w-5 shrink-0" />
+                        <p>
+                          <strong className="text-base-content font-bold">
+                            {achievement.title}
+                            {achievementSeparator}
+                          </strong>
+                          {achievement.description}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        {experience.techStackGroups.length > 0 && (
           <div className="flex flex-wrap gap-8">
             {experience.techStackGroups.map((group, groupIdx) => (
               <div className="min-w-[120px]" key={group.label}>

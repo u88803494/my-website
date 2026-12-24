@@ -18,7 +18,7 @@ const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({ backgroundClass, co
   const isDev = process.env.NODE_ENV === "development";
 
   return (
-    <section className={cn("py-16", backgroundClass)} id={sectionId}>
+    <section className={cn("scroll-mt-6 py-16", backgroundClass)} id={sectionId}>
       <div className="container mx-auto px-4">
         {/* 標題區域 */}
         <div className="mb-12 text-center">

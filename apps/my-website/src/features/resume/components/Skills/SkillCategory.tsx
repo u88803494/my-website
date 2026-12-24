@@ -1,48 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Eye, Star, Zap } from "lucide-react";
+import { Monitor, Server, Sparkles, Wrench } from "lucide-react";
 import React from "react";
 
-import { type Skill } from "@/data/skillData";
+import { type Skill, type SkillCategory as SkillCategoryData } from "@/data/skillData";
 import { cn } from "@/utils/cn";
 
 interface SkillCategoryProps {
+  id: SkillCategoryData["id"];
   index: number;
-  level: "expert" | "familiar" | "proficient";
   skills: Skill[];
   title: string;
 }
 
-const SkillCategory: React.FC<SkillCategoryProps> = ({ index, level, skills, title }) => {
-  const getLevelConfig = () => {
-    switch (level) {
-      case "familiar":
-        return {
-          accentColor: "text-cyan-500",
-          badgeVariant: "border-cyan-500 text-cyan-600",
-          icon: <Eye className="h-5 w-5" />,
-          label: "Familiar",
-        };
-      case "proficient":
-        return {
-          accentColor: "text-primary",
-          badgeVariant: "badge-primary",
-          icon: <Zap className="h-5 w-5" />,
-          label: "Proficient",
-        };
-      case "expert":
-      default:
-        return {
-          accentColor: "text-success",
-          badgeVariant: "badge-success",
-          icon: <Star className="h-5 w-5" />,
-          label: "Expert",
-        };
-    }
-  };
+const categoryStyles = {
+  "ai-applications": {
+    accentColor: "text-success",
+    badgeVariant: "badge-success",
+    icon: <Sparkles className="h-5 w-5" />,
+  },
+  backend: {
+    accentColor: "text-cyan-500",
+    badgeVariant: "border-cyan-500 text-cyan-600",
+    icon: <Server className="h-5 w-5" />,
+  },
+  frontend: {
+    accentColor: "text-success",
+    badgeVariant: "badge-success",
+    icon: <Monitor className="h-5 w-5" />,
+  },
+  "tools-workflow": {
+    accentColor: "text-primary",
+    badgeVariant: "badge-primary",
+    icon: <Wrench className="h-5 w-5" />,
+  },
+} satisfies Record<SkillCategoryData["id"], { accentColor: string; badgeVariant: string; icon: React.ReactNode }>;
 
-  const config = getLevelConfig();
+const SkillCategory: React.FC<SkillCategoryProps> = ({ id, index, skills, title }) => {
+  const config = categoryStyles[id];
 
   return (
     <motion.div
@@ -59,10 +55,7 @@ const SkillCategory: React.FC<SkillCategoryProps> = ({ index, level, skills, tit
       <div className="card-body p-6">
         <div className="mb-4 flex items-center">
           <div className={cn(config.accentColor, "mr-3")}>{config.icon}</div>
-          <div>
-            <h3 className="card-title text-base-content text-xl font-bold">{title}</h3>
-            <p className={cn("text-sm font-semibold", config.accentColor)}>({config.label})</p>
-          </div>
+          <h3 className="card-title text-base-content text-xl font-bold">{title}</h3>
         </div>
 
         <div className="space-y-2">

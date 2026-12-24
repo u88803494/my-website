@@ -14,22 +14,22 @@ interface HeroContentProps {
 
 const HeroContent: React.FC<HeroContentProps> = ({ contactLinkLocale, content }) => {
   return (
-    <div className="card-body flex max-w-2xl flex-col gap-6 p-0 text-center lg:text-left">
+    <div className="card-body flex max-w-2xl flex-col gap-3 p-0 text-center sm:gap-6 lg:text-left">
       <motion.h1
         animate={{ opacity: 1, y: 0 }}
         className="card-title mb-2 text-4xl font-bold lg:text-6xl"
         initial={{ opacity: 0, y: 30 }}
-        transition={{ delay: 0.3, duration: 0.6 }}
+        transition={{ duration: 0.5 }}
       >
         <span>{content.greeting}</span>
-        <TypewriterText delay={0.8} text={content.name} />
+        <TypewriterText delay={0.1} text={content.name} />
       </motion.h1>
 
       <motion.h2
         animate={{ opacity: 1, y: 0 }}
         className="text-secondary mb-2 text-xl font-semibold lg:text-2xl"
         initial={{ opacity: 0, y: 30 }}
-        transition={{ delay: 0.5, duration: 0.6 }}
+        transition={{ delay: 0.05, duration: 0.5 }}
       >
         {content.title}
       </motion.h2>
@@ -38,7 +38,7 @@ const HeroContent: React.FC<HeroContentProps> = ({ contactLinkLocale, content })
         animate={{ opacity: 1, y: 0 }}
         className="text-base-content/70 mb-2 text-lg font-medium lg:text-xl"
         initial={{ opacity: 0, y: 30 }}
-        transition={{ delay: 0.6, duration: 0.6 }}
+        transition={{ delay: 0.1, duration: 0.5 }}
       >
         {content.subtitle}
       </motion.p>
@@ -49,7 +49,7 @@ const HeroContent: React.FC<HeroContentProps> = ({ contactLinkLocale, content })
             animate={{ opacity: 1, y: 0 }}
             initial={{ opacity: 0, y: 30 }}
             key={paragraph}
-            transition={{ delay: 0.7 + index * 0.2, duration: 0.6 }}
+            transition={{ delay: 0.15 + index * 0.05, duration: 0.5 }}
             whileHover={{ x: 5 }}
           >
             {paragraph}
@@ -62,7 +62,7 @@ const HeroContent: React.FC<HeroContentProps> = ({ contactLinkLocale, content })
         animate={{ opacity: 1, y: 0 }}
         className="mt-2 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start"
         initial={{ opacity: 0, y: 30 }}
-        transition={{ delay: 1.5, duration: 0.6 }}
+        transition={{ delay: 0.3, duration: 0.5 }}
       >
         <motion.button
           className="btn btn-primary btn-lg group tooltip tooltip-custom tooltip-top relative overflow-hidden shadow-md transition-all hover:shadow-xl"
@@ -105,7 +105,7 @@ const HeroContent: React.FC<HeroContentProps> = ({ contactLinkLocale, content })
         animate={{ opacity: 1, y: 0 }}
         className="mt-6 flex justify-center gap-4 lg:justify-start"
         initial={{ opacity: 0, y: 30 }}
-        transition={{ delay: 1.7, duration: 0.6 }}
+        transition={{ delay: 0.3, duration: 0.5 }}
       >
         <ContactLinks locale={contactLinkLocale} variant="circle" />
       </motion.div>

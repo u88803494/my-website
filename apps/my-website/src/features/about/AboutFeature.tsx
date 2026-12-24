@@ -13,11 +13,11 @@ const AboutFeature: React.FC = () => {
       {/* 主要內容 */}
       <div className="relative z-10 container mx-auto max-w-4xl px-4 py-12">
         <AboutHero />
-        <main>
+        <div>
           <StorySection />
           <PhilosophySection />
           <TechStackSection />
-        </main>
+        </div>
       </div>
     </div>
   );

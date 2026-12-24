@@ -2,97 +2,148 @@ import { type Experience } from "@packages/shared/types";
 
 const experiences: Experience[] = [
   {
-    achievements: [
+    achievementGroups: [
       {
-        description: (
-          <>
-            建立個人品牌技術平台 (henryleelab.com)，整合 <strong>AI Chat</strong>、<strong>AI Dictionary</strong>、
-            <strong>AI Analyzer</strong> 等多個 AI 應用模組，展現完整的產品開發能力。
-          </>
-        ),
-        title: "AI 應用開發與整合",
+        title: "專案支援：保母媒合平台（Sep 2025 ~ Jan 2026）",
+        achievements: [
+          {
+            description: (
+              <>
+                加入兩人前端團隊，<strong>不到四個月</strong>完成平台主要功能
+              </>
+            ),
+            title: "新創前端開發",
+          },
+          { description: <>完成個人主頁、相簿、話題、追蹤與會員管理中心</>, title: "社群與會員功能" },
+          {
+            description: <>整合 Google、LINE、Facebook 與手機四種註冊方式，以 OpenAPI 自動產生型別、zod 驗證資料</>,
+            title: "註冊登入",
+          },
+          {
+            description: <>導入 TanStack Query、重寫 API 請求層，用 MSW 模擬 API，前端不必等後端就能開發</>,
+            title: "API 請求層",
+          },
+          { description: <>發現忘記密碼流程可能讓帳號被冒領，推動團隊修改設計</>, title: "帳號安全" },
+          { description: <>用 Claude Code 把需求整理成規格再實作</>, title: "AI 輔助開發" },
+        ],
       },
       {
-        description: (
-          <>
-            開發 <strong>Streaming UI</strong> 互動介面，解決 LLM 回應延遲的使用者體驗問題，實現即時串流顯示與 Markdown
-            渲染。
-          </>
-        ),
-        title: "AI-Native 介面設計",
+        title: "自有產品：HenryLeeLab.com（Jun 2025 ~ 至今）",
+        achievements: [
+          {
+            description: (
+              <>以 Next.js 16 與 Turborepo 建立 Monorepo 平台，整合 AI Chat、AI Dictionary、AI Analyzer 與自架部落格</>
+            ),
+            title: "平台架構",
+          },
+          { description: <>中英字源字典，Gemini 模型失敗時自動換備援模型</>, title: "AI Dictionary" },
+          { description: <>可切換 Gemini、Groq、Mistral 的模型，支援串流回應</>, title: "AI Chat" },
+        ],
       },
       {
-        description: (
-          <>
-            建立基於 <strong>Claude Code</strong> 的文件驅動開發流程，達成每日交付 <strong>1-2 個</strong>
-            生產就緒功能的目標。
-          </>
-        ),
-        title: "開發流程創新",
+        title: "海外進修與客戶開發：澳洲（Jan 2026 ~ Aug 2026）",
+        achievements: [
+          {
+            description: (
+              <>旅居七個月進修；以英文洽談長期遠端合作並達成時薪共識，另為當地裝修業者完成網站需求訪談與報價</>
+            ),
+            title: "客戶開發",
+          },
+        ],
       },
       {
-        description: <>提供 AI 整合與前端架構諮詢，協助團隊導入現代化開發工具與 AI-Native 開發模式。</>,
-        title: "技術顧問服務",
+        title: "其他專案",
+        achievements: [
+          { description: <>佛教用品電商網站前端，依 Figma 完成響應式首頁與商品列表頁（Jun 2025）</>, title: "接案" },
+          {
+            description: (
+              <>醫院資訊系統（HIS）前端，開發人員選擇器，包含資料表格、搜尋篩選與 API 串接（Apr 2025 ~ May 2025）</>
+            ),
+            title: "專案支援",
+          },
+        ],
       },
     ],
-    company: "獨立開發 / 自由工作者",
+    company: "獨立開發 / 專案支援",
     logoUrl: "/images/logos/freelance.svg",
-    period: "Apr 2024 ~ Present",
+    period: "Nov 2024 ~ Present",
     role: "Senior Software Engineer",
     techStackGroups: [
       {
-        items: ["Vercel AI SDK", "Google Gemini API", "Claude Code", "Streaming UI"],
-        label: "AI 開發",
+        items: ["Next.js 16 (App Router)", "React 19", "TypeScript", "TanStack Query", "Tailwind CSS", "Turborepo"],
+        label: "前端",
       },
-      {
-        items: ["Next.js 16", "TypeScript", "TanStack Query", "Tailwind CSS"],
-        label: "前端技術",
-      },
+      { items: ["Vercel AI SDK", "Google Gemini API", "Prompt Engineering", "Streaming UI"], label: "AI" },
+      { items: ["Claude Code", "文件驅動開發"], label: "開發流程" },
     ],
   },
   {
-    achievements: [
+    achievementGroups: [],
+    company: "領導能力與溝通進修",
+    logoUrl: "/images/logos/personal-development.svg",
+    period: "Apr 2024 ~ Oct 2024",
+    summary: "進修個人能力與溝通，並赴加勒比海地區參加領導力課程，與多國學員以英文溝通。",
+    techStackGroups: [],
+  },
+  {
+    achievementGroups: [
       {
-        description: (
-          <>
-            主導視訊看診系統 Web 介面的開發與規劃，包括醫生端、病人端(LINE Mini)、與行政端，採用 Mono Repo
-            架構整合多專案。
-          </>
-        ),
-        title: "協同設計與開發遠距看診系統",
-      },
-      {
-        description: (
-          <>成功部署 Twilio SDK，克服技術整合難題，簡化串接流程，實現視訊看診與螢幕分享功能，滿足醫患遠距看診需求。</>
-        ),
-        title: "視訊功能實現與流程簡化",
-      },
-      {
-        description: (
-          <>
-            提出創新開發方式，將開發成本降低 <strong>50%</strong>，並改進 UI/UX/DX 設計，顯著提升開發便利性{" "}
-            <strong>60%</strong>。
-          </>
-        ),
-        title: "成本與效能優化",
-      },
-      {
-        description: (
-          <>改進前後端數據流邏輯，透過 TypeScript 增強同步性與程式碼可讀性，顯著提升開發效率與程式碼維護性。</>
-        ),
-        title: "技術升級與數據流優化",
-      },
-      {
-        description: (
-          <>
-            完成公司 React 產品線升級至最新版本，重構程式碼 <strong>99%</strong>，全面提升產品穩定性與開發體驗(DX)。
-          </>
-        ),
-        title: "全面升級與專案重構",
-      },
-      {
-        description: <>率先在團隊導入 AI 輔助開發工具，提升程式碼撰寫效率與品質，為後續 AI 應用開發奠定基礎。</>,
-        title: "AI 輔助開發導入",
+        achievements: [
+          {
+            description: (
+              <>
+                在前後端共用的 Nx Monorepo 中主導新版遠距看診平台的 Web 架構，建立第一個 Web 專案，行政後台、藥局端等
+                Web 專案都沿用這套架構
+              </>
+            ),
+            title: "Web 前端架構",
+          },
+          {
+            description: (
+              <>
+                主責新舊版醫生端並接手舊版行政後台；負責各 Web 端的整體結構，持續修正與重構其他端的程式碼，也協助病人端
+                App 除錯
+              </>
+            ),
+            title: "多端開發",
+          },
+          {
+            description: <>完成掛號、選科別與時段、看診與視訊流程，並整合 LINE LIFF 登入</>,
+            title: "病人端 LINE Mini App",
+          },
+          { description: <>研究 Twilio SDK 後重新設計串接方式，完成視訊、螢幕分享與全螢幕切換</>, title: "視訊看診" },
+          {
+            description: (
+              <>
+                提議把視訊改成浮動小窗，醫生可在同一頁開處方，不必另做一套視訊頁，估計
+                <strong>省下該功能約 50% 的開發成本</strong>
+              </>
+            ),
+            title: "產品設計",
+          },
+          {
+            description: (
+              <>
+                把登入、權限路由、全域狀態與版面拆成各 Web 端共用的函式庫，任職期間建立
+                <strong>約 60 個前端函式庫</strong>，並提議沿用後端 DTO 作為共用型別
+              </>
+            ),
+            title: "共用前端基礎",
+          },
+          {
+            description: (
+              <>
+                為了解決畫面閃白，把舊版醫生端升級到 <strong>React 18</strong>，改用 Airbnb ESLint 並導入
+                Prettier、Husky；<strong>三天內修正約 300～500 個錯誤</strong>並重構多個核心元件，改動幾乎遍及整個專案
+              </>
+            ),
+            title: "技術升級",
+          },
+          {
+            description: <>2023 年初開始用 ChatGPT 查技術問題、排除 TypeScript 型別錯誤與重構程式碼</>,
+            title: "AI 輔助開發",
+          },
+        ],
       },
     ],
     company: "健康益友股份有限公司",
@@ -101,40 +152,59 @@ const experiences: Experience[] = [
     role: "前端工程師",
     techStackGroups: [
       {
-        items: ["Nextjs", "TypeScript", "styled-components", "MUI", "Nxjs(mono)", "React-Query", "Line LIFF"],
-        label: "前端相關",
+        items: [
+          "Next.js",
+          "TypeScript",
+          "styled-components",
+          "MUI",
+          "Nx (Monorepo)",
+          "React Query",
+          "Zustand",
+          "LINE LIFF",
+        ],
+        label: "前端",
       },
-      {
-        items: ["GitHub", "Clickup", "Figma", "Twilio"],
-        label: "其他",
-      },
+      { items: ["GitHub", "ClickUp", "Figma", "Twilio"], label: "其他" },
     ],
   },
   {
-    achievements: [
+    achievementGroups: [
       {
-        description: (
-          <>
-            帶領並指導 <strong>2 名</strong>團隊成員(含 app team 主管)，協助快速上手 React 並能夠獨立開發。
-          </>
-        ),
-        title: "前端技術指導與團隊協作",
-      },
-      {
-        description: (
-          <>與 app 團隊合作，主導模組化架構設計與實現，開發多個可重用的 package 和 library，支持快速組合新專案。</>
-        ),
-        title: "設計並實現模組化架構",
-      },
-      {
-        description: (
-          <>訂定 coding style，導入 eslint、prettier、husky，優化 code review 流程，提高程式碼品質與一致性。</>
-        ),
-        title: "技術標準化與工具引入",
-      },
-      {
-        description: <>撰寫專案相關文件(如初始化 repo、資料夾結構等)，大幅降低溝通成本並統一開發規範。</>,
-        title: "文件撰寫與跨團隊協作",
+        achievements: [
+          {
+            description: (
+              <>
+                主導點數行銷平台 Web 版的架構規劃，服務麥當勞、王品等企業客戶，評估 monorepo 與 multi-repo 後採用
+                multi-repo，並建立可重複使用的共用套件
+              </>
+            ),
+            title: "架構規劃",
+          },
+          {
+            description: <>制定 Coding Style，導入 ESLint、Prettier、Husky，提升 Code Review 品質與一致性</>,
+            title: "開發規範",
+          },
+          { description: <>撰寫新 Repo 初始化、資料夾結構與命名規範，減少溝通成本</>, title: "文件與跨團隊溝通" },
+          { description: <>在既有後台製作連動欄位、快速選取等表單互動，並整理共用驗證工具</>, title: "使用體驗優化" },
+          {
+            description: (
+              <>
+                帶領 2 位工程師，引導 App 團隊的 Java 工程師從 class 與繼承轉換到 React 函式元件與
+                Hooks，並讓前端同事能獨立完成功能
+              </>
+            ),
+            title: "技術引導",
+          },
+          {
+            description: (
+              <>
+                推動先定 API 規格再開發，建議並導入 Postman 作為前後端共用的 API
+                測試工具，也提出改善錯誤回應格式與資料庫錯誤外洩的問題
+              </>
+            ),
+            title: "前後端協作",
+          },
+        ],
       },
     ],
     company: "威許移動股份有限公司",
@@ -142,53 +212,35 @@ const experiences: Experience[] = [
     period: "Sep 2021 ~ Mar 2022",
     role: "前端工程師",
     techStackGroups: [
-      {
-        items: ["React", "React Hook", "Redux toolkit", "Redux saga", "styled-components", "Tailwind"],
-        label: "前端相關",
-      },
-      {
-        items: ["GitHub", "Jira", "Clickup", "Figma", "Zeplin"],
-        label: "其他",
-      },
+      { items: ["React", "React Hook", "Redux Toolkit", "Redux Saga", "styled-components", "Tailwind"], label: "前端" },
+      { items: ["GitHub", "Jira", "ClickUp", "Figma", "Zeplin"], label: "其他" },
     ],
   },
   {
-    achievements: [
+    achievementGroups: [
       {
-        description: (
-          <>
-            於既有 DDD 架構下，獨立完成新功能的端對端開發，涵蓋 <strong>MongoDB</strong> 資料查詢設計、
-            <strong>Express.js</strong> 後端邏輯撰寫，到前端串接與呈現。
-          </>
-        ),
-        title: "全端功能開發",
-      },
-      {
-        description: (
-          <>
-            與其他同事協同改善多頻道錄影畫面讀取效率，讀取秒數從 <strong>5 秒以上</strong>變成 <strong>1 秒內</strong>
-            讀取完成。
-          </>
-        ),
-        title: "實現關鍵效能突破",
-      },
-      {
-        description: (
-          <>獨立負責公司官方網站(www.arisan.io)從舊有的 JQuery 架構遷移至 React，成功提升網站的互動性與長期可維護性。</>
-        ),
-        title: "主導官網技術棧遷移",
-      },
-      {
-        description: (
-          <>
-            開發出更有效率撰寫 SCSS 的方法及建立共用組件庫，將特定版型的開發效率提升超過 <strong>50%</strong>。
-          </>
-        ),
-        title: "提升前端開發流程效率",
-      },
-      {
-        description: <>開發出數個共用組件，以節省開發時間，並優化整頁式表單組件樣式以及架構。</>,
-        title: "開發共用組件與優化",
+        achievements: [
+          { description: <>以分層架構開發使用者與專案 API，包含分頁、權限控管、測試與文件</>, title: "後端 API" },
+          { description: <>獨立把公司官網（www.arisan.io）從 jQuery 改寫成 React</>, title: "官網改寫" },
+          {
+            description: (
+              <>
+                設計一套 SCSS 響應式寫法，不必為不同解析度重寫樣式，估計<strong>省下約一半的樣式開發時間</strong>
+                ，後來成為團隊共用的寫法
+              </>
+            ),
+            title: "樣式開發效率",
+          },
+          {
+            description: (
+              <>
+                與同事找出多頻道影像載入慢的根本原因，修正後<strong>讀取時間從 5 秒以上降到 1 秒內</strong>
+              </>
+            ),
+            title: "監視器系統",
+          },
+          { description: <>重構表單等核心元件，方便新增與更換欄位</>, title: "共用元件" },
+        ],
       },
     ],
     company: "安銳智慧股份有限公司",
@@ -196,18 +248,9 @@ const experiences: Experience[] = [
     period: "Jun 2020 ~ May 2021",
     role: "全端工程師",
     techStackGroups: [
-      {
-        items: ["React", "React Router", "React Hook", "Redux", "SCSS", "Jest"],
-        label: "前端",
-      },
-      {
-        items: ["Express.js", "TypeScript", "MongoDB", "DDD 架構", "Mocha"],
-        label: "後端",
-      },
-      {
-        items: ["GitLab", "GitLab CI/CD", "Adobe XD", "Zeplin"],
-        label: "工具",
-      },
+      { items: ["React", "React Router", "React Hook", "Redux", "SCSS", "Jest"], label: "前端" },
+      { items: ["Express.js", "TypeScript", "MongoDB", "DDD 架構", "Mocha"], label: "後端" },
+      { items: ["GitLab", "GitLab CI/CD", "Adobe XD", "Zeplin"], label: "工具" },
     ],
   },
 ];

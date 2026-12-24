@@ -118,19 +118,23 @@ const CarouselSection: React.FC<CarouselSectionProps> = ({
 
       {/* 指示器 */}
       {totalSlides > 1 && (
-        <div className="mt-8 flex justify-center gap-2">
+        <div className="mt-8 flex justify-center">
           {Array.from({ length: totalSlides }).map((_, index) => (
             <motion.button
               aria-label={content.slideLabelTemplate.replace("{number}", String(index + 1))}
               aria-pressed={index === currentSlide}
-              className={`h-2 w-2 rounded-full transition-all duration-300 ${
-                index === currentSlide ? "bg-primary w-8" : "bg-base-300 hover:bg-base-content/30"
-              }`}
+              className="group flex h-6 min-w-6 items-center justify-center"
               key={index}
               onClick={() => goToSlide(index)}
               whileHover={{ scale: 1.2 }}
               whileTap={{ scale: 0.9 }}
-            />
+            >
+              <span
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === currentSlide ? "bg-primary w-8" : "bg-base-300 group-hover:bg-base-content/30 w-2"
+                }`}
+              />
+            </motion.button>
           ))}
         </div>
       )}

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: "軟體工程、AI 應用與職涯成長的觀察與紀錄",
     type: "website",
     url: "https://henryleelab.com/blog",
-    images: [{ url: DEFAULT_OG_IMAGE_URL, width: 512, height: 512, alt: "Henry Lee 頭像" }],
+    images: [{ url: DEFAULT_OG_IMAGE_URL, width: 624, height: 624, alt: "Henry Lee 頭像" }],
   },
   twitter: {
     card: "summary",

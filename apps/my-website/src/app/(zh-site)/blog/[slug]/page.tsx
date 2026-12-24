@@ -100,7 +100,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <p className="text-base-content/60 text-lg">{post.description}</p>
 
             {/* Metadata */}
-            <div className="text-base-content/50 flex flex-wrap gap-4 text-sm">
+            <div className="text-base-content/70 flex flex-wrap gap-4 text-sm">
               <time dateTime={displayPost.metadata.dateISO}>{displayPost.metadata.dateFormatted}</time>
               <span>•</span>
               <span>{post.readTime}</span>

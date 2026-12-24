@@ -22,7 +22,6 @@ const englishRoutes: NavRoute[] = [
   { href: "/ai-dictionary", label: "AI Dictionary" },
   { href: "/ai-analyzer", label: "AI Analyzer" },
   { href: "/ai-chat", label: "AI Chat" },
-  { href: "/time-tracker", label: "Time Tracker" },
   { href: "/about", label: "About" },
 ];
 

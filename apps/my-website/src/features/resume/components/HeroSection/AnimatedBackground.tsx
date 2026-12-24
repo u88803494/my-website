@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const AnimatedBackground = () => {
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden">
       {[...Array(20)].map((_, i) => (
         <motion.div
           animate={{

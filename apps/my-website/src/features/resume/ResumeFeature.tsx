@@ -18,7 +18,7 @@ interface ResumeFeatureProps {
 
 const ResumeFeature: React.FC<ResumeFeatureProps> = ({ articles, content }) => {
   return (
-    <main>
+    <>
       <HeroSection
         backgroundClass="bg-gradient-to-br from-primary/10 via-base-100 to-secondary/10"
         contactLinkLocale={content.contactLinkLocale}
@@ -45,7 +45,7 @@ const ResumeFeature: React.FC<ResumeFeatureProps> = ({ articles, content }) => {
         content={content.contact}
         sectionId="contact"
       />
-    </main>
+    </>
   );
 };
 

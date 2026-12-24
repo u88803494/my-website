@@ -21,7 +21,7 @@ export function ArticleJsonLd({ post }: ArticleJsonLdProps) {
       "@type": "Person",
       name: "Henry Lee",
       url: "https://henryleelab.com",
-      image: "https://henryleelab.com/images/my-photo.jpeg",
+      image: "https://henryleelab.com/images/henry-lee-portrait.jpeg",
     },
     publisher: {
       "@type": "Organization",
@@ -29,7 +29,7 @@ export function ArticleJsonLd({ post }: ArticleJsonLdProps) {
       url: "https://henryleelab.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://henryleelab.com/images/my-photo.jpeg",
+        url: "https://henryleelab.com/images/henry-lee-portrait.jpeg",
       },
     },
     mainEntityOfPage: {
