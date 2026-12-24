@@ -5,7 +5,10 @@ import Image from "next/image";
 import React from "react";
 
 import ContactLinks from "@/components/shared/ContactLinks";
+import { siteConfig } from "@/constants/siteConfig";
 import { cn } from "@/utils/cn";
+
+import { aboutContent } from "../data/aboutContent";
 
 const AboutHero = () => {
   return (
@@ -15,36 +18,44 @@ const AboutHero = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-primary mb-2 text-4xl font-bold tracking-tight sm:text-5xl"
           initial={{ opacity: 0, y: 30 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
+          transition={{ delay: 0.05, duration: 0.5 }}
         >
-          Henry Lee
+          {siteConfig.name}
         </motion.h1>
 
-        <motion.h2
+        <motion.p
           animate={{ opacity: 1, y: 0 }}
           className="text-base-content/80 mb-4 text-xl font-medium"
           initial={{ opacity: 0, y: 30 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
         >
-          前端工程師 | 技術愛好者 | 分享家
-        </motion.h2>
+          {siteConfig.jobTitle.en}
+        </motion.p>
 
         <motion.p
           animate={{ opacity: 1, y: 0 }}
           className="text-base-content/90 mb-6 leading-relaxed"
           initial={{ opacity: 0, y: 30 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          whileHover={{ x: 5 }}
+          transition={{ delay: 0.15, duration: 0.5 }}
         >
-          你好，我是 Henry。一位對軟體工藝充滿熱情的前端工程師，專注於運用最新的 Web
-          技術打造高效能、高可維護性且使用者體驗卓越的應用程式。
+          {aboutContent.hero.intro}
+        </motion.p>
+
+        <motion.p
+          animate={{ opacity: 1, y: 0 }}
+          className="text-base-content/80 mb-6 leading-relaxed"
+          initial={{ opacity: 0, y: 30 }}
+          lang="en"
+          transition={{ delay: 0.2, duration: 0.5 }}
+        >
+          {aboutContent.hero.englishIntro}
         </motion.p>
 
         <motion.div
           animate={{ opacity: 1, y: 0 }}
           className="flex justify-center sm:justify-start"
           initial={{ opacity: 0, y: 30 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
+          transition={{ delay: 0.25, duration: 0.5 }}
         >
           <ContactLinks />
         </motion.div>
@@ -71,12 +82,12 @@ const AboutHero = () => {
           }}
         >
           <Image
-            alt="Henry Lee"
+            alt="Henry Lee 的照片"
             className="h-full w-full object-cover object-top"
             fill
             priority
             sizes="(max-width: 640px) 128px, 160px"
-            src="/images/henry-lee-portrait.jpeg"
+            src={aboutContent.portraitPath}
           />
         </motion.div>
       </motion.div>

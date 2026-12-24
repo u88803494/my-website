@@ -16,7 +16,7 @@ export const siteConfig = {
     height: 1000,
     path: "/images/henry-lee-portrait-20261224.jpeg",
     // Old paths redirect to the current portrait
-    retiredPaths: ["/images/my-photo.jpeg"],
+    retiredPaths: ["/images/my-photo.jpeg", "/images/henry-lee-portrait.jpeg"],
     width: 1000,
   },
   // fileName is what visitors get when downloading. Move the old path to retiredPaths when

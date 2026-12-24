@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: absoluteUrl("/about"),
   },
   description:
-    "深入了解 Henry Lee，一位熱衷於打造高效能、可維護 Web 應用的前端工程師。探索我的技術棧、專業經歷與個人理念。",
+    "Henry Lee 是專長前端的軟體工程師，也做 AI 應用和全端開發。這裡寫我怎麼做事、在想什麼，還有這個網站的由來。",
   title: "關於我 | Henry Lee",
 };
 
