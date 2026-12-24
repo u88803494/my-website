@@ -1,12 +1,12 @@
 "use client";
 
-import { SOCIAL_LINKS } from "@packages/shared/constants";
 import { cn } from "@packages/shared/utils";
 import { motion } from "framer-motion";
 import { CheckCircle, Copy, Heart, Mail } from "lucide-react";
 import React, { useState } from "react";
 
 import { ContactLinks } from "@/components/shared";
+import { siteConfig } from "@/constants/siteConfig";
 
 import type { ContactContent } from "../../types/resumeContent.types";
 
@@ -19,7 +19,7 @@ interface ContactProps {
 
 const Contact: React.FC<ContactProps> = ({ backgroundClass, contactLinkLocale, content, sectionId }) => {
   const [copied, setCopied] = useState(false);
-  const email = SOCIAL_LINKS.EMAIL;
+  const email = siteConfig.email;
 
   const copyEmail = async () => {
     try {

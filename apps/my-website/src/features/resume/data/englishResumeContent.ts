@@ -1,3 +1,5 @@
+import { siteConfig } from "@/constants/siteConfig";
+
 import type { ResumeContent } from "../types/resumeContent.types";
 import { englishExperiences } from "./englishExperienceData";
 import { englishProjects } from "./englishProjectData";
@@ -56,20 +58,20 @@ export const englishResumeContent: ResumeContent = {
   hero: {
     greeting: "Hi, I'm ",
     imageAlt: "Portrait of Henry Lee",
-    name: "Henry Lee",
+    name: siteConfig.name,
     paragraphs: [
-      "Senior Software Engineer with 5+ years of web development experience, specializing in React, Next.js, TypeScript, and generative AI products.",
+      `${siteConfig.jobTitle.en} with ${siteConfig.yearsOfExperience}+ years of web development experience, specializing in React, Next.js, TypeScript, and generative AI products.`,
       "I have worked on telemedicine video consultations, a loyalty marketing platform, a surveillance integration system, and a matching platform. I have also independently built and deployed AI products on my personal website, including AI Chat, AI Dictionary, and AI Analyzer.",
       "I have used AI in my daily development since 2023, and now follow a spec-first workflow built around Claude Code.",
     ],
     resumeDownload: {
-      fileName: "Henry-Lee-Resume-EN-2026.pdf",
-      href: "/documents/henry-lee-resume-en-20261223.pdf",
+      fileName: siteConfig.resumePdf.en.fileName,
+      href: siteConfig.resumePdf.en.path,
       label: "Download Resume",
       tooltip: "Download my resume as a PDF",
     },
     subtitle: "Frontend · AI · Full-Stack Web Development",
-    title: "Senior Software Engineer",
+    title: siteConfig.jobTitle.en,
     workCta: { label: "View My Work", tooltip: "Explore my featured projects" },
   },
   locale: "en",

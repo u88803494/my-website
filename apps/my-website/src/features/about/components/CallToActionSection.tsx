@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
-import { SOCIAL_LINKS } from "@/constants/socialLinks";
+import { siteConfig } from "@/constants/siteConfig";
 
 const CallToActionSection = () => {
   return (
@@ -12,11 +12,11 @@ const CallToActionSection = () => {
         我對新的工作機會、專案合作或單純的技術交流都抱持開放態度。期待與您聊聊！
       </p>
       <div className="flex flex-wrap items-center justify-center gap-4">
-        <Link className="btn btn-primary" href={SOCIAL_LINKS.LINKEDIN} target="_blank">
+        <Link className="btn btn-primary" href={siteConfig.social.linkedin} target="_blank">
           透過 LinkedIn 聯繫
           <ArrowRight className="h-4 w-4" />
         </Link>
-        <Link className="btn btn-outline" href={`mailto:${SOCIAL_LINKS.EMAIL}`}>
+        <Link className="btn btn-outline" href={`mailto:${siteConfig.email}`}>
           寄送 Email
         </Link>
       </div>

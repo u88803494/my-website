@@ -1,6 +1,7 @@
-import { CONTACT_LINKS } from "@packages/shared/constants";
 import { BookOpen, FileText, Mail } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
+
+import { CONTACT_LINKS } from "@/constants/socialLinks";
 
 // Define the type locally from the constant
 type ContactLink = (typeof CONTACT_LINKS)[number];
