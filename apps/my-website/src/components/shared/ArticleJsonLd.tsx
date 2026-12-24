@@ -1,3 +1,4 @@
+import { absoluteUrl, siteConfig } from "@/constants/siteConfig";
 import { getPostUrl } from "@/lib/content/posts";
 import { formatDateISO8601 } from "@/lib/date-formatting";
 import type { Post } from "#site/content";
@@ -19,17 +20,17 @@ export function ArticleJsonLd({ post }: ArticleJsonLdProps) {
     dateModified: formatDateISO8601(post.updatedDate ?? post.date),
     author: {
       "@type": "Person",
-      name: "Henry Lee",
-      url: "https://henryleelab.com",
-      image: "https://henryleelab.com/images/henry-lee-portrait-20261224.jpeg",
+      name: siteConfig.name,
+      url: siteConfig.url,
+      image: absoluteUrl(siteConfig.portrait.path),
     },
     publisher: {
       "@type": "Organization",
-      name: "Henry Lee Lab",
-      url: "https://henryleelab.com",
+      name: siteConfig.organization,
+      url: siteConfig.url,
       logo: {
         "@type": "ImageObject",
-        url: "https://henryleelab.com/images/henry-lee-portrait-20261224.jpeg",
+        url: absoluteUrl(siteConfig.portrait.path),
       },
     },
     mainEntityOfPage: {

@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@packages/shared/constants";
+import { absoluteUrl, siteConfig } from "@/constants/siteConfig";
 
 interface PersonJsonLdProps {
   jobTitle: string;
@@ -9,14 +9,14 @@ const PersonJsonLd: React.FC<PersonJsonLdProps> = ({ jobTitle, url }) => {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    image: "https://henryleelab.com/images/henry-lee-portrait-20261224.jpeg",
+    image: absoluteUrl(siteConfig.portrait.path),
     jobTitle,
-    name: "Henry Lee",
-    sameAs: [SOCIAL_LINKS.GITHUB, SOCIAL_LINKS.LINKEDIN, SOCIAL_LINKS.MEDIUM],
+    name: siteConfig.name,
+    sameAs: [siteConfig.social.github, siteConfig.social.linkedin, siteConfig.social.medium],
     url,
     worksFor: {
       "@type": "Organization",
-      name: "Henry Lee Lab",
+      name: siteConfig.organization,
     },
   };
 

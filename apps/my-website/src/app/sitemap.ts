@@ -1,15 +1,14 @@
 import type { MetadataRoute } from "next";
 
+import { absoluteUrl, siteConfig } from "@/constants/siteConfig";
 import { getAllPosts, getPostUrl } from "@/lib/content/posts";
-
-const BASE_URL = "https://henryleelab.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const allPosts = getAllPosts();
 
   const blogEntries: MetadataRoute.Sitemap = [
     {
-      url: `${BASE_URL}/blog`,
+      url: absoluteUrl("/blog"),
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
@@ -24,38 +23,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL,
+      url: siteConfig.url,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: `${BASE_URL}/about`,
+      url: absoluteUrl("/about"),
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/resume-zh`,
+      url: absoluteUrl("/resume-zh"),
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     // /projects redirects to the homepage projects section, so it stays out of the sitemap.
     {
-      url: `${BASE_URL}/ai-dictionary`,
+      url: absoluteUrl("/ai-dictionary"),
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
-      url: `${BASE_URL}/ai-analyzer`,
+      url: absoluteUrl("/ai-analyzer"),
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
-      url: `${BASE_URL}/ai-chat`,
+      url: absoluteUrl("/ai-chat"),
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,

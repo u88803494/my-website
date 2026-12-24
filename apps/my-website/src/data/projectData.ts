@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@/constants/socialLinks";
+import { absoluteUrl, siteConfig } from "@/constants/siteConfig";
 import { type Project } from "@/types/project.types";
 
 export const projects: Project[] = [
@@ -14,7 +14,7 @@ export const projects: Project[] = [
       intro: "針對 LLM 對話體驗設計的前端應用，解決「單一模型限制」與「回應延遲感」兩個問題。",
     },
     imageUrl: "/images/projects/ai-chat-conversation.png",
-    links: [{ label: "預覽網站", type: "live", url: "https://henryleelab.com/ai-chat" }],
+    links: [{ label: "預覽網站", type: "live", url: absoluteUrl("/ai-chat") }],
     techStack: ["Next.js 16", "TypeScript", "Vercel AI SDK", "Tailwind CSS", "Streaming UI"],
     title: "AI Chat - 多模型對話介面",
   },
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     },
     imageUrl: "/images/screenshots/henry-lee-homepage.png",
     links: [
-      { label: "預覽網站", type: "live", url: "https://henryleelab.com" },
+      { label: "預覽網站", type: "live", url: siteConfig.url },
       {
         label: "實作文章",
         type: "article",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       intro: "結合 AI 與字源學的字典，幫助使用者了解字詞的意思與來源。",
     },
     imageUrl: "/images/projects/ai-dictionary-etymology.png",
-    links: [{ label: "預覽網站", type: "live", url: "https://henryleelab.com/ai-dictionary" }],
+    links: [{ label: "預覽網站", type: "live", url: absoluteUrl("/ai-dictionary") }],
     techStack: ["Next.js", "TypeScript", "Google Gemini API", "React Query", "Tailwind CSS"],
     title: "AI Dictionary - 中英字源字典",
   },
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     },
     imageUrl: "/images/projects/ai-analyzer.png",
     links: [
-      { label: "預覽網站", type: "live", url: "https://henryleelab.com/ai-analyzer" },
+      { label: "預覽網站", type: "live", url: absoluteUrl("/ai-analyzer") },
       {
         label: "實作文章",
         type: "article",
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     imageUrl: "/images/projects/buddhist-shop.png",
     links: [
       { label: "預覽網站", type: "live", url: "https://buddhist-shop.vercel.app/" },
-      { label: "GitHub", type: "source", url: `${SOCIAL_LINKS.GITHUB}/buddhistShop` },
+      { label: "GitHub", type: "source", url: `${siteConfig.social.github}/buddhistShop` },
     ],
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "AI 輔助開發"],
     title: "佛教用品電商網站",
@@ -153,7 +153,7 @@ export const projects: Project[] = [
       {
         label: "GitHub 介紹",
         type: "source",
-        url: `${SOCIAL_LINKS.GITHUB}/react_blog?tab=readme-ov-file#react-spa-blog`,
+        url: `${siteConfig.social.github}/react_blog?tab=readme-ov-file#react-spa-blog`,
       },
     ],
     techStack: ["React", "Redux", "Firebase Auth", "Bootstrap"],

@@ -4,6 +4,8 @@ import { cn } from "@packages/shared/utils";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
+import { siteConfig } from "@/constants/siteConfig";
+
 interface HeroImageProps {
   alt: string;
 }
@@ -35,7 +37,7 @@ const HeroImage: React.FC<HeroImageProps> = ({ alt }) => {
           className="h-full w-full object-cover object-top"
           height={256}
           priority
-          src="/images/henry-lee-portrait-20261224.jpeg"
+          src={siteConfig.portrait.path}
           width={256}
         />
       </motion.div>

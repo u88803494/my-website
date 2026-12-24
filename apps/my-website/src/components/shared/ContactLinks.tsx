@@ -1,6 +1,8 @@
-import { CONTACT_LINKS } from "@packages/shared/constants";
 import { BookOpen, FileText, Mail } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
+
+import { siteConfig } from "@/constants/siteConfig";
+import { CONTACT_LINKS } from "@/constants/socialLinks";
 
 // Define the type locally from the constant
 type ContactLink = (typeof CONTACT_LINKS)[number];
@@ -24,11 +26,7 @@ interface ContactLinksProps {
   variant?: "circle" | "link";
 }
 
-const englishEmailHref = `mailto:${
-  CONTACT_LINKS.find(({ key }) => key === "email")
-    ?.href.split("mailto:")[1]
-    ?.split("?")[0]
-}?subject=${encodeURIComponent("I'd like to discuss your work")}&body=${encodeURIComponent("Hi Henry,\n\nI came across your portfolio and would like to discuss your experience and potential opportunities.\n\nBest regards,")}`;
+const englishEmailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent("I'd like to discuss your work")}&body=${encodeURIComponent("Hi Henry,\n\nI came across your portfolio and would like to discuss your experience and potential opportunities.\n\nBest regards,")}`;
 
 const englishLabels = {
   blog: { label: "Blog", tooltip: "Read my articles" },

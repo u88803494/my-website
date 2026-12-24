@@ -1,9 +1,11 @@
 import { AIAnalyzerFeature } from "@packages/ai-analyzer";
 import { type Metadata } from "next";
 
+import { absoluteUrl } from "@/constants/siteConfig";
+
 export const metadata: Metadata = {
   alternates: {
-    canonical: "https://henryleelab.com/ai-analyzer",
+    canonical: absoluteUrl("/ai-analyzer"),
   },
   description: "想不到怎麼下提示詞嗎？用用這個工具，或許你可以釐清你的需求。",
   title: "AI 需求分析器 | Henry Lee",

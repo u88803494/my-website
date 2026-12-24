@@ -1,3 +1,4 @@
+import { siteConfig } from "@/constants/siteConfig";
 import { experiences as traditionalChineseExperiences } from "@/data/experienceData";
 import { projects as traditionalChineseProjects } from "@/data/projectData";
 import { skillData } from "@/data/skillData";
@@ -47,20 +48,20 @@ export const traditionalChineseResumeContent: ResumeContent = {
   hero: {
     greeting: "Hi, I'm ",
     imageAlt: "Henry Lee's photo",
-    name: "Henry Lee",
+    name: siteConfig.name,
     paragraphs: [
-      "5 年以上 Web 開發經驗的 Senior Software Engineer，專長是 React、Next.js、TypeScript 與生成式 AI 應用。",
+      `${siteConfig.yearsOfExperience} 年以上 Web 開發經驗的 ${siteConfig.jobTitle.en}，專長是 React、Next.js、TypeScript 與生成式 AI 應用。`,
       "做過遠距醫療視訊看診、點數行銷後台、監視器整合系統與媒合平台，也獨立開發 AI Chat、AI Dictionary、AI Analyzer 等 AI 產品，並部署上線於個人網站。",
       "2023 年起把 AI 導入日常開發，目前以 Claude Code 建立先寫規格再實作的開發流程。",
     ],
     resumeDownload: {
-      fileName: "Henry-Lee-Resume-2026.pdf",
-      href: "/documents/henry-lee-resume-20261224.pdf",
+      fileName: siteConfig.resumePdf["zh-Hant"].fileName,
+      href: siteConfig.resumePdf["zh-Hant"].path,
       label: "Download Resume",
       tooltip: "下載我的履歷 PDF 檔案",
     },
     subtitle: "Frontend · AI · Full-Stack Web Development",
-    title: "Senior Software Engineer",
+    title: siteConfig.jobTitle.en,
     workCta: { label: "View My Work", tooltip: "瀏覽我的精選專案作品" },
   },
   locale: "zh-Hant",
