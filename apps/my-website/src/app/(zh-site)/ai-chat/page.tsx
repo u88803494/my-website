@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
+import { absoluteUrl } from "@/constants/siteConfig";
 import { AIChatFeature } from "@/features/ai-chat";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "https://henryleelab.com/ai-chat",
+    canonical: absoluteUrl("/ai-chat"),
   },
   description: "與多種 AI 模型對話，可切換 Gemini、Groq、Mistral 的模型",
   title: "AI Chat - Henry Lee",

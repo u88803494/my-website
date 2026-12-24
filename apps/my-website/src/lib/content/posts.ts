@@ -8,6 +8,7 @@
 import type { PostSummary } from "@packages/blog/types";
 import { posts as allPostsData } from "@velite/index.js";
 
+import { siteConfig } from "@/constants/siteConfig";
 import { formatDateISO8601, formatDateLocalized, formatDateSimple } from "@/lib/date-formatting";
 import type { Post } from "#site/content";
 
@@ -77,14 +78,12 @@ export function getAdjacentPosts(slug: string): { prev: Post | null; next: Post 
   };
 }
 
-const SITE_URL = "https://henryleelab.com";
-
 // Re-exported so existing callers keep importing from "@/lib/content/posts".
 export { getPostPath };
 
 /** The absolute canonical URL for a post. */
 export function getPostUrl(post: Pick<Post, "slug">): string {
-  return `${SITE_URL}${getPostPath(post)}`;
+  return `${siteConfig.url}${getPostPath(post)}`;
 }
 
 export interface PostMetadata {

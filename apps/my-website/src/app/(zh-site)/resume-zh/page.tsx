@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 
 import PersonJsonLd from "@/components/shared/PersonJsonLd";
+import { absoluteUrl, siteConfig } from "@/constants/siteConfig";
 import ResumeFeature, { traditionalChineseResumeContent } from "@/features/resume";
 import { getAllPosts } from "@/lib/content/posts";
 import { buildResumeArticles } from "@/lib/content/resume-articles";
 
 const description = "Henry Lee 的繁體中文履歷，展示前端、AI 與全端 Web 開發經驗、專案作品、專業技能與技術文章。";
-const title = "Henry Lee - 資深軟體工程師繁中履歷";
+const title = `Henry Lee - ${siteConfig.jobTitle["zh-Hant"]}繁中履歷`;
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "https://henryleelab.com/resume-zh",
+    canonical: absoluteUrl("/resume-zh"),
   },
   description,
   openGraph: {
@@ -18,20 +19,20 @@ export const metadata: Metadata = {
     images: [
       {
         alt: "Henry Lee 頭像",
-        height: 1000,
-        url: "https://henryleelab.com/images/henry-lee-portrait-20261224.jpeg",
-        width: 1000,
+        height: siteConfig.portrait.height,
+        url: absoluteUrl(siteConfig.portrait.path),
+        width: siteConfig.portrait.width,
       },
     ],
     title,
     type: "profile",
-    url: "https://henryleelab.com/resume-zh",
+    url: absoluteUrl("/resume-zh"),
   },
   title,
   twitter: {
     card: "summary",
     description,
-    images: ["https://henryleelab.com/images/henry-lee-portrait-20261224.jpeg"],
+    images: [absoluteUrl(siteConfig.portrait.path)],
     title,
   },
 };
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 const TraditionalChineseResumePage: React.FC = () => {
   return (
     <>
-      <PersonJsonLd jobTitle="資深軟體工程師" url="https://henryleelab.com/resume-zh" />
+      <PersonJsonLd jobTitle={siteConfig.jobTitle["zh-Hant"]} url={absoluteUrl("/resume-zh")} />
       <ResumeFeature articles={buildResumeArticles(getAllPosts())} content={traditionalChineseResumeContent} />
     </>
   );

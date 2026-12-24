@@ -1,5 +1,7 @@
 import type { NavRoute } from "@packages/shared/types";
 
+import { siteConfig } from "@/constants/siteConfig";
+
 export interface FooterContent {
   connectLabel: string;
   role: string;
@@ -29,7 +31,7 @@ export const globalEnglishSiteChrome: SiteChromeContent = {
   contactLabel: "Contact",
   footer: {
     connectLabel: "Let's stay connected",
-    role: "Senior Software Engineer",
+    role: siteConfig.jobTitle.en,
     summary: "Specializing in Frontend, AI, and Full-Stack Web Development with Next.js, React, and TypeScript.",
   },
   locale: "en",
