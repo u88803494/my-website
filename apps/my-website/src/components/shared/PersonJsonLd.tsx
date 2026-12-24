@@ -9,7 +9,7 @@ const PersonJsonLd: React.FC<PersonJsonLdProps> = ({ jobTitle, url }) => {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    image: "https://henryleelab.com/images/henry-lee-portrait.jpeg",
+    image: "https://henryleelab.com/images/henry-lee-portrait-20261224.jpeg",
     jobTitle,
     name: "Henry Lee",
     sameAs: [SOCIAL_LINKS.GITHUB, SOCIAL_LINKS.LINKEDIN, SOCIAL_LINKS.MEDIUM],

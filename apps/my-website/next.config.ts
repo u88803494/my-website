@@ -43,12 +43,17 @@ const nextConfig: NextConfig = {
     },
     {
       source: "/images/my-photo.jpeg",
-      destination: "/images/henry-lee-portrait.jpeg",
+      destination: "/images/henry-lee-portrait-20261224.jpeg",
       permanent: false,
     },
     {
       source: "/documents/henry-lee-resume-20260822.pdf",
-      destination: "/documents/henry-lee-resume-20261223.pdf",
+      destination: "/documents/henry-lee-resume-20261224.pdf",
+      permanent: false,
+    },
+    {
+      source: "/documents/henry-lee-resume-20261223.pdf",
+      destination: "/documents/henry-lee-resume-20261224.pdf",
       permanent: false,
     },
     {
