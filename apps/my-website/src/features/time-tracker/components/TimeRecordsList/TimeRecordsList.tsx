@@ -95,7 +95,7 @@ const TimeRecordsList: React.FC<TimeRecordsListProps> = ({
           <h3 className="text-base-content font-medium">
             時間記錄
             {filteredRecords.length > 0 && (
-              <span className="text-base-content/60 ml-2 text-sm">({filteredRecords.length} 筆)</span>
+              <span className="text-base-content/70 ml-2 text-sm">({filteredRecords.length} 筆)</span>
             )}
           </h3>
         </div>
@@ -145,7 +145,7 @@ const TimeRecordsList: React.FC<TimeRecordsListProps> = ({
       {/* 顯示更多提示 - 只在沒有篩選條件且記錄數量超過限制時顯示 */}
       {maxItems && records.length > maxItems && !hasFilters && (
         <div className="py-2 text-center">
-          <p className="text-base-content/60 text-sm">
+          <p className="text-base-content/70 text-sm">
             顯示最近 {maxItems} 筆記錄，共 {records.length} 筆
           </p>
         </div>

@@ -38,7 +38,7 @@ const MainTabContent: React.FC<MainTabContentProps> = ({ isLoading, onAddRecord,
             records={records}
           />
           {!showAllRecords && records.length > 5 && (
-            <div className="text-base-content/60 mt-4 text-center text-sm">還有 {records.length - 5} 筆記錄</div>
+            <div className="text-base-content/70 mt-4 text-center text-sm">還有 {records.length - 5} 筆記錄</div>
           )}
         </div>
       </div>

@@ -178,8 +178,8 @@ const StatisticsView: React.FC<StatisticsViewProps> = ({
           <div className="text-base-content/40 mb-2">
             <BarChart3 aria-hidden="true" className="mx-auto mb-3 h-12 w-12" />
           </div>
-          <h3 className="text-base-content/60 mb-1 text-lg font-medium">{emptyStateText.title}</h3>
-          <p className="text-base-content/40 text-sm">{emptyStateText.description}</p>
+          <h3 className="text-base-content/70 mb-1 text-lg font-medium">{emptyStateText.title}</h3>
+          <p className="text-base-content/70 text-sm">{emptyStateText.description}</p>
         </div>
       )}
 
@@ -190,7 +190,7 @@ const StatisticsView: React.FC<StatisticsViewProps> = ({
           <div className="grid grid-cols-2 gap-4 text-sm md:grid-cols-5">
             {summaryItems.map((item, index) => (
               <div key={index}>
-                <span className="text-base-content/60">{item.label}</span>
+                <span className="text-base-content/70">{item.label}</span>
                 <span className="ml-1 font-medium">{item.value}</span>
               </div>
             ))}

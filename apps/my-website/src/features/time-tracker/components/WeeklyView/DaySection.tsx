@@ -85,25 +85,25 @@ const DaySection: React.FC<DaySectionProps> = ({ date, records }) => {
         {/* 日期標題 */}
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Calendar aria-hidden="true" className={`h-4 w-4 ${isToday ? "text-primary" : "text-base-content/60"}`} />
+            <Calendar aria-hidden="true" className={`h-4 w-4 ${isToday ? "text-primary" : "text-base-content/70"}`} />
             <h3 className={`font-medium ${isToday ? "text-primary" : "text-base-content"}`}>
               <ClientSideWeekday date={date} />
               {isToday && <span className="badge badge-primary badge-sm ml-2">今天</span>}
             </h3>
           </div>
-          <span className="text-base-content/60 text-sm">
+          <span className="text-base-content/70 text-sm">
             <ClientSideDateString date={date} />
           </span>
         </div>
 
         {/* 總時間顯示 */}
         <div className="mb-4 flex items-center gap-2">
-          <Clock aria-hidden="true" className="text-base-content/60 h-4 w-4" />
+          <Clock aria-hidden="true" className="text-base-content/70 h-4 w-4" />
           <span className="text-base-content font-medium">
             {totalMinutes > 0 ? formatMinutesToHours(totalMinutes) : "無記錄"}
           </span>
           {totalMinutes > 0 && (
-            <span className="text-base-content/60 text-sm">({(totalMinutes / 60).toFixed(1)} hr)</span>
+            <span className="text-base-content/70 text-sm">({(totalMinutes / 60).toFixed(1)} hr)</span>
           )}
         </div>
 
@@ -129,7 +129,7 @@ const DaySection: React.FC<DaySectionProps> = ({ date, records }) => {
             <div className="text-base-content/40 mb-1">
               <Clock aria-hidden="true" className="mx-auto mb-2 h-8 w-8" />
             </div>
-            <p className="text-base-content/60 text-sm">{isToday ? "今天還沒有記錄" : "這天沒有記錄"}</p>
+            <p className="text-base-content/70 text-sm">{isToday ? "今天還沒有記錄" : "這天沒有記錄"}</p>
           </div>
         )}
 
@@ -143,14 +143,14 @@ const DaySection: React.FC<DaySectionProps> = ({ date, records }) => {
                 .map((record) => (
                   <div className="flex items-center justify-between text-xs" key={record.id}>
                     <div className="flex items-center gap-2">
-                      <span className="text-base-content/60">
+                      <span className="text-base-content/70">
                         {record.startTime}-{record.endTime}
                       </span>
                       <span className={`badge badge-xs ${getActivityTypeColor(record.activityType)}`}>
                         {record.activityType}
                       </span>
                     </div>
-                    <span className="text-base-content/60">{formatMinutesToHours(record.duration)}</span>
+                    <span className="text-base-content/70">{formatMinutesToHours(record.duration)}</span>
                   </div>
                 ))}
             </div>
