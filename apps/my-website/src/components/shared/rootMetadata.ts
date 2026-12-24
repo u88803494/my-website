@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 // metadata merging is object replacement, not a deep merge), so pages without a dedicated
 // share image (e.g. blog posts, the blog list) must fall back to this image explicitly —
 // it is not inherited automatically
-export const DEFAULT_OG_IMAGE_URL = "https://henryleelab.com/images/henry-lee-portrait.jpeg";
+export const DEFAULT_OG_IMAGE_URL = "https://henryleelab.com/images/henry-lee-portrait-20261224.jpeg";
 
 const sharedMetadata: Metadata = {
   authors: [{ name: "Henry Lee", url: "https://henryleelab.com" }],
@@ -33,9 +33,9 @@ export const englishRootMetadata: Metadata = {
     images: [
       {
         alt: "Portrait of Henry Lee",
-        height: 624,
+        height: 1000,
         url: DEFAULT_OG_IMAGE_URL,
-        width: 624,
+        width: 1000,
       },
     ],
     title: "Henry Lee - Senior Software Engineer",
@@ -72,9 +72,9 @@ export const traditionalChineseRootMetadata: Metadata = {
     images: [
       {
         alt: "Henry Lee 頭像 Henry Lee Portrait",
-        height: 624,
+        height: 1000,
         url: DEFAULT_OG_IMAGE_URL,
-        width: 624,
+        width: 1000,
       },
     ],
     title: "Henry Lee - 資深軟體工程師 | Henry Lee's Personal Website",

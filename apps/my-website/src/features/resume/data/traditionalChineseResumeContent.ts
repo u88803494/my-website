@@ -55,7 +55,7 @@ export const traditionalChineseResumeContent: ResumeContent = {
     ],
     resumeDownload: {
       fileName: "Henry-Lee-Resume-2026.pdf",
-      href: "/documents/henry-lee-resume-20261223.pdf",
+      href: "/documents/henry-lee-resume-20261224.pdf",
       label: "Download Resume",
       tooltip: "下載我的履歷 PDF 檔案",
     },
