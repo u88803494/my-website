@@ -154,7 +154,7 @@ export function ArticleTableOfContents() {
               className={cn(
                 "truncate py-1 text-sm transition-colors",
                 heading.depth === 3 && "pl-3",
-                isActive ? "text-primary font-medium" : "text-base-content/50 hover:text-base-content/80",
+                isActive ? "text-primary font-medium" : "text-base-content/70 hover:text-base-content",
               )}
               href={`#${heading.id}`}
               key={heading.id}

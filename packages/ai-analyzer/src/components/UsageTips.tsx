@@ -18,6 +18,7 @@ const UsageTips: React.FC<UsageTipsProps> = ({ tips }) => {
       <div className="card bg-base-200/50 border-base-300 border">
         <div className="card-body p-4">
           <button
+            aria-expanded={isExpanded}
             className="flex w-full items-center justify-between gap-2 text-left"
             onClick={handleToggle}
             type="button"
@@ -27,9 +28,9 @@ const UsageTips: React.FC<UsageTipsProps> = ({ tips }) => {
               <h3 className="text-base-content text-sm font-semibold">分析指南</h3>
             </div>
             {isExpanded ? (
-              <ChevronDown className="text-base-content/60 h-4 w-4" />
-            ) : (
               <ChevronUp className="text-base-content/60 h-4 w-4" />
+            ) : (
+              <ChevronDown className="text-base-content/60 h-4 w-4" />
             )}
           </button>
 

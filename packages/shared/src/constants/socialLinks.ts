@@ -20,10 +20,10 @@ export const CONTACT_LINKS = [
     tooltip: "LinkedIn: 我的職業檔案",
   },
   {
-    href: SOCIAL_LINKS.MEDIUM,
-    key: "medium",
-    label: "Medium",
-    tooltip: "Medium: 看我的技術文章",
+    href: "/blog",
+    key: "blog",
+    label: "Blog",
+    tooltip: "Blog: 看我的文章",
   },
   {
     href: SOCIAL_LINKS.RESUME,

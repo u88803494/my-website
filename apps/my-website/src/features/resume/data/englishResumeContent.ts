@@ -20,7 +20,7 @@ export const englishResumeContent: ResumeContent = {
     emailDescription: "The best way to reach me. I usually reply within 24 hours.",
     emailHeading: "Email",
     heading: "Let's Work Together",
-    platformDescriptions: ["GitHub · Code", "LinkedIn · Profile", "Medium · Articles", "Email · Direct contact"],
+    platformDescriptions: ["GitHub · Code", "LinkedIn · Profile", "Blog · Articles", "Email · Direct contact"],
     platformsDescription: "You can also learn more about my work through these platforms.",
     platformsHeading: "Other Platforms",
   },

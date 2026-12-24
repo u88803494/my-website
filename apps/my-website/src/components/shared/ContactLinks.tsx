@@ -1,15 +1,15 @@
 import { CONTACT_LINKS } from "@packages/shared/constants";
-import { FileText, Mail } from "lucide-react";
-import { SiGithub, SiLinkedin, SiMedium } from "react-icons/si";
+import { BookOpen, FileText, Mail } from "lucide-react";
+import { SiGithub, SiLinkedin } from "react-icons/si";
 
 // Define the type locally from the constant
 type ContactLink = (typeof CONTACT_LINKS)[number];
 
 const iconMap = {
+  blog: <BookOpen className="h-6 w-6" />,
   email: <Mail className="h-6 w-6" />,
   github: <SiGithub className="h-6 w-6" />,
   linkedin: <SiLinkedin className="h-6 w-6" />,
-  medium: <SiMedium className="h-6 w-6" />,
   resume: <FileText className="h-6 w-6" />,
 } as const;
 
@@ -31,10 +31,10 @@ const englishEmailHref = `mailto:${
 }?subject=${encodeURIComponent("I'd like to discuss your work")}&body=${encodeURIComponent("Hi Henry,\n\nI came across your portfolio and would like to discuss your experience and potential opportunities.\n\nBest regards,")}`;
 
 const englishLabels = {
+  blog: { label: "Blog", tooltip: "Read my articles" },
   email: { href: englishEmailHref, label: "Email", tooltip: "Email me directly" },
   github: { label: "GitHub", tooltip: "View my code on GitHub" },
   linkedin: { label: "LinkedIn", tooltip: "View my professional profile" },
-  medium: { label: "Medium", tooltip: "Read my technical articles" },
   resume: { label: "Resume", tooltip: "View my complete resume and experience" },
 } as const;
 

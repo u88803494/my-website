@@ -21,7 +21,7 @@ export const traditionalChineseResumeContent: ResumeContent = {
     emailDescription: "最佳的聯絡方式，我通常會在24小時內回覆",
     emailHeading: "Email",
     heading: "讓我們一起工作",
-    platformDescriptions: ["GitHub - 程式碼", "LinkedIn - 履歷", "Medium - 文章", "Email - 直接聯絡"],
+    platformDescriptions: ["GitHub - 程式碼", "LinkedIn - 履歷", "部落格 - 文章", "Email - 直接聯絡"],
     platformsDescription: "也可以透過以下平台了解更多關於我的資訊",
     platformsHeading: "其他平台",
   },
