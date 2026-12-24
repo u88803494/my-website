@@ -1,5 +1,13 @@
 #!/bin/sh
 
+# PR 制：誰都不直接推 main，合併由 Henry 在 GitHub 按
+# 只給 Henry 自己用：ALLOW_MAIN_PUSH=1 git push origin main（AI 不准用）
+[ "$ALLOW_MAIN_PUSH" = "1" ] && exit 0
+while read -r _ _ ref _; do
+  case "$ref" in refs/heads/main|refs/heads/master)
+    echo "不能直接推 main：請推到分支、開 PR，由 Henry 按合併。" >&2; exit 1;; esac
+done
+
 # Pre-push hook: Comprehensive checks before pushing to remote
 # This runs slower checks (10-20s) that were removed from pre-commit
 # to keep pre-commit fast (< 3s)
