@@ -23,7 +23,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ backgroundClass, contactLinkL
       <div
         className={cn(
           "hero-content relative z-10 w-full",
-          "flex-col gap-8 pt-12",
+          "flex-col gap-4 pt-6 sm:gap-8 sm:pt-12",
           "lg:flex-row-reverse lg:gap-16 lg:pt-0",
         )}
       >

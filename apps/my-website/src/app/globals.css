@@ -21,6 +21,14 @@ body {
   @apply border-t-white;
 }
 
+/* Hidden tooltips still take up width, which made phones scroll sideways. Touch screens don't need them. */
+@media (width < 40rem) {
+  .tooltip-custom::before,
+  .tooltip-custom::after {
+    display: none;
+  }
+}
+
 /* Streamdown styling for chat bubble integration (dark mode) */
 .streamdown-content {
   background: transparent;

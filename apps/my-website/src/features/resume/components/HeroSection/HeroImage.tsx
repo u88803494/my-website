@@ -14,12 +14,12 @@ const HeroImage: React.FC<HeroImageProps> = ({ alt }) => {
       animate={{ opacity: 1, rotateY: 0, scale: 1 }}
       className="avatar"
       initial={{ opacity: 0, rotateY: -90, scale: 0.8 }}
-      transition={{ delay: 0.2, duration: 0.8 }}
+      transition={{ duration: 0.6 }}
     >
       <motion.div
         animate={{ y: [0, -10, 0] }}
         className={cn(
-          "h-48 w-48 overflow-hidden rounded-full lg:h-64 lg:w-64",
+          "h-32 w-32 overflow-hidden rounded-full lg:h-64 lg:w-64",
           "ring-primary ring-offset-base-100 ring ring-offset-4",
           "bg-base-100 shadow-2xl transition-transform duration-300 hover:scale-105",
         )}

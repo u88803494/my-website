@@ -21,6 +21,11 @@ export const useCarousel = ({ autoplayInterval = 4000, items }: UseCarouselProps
     return () => window.removeEventListener("resize", updateItemsPerSlide);
   }, []);
 
+  // Start paused for visitors who ask for reduced motion
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setIsPlaying(false);
+  }, []);
+
   // 自動播放
   useEffect(() => {
     if (!isPlaying || totalSlides <= 1) return;
