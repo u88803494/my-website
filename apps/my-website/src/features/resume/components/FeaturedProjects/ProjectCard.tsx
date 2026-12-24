@@ -29,22 +29,22 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, techStackLabel }) =>
       }}
       whileTap={{ scale: 0.98 }}
     >
-      <figure className="bg-base-100 border-base-200/30 relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b">
+      <figure className="bg-base-100 border-base-200/30 relative flex aspect-video items-center justify-center overflow-hidden border-b">
         <Image
           alt={project.title}
-          className="object-contain transition-transform duration-300 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           src={project.imageUrl}
         />
       </figure>
       <div className="card-body flex flex-col">
-        <h2 className="card-title mb-1">{project.title}</h2>
+        <h3 className="card-title mb-1">{project.title}</h3>
         <span className="mb-3 flex items-center gap-1 text-sm text-gray-500">
           <Calendar className="h-4 w-4" />
           {project.category}
         </span>
-        <p className="mb-3">{project.description.intro}</p>
+        <p className="mb-3 grow-0">{project.description.intro}</p>
         <ul className="mb-3 list-inside list-disc space-y-1">
           {project.description.features.map((feature: string, idx: number) => (
             <li className="text-sm leading-relaxed" key={idx}>
@@ -53,7 +53,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, techStackLabel }) =>
           ))}
         </ul>
         <TechStack className="mt-4" label={techStackLabel} techStack={project.techStack} />
-        <div className="mt-auto flex flex-wrap gap-2">
+        <div className="mt-auto flex flex-wrap gap-2 pt-4">
           {project.links.map((link, idx) => (
             <motion.a
               className="btn btn-outline flex items-center gap-2 px-4 py-2"

@@ -13,7 +13,7 @@ export const projects: Project[] = [
       ],
       intro: "針對 LLM 對話體驗設計的前端應用，解決「單一模型限制」與「回應延遲感」兩個問題。",
     },
-    imageUrl: "/images/projects/ai-chat.png",
+    imageUrl: "/images/projects/ai-chat-conversation.png",
     links: [{ label: "預覽網站", type: "live", url: "https://henryleelab.com/ai-chat" }],
     techStack: ["Next.js 16", "TypeScript", "Vercel AI SDK", "Tailwind CSS", "Streaming UI"],
     title: "AI Chat - 多模型對話介面",
@@ -31,7 +31,7 @@ export const projects: Project[] = [
       ],
       intro: "整合履歷、專案作品、AI 工具與自架部落格的個人網站。",
     },
-    imageUrl: "/images/screenshots/henry-lee-hero-section.png",
+    imageUrl: "/images/screenshots/henry-lee-homepage.png",
     links: [
       { label: "預覽網站", type: "live", url: "https://henryleelab.com" },
       {
@@ -56,7 +56,7 @@ export const projects: Project[] = [
       ],
       intro: "結合 AI 與字源學的字典，幫助使用者了解字詞的意思與來源。",
     },
-    imageUrl: "/images/projects/ai-dictionary.png",
+    imageUrl: "/images/projects/ai-dictionary-etymology.png",
     links: [{ label: "預覽網站", type: "live", url: "https://henryleelab.com/ai-dictionary" }],
     techStack: ["Next.js", "TypeScript", "Google Gemini API", "React Query", "Tailwind CSS"],
     title: "AI Dictionary - 中英字源字典",
