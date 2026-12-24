@@ -10,7 +10,7 @@
 
 ### 🏠 Hero Section
 
-![Henry Lee Website Hero Section](./public/images/screenshots/henry-lee-hero-section.png)
+![Henry Lee Website Hero Section](./public/images/screenshots/henry-lee-homepage.png)
 
 _展示網站首頁的 Hero Section，包含個人介紹、技術背景描述、關鍵成就數據以及行動按鈕_
 
