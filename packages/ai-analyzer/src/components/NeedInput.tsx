@@ -6,7 +6,13 @@ import { useState } from "react";
 
 import type { NeedInputProps } from "../types";
 
-const NeedInput: React.FC<NeedInputProps> = ({ isLoading, onChange, onSubmit, placeholder, value }) => {
+const NeedInput: React.FC<NeedInputProps> = ({
+  isLoading,
+  onChange,
+  onSubmit,
+  placeholder,
+  value,
+}) => {
   const [isFocused, setIsFocused] = useState(false);
   const maxLength = 100;
   const minLength = 10;
@@ -52,18 +58,32 @@ const NeedInput: React.FC<NeedInputProps> = ({ isLoading, onChange, onSubmit, pl
 
         <button
           aria-label="送出分析"
-          className={cn("btn btn-primary btn-sm absolute right-2 bottom-2", "h-8 min-h-0 w-8 p-0")}
+          className={cn(
+            "btn btn-primary btn-sm absolute right-2 bottom-2",
+            "h-8 min-h-0 w-8 p-0",
+          )}
           disabled={isLoading || !value.trim() || !isValidLength}
           onClick={onSubmit}
           type="button"
         >
-          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+          {isLoading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Send className="h-4 w-4" />
+          )}
         </button>
       </div>
 
       <div className="mt-2 flex items-center justify-between text-sm">
-        <span className="text-base-content/60">按 Enter 快速分析，或點擊發送按鈕</span>
-        <span className={cn("text-xs", currentLength >= maxLength ? "text-error" : "text-base-content/60")}>
+        <span className="text-base-content/70">
+          按 Enter 快速分析，或點擊發送按鈕
+        </span>
+        <span
+          className={cn(
+            "text-xs",
+            currentLength >= maxLength ? "text-error" : "text-base-content/70",
+          )}
+        >
           {currentLength}/{maxLength}
         </span>
       </div>
