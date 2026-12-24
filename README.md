@@ -2,7 +2,7 @@
 
 [henryleelab.com](https://henryleelab.com) 的原始碼：中英文履歷、自架部落格，以及三個自己開發的 AI 工具。
 
-![網站首頁](./apps/my-website/public/images/screenshots/henry-lee-homepage.png)
+![中文履歷頁](./apps/my-website/public/images/screenshots/henry-lee-homepage.png)
 
 ## 頁面
 

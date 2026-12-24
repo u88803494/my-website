@@ -20,16 +20,18 @@
 
 ### 網站設定檔
 
-`siteConfig.ts` 是網站共用資料的唯一來源，頁面、搜尋引擎資料、社群分享圖與 PDF 下載都從這裡讀取。不要在其他檔案寫死這些值，`siteConfig.test.ts` 會檢查。
+`siteConfig.ts` 是網站共用資料的唯一來源，頁面、搜尋引擎資料、社群分享圖與 PDF 下載都從這裡讀取。不要在其他檔案寫死這些值。`siteConfig.test.ts` 會檢查網址、Email、社群連結、大頭照、PDF 與職稱，但不會檢查姓名和年資。
 
 ### 更換大頭照或履歷 PDF
 
 1. 用新檔名放入檔案，建議加上日期。大頭照放 `public/images/`，PDF 放 `public/documents/`。
-2. 在 `siteConfig.ts` 把 `path` 改成新路徑，並把舊路徑加進 `retiredPaths`。大頭照的尺寸不同時，也要更新 `width` 和 `height`。
+2. 在 `siteConfig.ts` 把 `path` 改成新路徑，並把舊路徑加進 `retiredPaths`。大頭照的尺寸不同時，也要更新 `width` 和 `height`。PDF 的下載檔名在 `fileName`，裡面有年份，跨年時記得改。
 3. 刪除舊檔案。舊連結會自動轉到新檔案。
-4. 執行 `pnpm test:run`，確認檔案存在、轉址設定正確。
+4. 在 repo 根目錄執行 `pnpm test:run`。測試會確認新檔案存在、舊檔案已刪除，但**不會發現忘記填 `retiredPaths`**，請自行確認。
 
 使用新檔名是為了避免瀏覽器和 CDN 繼續顯示舊檔案。關於我頁面的照片是另外設定的，不會跟著更換。
+
+網站截圖 `public/images/screenshots/henry-lee-homepage.png` 裡也有大頭照、職稱與年資，更換後要重拍。
 
 ### 新增部落格文章
 
@@ -72,4 +74,4 @@ AI Dictionary、AI Analyzer 與部落格列表放在根目錄的 `packages/`。
 
 ## 舊的 Medium 頁面
 
-部落格文章已改由本站發布，`/medium-blog` 和 `pnpm sync:*` 腳本只為相容而保留。遷移方式請看 [Medium 文章遷移至 MDX](../../docs/guides/medium-article-sync.md)。
+部落格文章已改由本站發布，`/medium-blog` 和 `pnpm sync:*` 腳本（在 `apps/my-website` 執行）只為相容而保留。遷移方式請看 [Medium 文章遷移至 MDX](../../docs/guides/medium-article-sync.md)。

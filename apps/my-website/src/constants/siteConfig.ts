@@ -1,8 +1,8 @@
 /**
- * 網站共用資料的唯一來源。
+ * Single source of truth for site-wide facts.
  *
- * 換職稱、年資、連結、大頭照或履歷 PDF 時，只需要放入新檔案並修改這裡。
- * 經歷、專案、技能放在各自的資料檔。
+ * To change the job title, links, portrait or resume PDFs, add any new file and edit
+ * only this config. Experience, projects and skills live in their own data files.
  */
 export const siteConfig = {
   email: "yhlscallop@gmail.com",
@@ -15,11 +15,12 @@ export const siteConfig = {
   portrait: {
     height: 1000,
     path: "/images/henry-lee-portrait-20261224.jpeg",
-    // 舊檔名會自動轉到目前的照片
+    // Old paths redirect to the current portrait
     retiredPaths: ["/images/my-photo.jpeg"],
     width: 1000,
   },
-  // fileName 是訪客下載後看到的檔名；換檔案時把舊路徑移到 retiredPaths，舊連結才不會失效
+  // fileName is what visitors get when downloading. Move the old path to retiredPaths when
+  // replacing a PDF, or links to it will break.
   resumePdf: {
     en: {
       fileName: "Henry-Lee-Resume-EN-2026.pdf",
@@ -42,10 +43,10 @@ export const siteConfig = {
   yearsOfExperience: 5,
 } as const;
 
-/** 把站內路徑轉成完整網址，例如 `/about` → `https://henryleelab.com/about` */
-export const absoluteUrl = (path: `/${string}` = "/"): string => `${siteConfig.url}${path}`;
+/** Turns a site path into a full URL, e.g. `/about` → `https://henryleelab.com/about` */
+export const absoluteUrl = (path: `/${string}`): string => `${siteConfig.url}${path}`;
 
-/** 舊檔案轉到目前檔案的規則，供 next.config.ts 使用 */
+/** Redirects from retired files to the current ones, used by next.config.ts */
 export const retiredFileRedirects = [
   siteConfig.portrait,
   siteConfig.resumePdf.en,

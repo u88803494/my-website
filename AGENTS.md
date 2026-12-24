@@ -82,7 +82,7 @@ Each feature is self-contained in `/apps/my-website/src/features/`:
 
 ### Site Config
 
-Site-wide facts (site URL, job title, years of experience, email, social links, portrait, resume PDFs) live only in `apps/my-website/src/constants/siteConfig.ts`. Never hardcode them elsewhere; a test enforces this. When replacing the portrait or a PDF, add the new file under a new name and move the old path to `retiredPaths`, which redirects old links.
+Site-wide facts (site URL, job title, years of experience, email, social links, portrait, resume PDFs) live only in `apps/my-website/src/constants/siteConfig.ts`. Never hardcode them elsewhere. A test checks `apps/my-website/src` and `next.config.ts` for the URL, email, social links, portrait, PDFs, and job title; it does not check the name or years of experience. When replacing the portrait or a PDF, add the new file under a new name and move the old path to `retiredPaths`, which redirects old links.
 
 ## File Naming Conventions
 
