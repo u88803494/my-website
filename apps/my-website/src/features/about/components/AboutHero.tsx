@@ -87,7 +87,7 @@ const AboutHero = () => {
             fill
             priority
             sizes="(max-width: 640px) 128px, 160px"
-            src="/images/henry-lee-portrait.jpeg"
+            src={aboutContent.portraitPath}
           />
         </motion.div>
       </motion.div>

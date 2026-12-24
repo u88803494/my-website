@@ -14,7 +14,7 @@
 | 履歷頁顯示的文章                              | `src/lib/content/resume-articles.ts`                                                         |
 | 部落格文章                                    | `content/blog/*.mdx`                                                                         |
 | 導覽列與頁尾                                  | `src/components/shared/siteChromeContent.ts`                                                 |
-| 關於我                                        | `src/features/about/components/`                                                             |
+| 關於我                                        | `src/features/about/data/aboutContent.ts`，網站由來在 `components/WebsiteStorySection.tsx`   |
 
 中英文履歷的內容分開存放，修改時兩邊都要更新。
 
@@ -29,7 +29,7 @@
 3. 刪除舊檔案。舊連結會自動轉到新檔案。
 4. 在 repo 根目錄執行 `pnpm test:run`。測試會確認新檔案存在、舊檔案已刪除，但**不會發現忘記填 `retiredPaths`**，請自行確認。
 
-使用新檔名是為了避免瀏覽器和 CDN 繼續顯示舊檔案。關於我頁面的照片是另外設定的，不會跟著更換。
+使用新檔名是為了避免瀏覽器和 CDN 繼續顯示舊檔案。關於我頁面用另一張照片，在 `src/features/about/data/aboutContent.ts` 的 `portraitPath` 設定。
 
 網站截圖 `public/images/screenshots/henry-lee-homepage.png` 裡也有大頭照、職稱與年資，更換後要重拍。
 

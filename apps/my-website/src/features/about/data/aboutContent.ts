@@ -5,7 +5,8 @@ interface Point {
 
 export const aboutContent = {
   closing: {
-    description: "我正在找前端或全端工程師的工作，台灣、新加坡或遠端都可以。如果你對我的經歷有興趣，歡迎跟我聊聊。",
+    description:
+      "我正在找前端、全端或 AI 應用相關的工程師工作，台灣、新加坡或遠端都可以。如果你對我的經歷有興趣，歡迎跟我聊聊。",
     heading: "一起聊聊",
   },
   hero: {
@@ -13,6 +14,8 @@ export const aboutContent = {
       "I'm a software engineer based in Taiwan. I work mainly with React, Next.js, and TypeScript, and I like building products from idea to launch.",
     intro: "我專長是前端，也做 AI 應用和全端開發。比起只把畫面做出來，我更喜歡從問題開始，一路做到產品能用。",
   },
+  // Only the about page uses this photo. The resume portrait is in siteConfig.
+  portraitPath: "/images/henry-lee-about-20261224.jpeg",
   howIWork: {
     heading: "我怎麼做事",
     points: [
