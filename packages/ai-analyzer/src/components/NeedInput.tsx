@@ -1,5 +1,6 @@
 "use client";
 
+import { MAX_NEED_LENGTH } from "@packages/shared/constants";
 import { cn } from "@packages/shared/utils";
 import { Loader2, Send } from "lucide-react";
 import { useState } from "react";
@@ -14,7 +15,7 @@ const NeedInput: React.FC<NeedInputProps> = ({
   value,
 }) => {
   const [isFocused, setIsFocused] = useState(false);
-  const maxLength = 100;
+  const maxLength = MAX_NEED_LENGTH;
   const minLength = 10;
   const currentLength = value.length;
   const isValidLength = currentLength >= minLength;

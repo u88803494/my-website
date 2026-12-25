@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 
-import { ANALYZE_NEED_PROMPT } from "../prompts";
-
 export const useAIAnalysis = () => {
   const [state, setState] = useState<{
     analysisResult: string;
@@ -33,10 +31,7 @@ export const useAIAnalysis = () => {
 
     try {
       const response = await fetch("/api/ai-analyzer", {
-        body: JSON.stringify({
-          need: needInput,
-          prompt: ANALYZE_NEED_PROMPT,
-        }),
+        body: JSON.stringify({ need: needInput }),
         headers: {
           "Content-Type": "application/json",
         },

@@ -1,5 +1,5 @@
 import { analyzeWithAI } from "@packages/ai-analyzer/services";
-import { RATE_LIMIT_CONFIG } from "@packages/shared/constants";
+import { MAX_NEED_LENGTH, RATE_LIMIT_CONFIG } from "@packages/shared/constants";
 import { type AIErrorType, createLogger, logError, parseAIErrorMessage } from "@packages/shared/utils";
 import { type NextRequest, NextResponse } from "next/server";
 
@@ -25,19 +25,23 @@ export async function POST(request: NextRequest) {
     return rateLimit.blockedResponse;
   }
 
-  let body: { need?: unknown; prompt?: unknown } | null;
+  let body: { need?: unknown } | null;
   try {
-    body = (await request.json()) as { need?: unknown; prompt?: unknown } | null;
+    body = (await request.json()) as { need?: unknown } | null;
   } catch {
     return NextResponse.json({ error: "請提供有效的 JSON 請求內容" }, { status: 400 });
   }
 
   const need = body?.need;
-  const prompt = body?.prompt;
 
-  if (typeof need !== "string" || typeof prompt !== "string" || !need || !prompt) {
-    logger.warn({ hasNeed: !!need, hasPrompt: !!prompt }, "Missing required parameters");
-    return NextResponse.json({ error: "缺少必要參數" }, { status: 400 });
+  if (typeof need !== "string" || !need.trim()) {
+    logger.warn("Missing required parameters");
+    return NextResponse.json({ error: "請輸入您的想法或需求" }, { status: 400 });
+  }
+
+  if (need.length > MAX_NEED_LENGTH) {
+    logger.warn({ length: need.length }, "Need is too long");
+    return NextResponse.json({ error: `描述請控制在 ${MAX_NEED_LENGTH} 字以內` }, { status: 400 });
   }
 
   try {
@@ -46,7 +50,7 @@ export async function POST(request: NextRequest) {
     // Get validated API key from env
     const apiKey = env.GEMINI_API_KEY;
 
-    const result = await analyzeWithAI(need, prompt, apiKey);
+    const result = await analyzeWithAI(need, apiKey);
     logger.info({ need, success: true }, "AI analysis completed");
     return NextResponse.json(result, { headers: rateLimit.headers });
   } catch (error) {

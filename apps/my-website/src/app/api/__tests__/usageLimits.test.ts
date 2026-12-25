@@ -37,7 +37,7 @@ const send = (
 };
 
 const define = (ip: string | null, word: string, extra: object = {}) => send(definePOST, ip, { word, ...extra });
-const analyze = (ip: string | null) => send(analyzerPOST, ip, { need: "寫一篇文章", prompt: "請分析" });
+const analyze = (ip: string | null) => send(analyzerPOST, ip, { need: "寫一篇文章" });
 
 beforeEach(() => {
   vi.useFakeTimers();
