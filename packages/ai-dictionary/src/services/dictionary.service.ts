@@ -13,6 +13,8 @@ import { cleanAIResponse, findResponseIssue, requiresPartOfSpeech } from "../uti
 const logger = createLogger({ context: "ai-dictionary/service" });
 const AUTH_ERROR_MESSAGE = "AI 字典服務設定異常，請聯繫管理員。";
 const DEFAULT_FAILURE_MESSAGE = "AI 字典服務暫時無法完成分析，請稍後再試。";
+/** 單一模型的等待上限，超過就換下一個模型 */
+export const MODEL_TIMEOUT_MS = 30 * 1000;
 
 type DictionaryAttemptErrorType = AIErrorType | "invalid_response";
 
@@ -65,6 +67,11 @@ const toDictionaryAttemptError = (
     };
   }
 
+  // 逾時由 SDK 中止請求，訊息是 "Request aborted ..." 或 "This operation was aborted"
+  if (message.toLowerCase().includes("aborted")) {
+    return { model, type: "response_timeout", message };
+  }
+
   const parsedError = parseAIErrorMessage(message);
   const type =
     parsedError.type === "auth_error" && isModelAccessError(message, model)
@@ -101,6 +108,10 @@ const buildFailureMessage = (attemptErrors: DictionaryAttemptError[]): string =>
     return "AI 回應格式暫時異常，請稍後再試。";
   }
 
+  if (errorTypes.has("response_timeout")) {
+    return "AI 字典服務回應時間過長，請稍後再試。";
+  }
+
   if (errorTypes.has("network_error")) {
     return "AI 字典服務連線暫時異常，請稍後再試。";
   }
@@ -119,7 +130,7 @@ export async function analyzeWordWithModel(
   const shouldIncludePartOfSpeech = requiresPartOfSpeech(word);
   const prompt = buildDictionaryPrompt(word, shouldIncludePartOfSpeech);
   const model = genAI.getGenerativeModel({ model: modelName });
-  const result = await model.generateContent(prompt);
+  const result = await model.generateContent(prompt, { timeout: MODEL_TIMEOUT_MS });
   const text = result.response.text().trim();
   const cleanedText = cleanAIResponse(text);
 

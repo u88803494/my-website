@@ -16,7 +16,7 @@ ai_context: |
 
 # POST /api/define
 
-使用 Google Gemini 2.5 Flash Lite 進行 AI 驅動的單字分析。
+使用 Google Gemini 3.5 Flash-Lite 進行 AI 驅動的單字分析。
 
 ## 端點
 
@@ -115,7 +115,7 @@ apps/my-website/src/app/api/define/route.ts
 ### 依賴項目
 
 - **Gemini API**: Google Generative AI SDK
-- **模型**: gemini-2.5-flash-lite
+- **模型**: 依序為 gemini-3.5-flash-lite、gemini-3.1-flash-lite、gemini-2.5-flash-lite，單一模型失敗或超過 30 秒沒有回應就換下一個
 - **環境變數**: 必須設定 `GEMINI_API_KEY`
 
 ### 主要特性

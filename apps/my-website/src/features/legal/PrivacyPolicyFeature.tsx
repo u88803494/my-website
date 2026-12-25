@@ -76,7 +76,7 @@ const PrivacyPolicyFeature: React.FC = () => (
       <p>你在 AI 功能輸入的內容，會送到第三方 AI 服務處理：</p>
       <ul>
         <li>
-          <strong>AI Chat：</strong>依你選擇的模型，送到 Google、Groq 或 Mistral
+          <strong>AI Chat：</strong>依你選擇的模型，送到 Google 或 Groq
         </li>
         <li>
           <strong>AI Dictionary、AI Analyzer：</strong>送到 Google

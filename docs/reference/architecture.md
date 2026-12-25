@@ -562,7 +562,7 @@ export default function AIDictionaryPage() {
 }
 ```
 
-**AI 整合**：Google Gemini API（Gemini 2.5 Flash Lite）
+**AI 整合**：Google Gemini API（Gemini 3.5 Flash-Lite）
 
 #### ai-analyzer
 

@@ -13,7 +13,7 @@
 | 部落格        | [/blog](https://henryleelab.com/blog)                   | 以 MDX 撰寫，由本站自行發布                                |
 | AI Dictionary | [/ai-dictionary](https://henryleelab.com/ai-dictionary) | 查詢中英文詞彙的常見意思與字源                             |
 | AI Analyzer   | [/ai-analyzer](https://henryleelab.com/ai-analyzer)     | 把模糊的想法整理成結構化的提示詞模板                       |
-| AI Chat       | [/ai-chat](https://henryleelab.com/ai-chat)             | 可切換 Gemini、Groq、Mistral 的多模型對話                  |
+| AI Chat       | [/ai-chat](https://henryleelab.com/ai-chat)             | 可切換 Gemini 與 GPT-OSS 的多模型對話                      |
 | 關於我        | [/about](https://henryleelab.com/about)                 | 個人介紹                                                   |
 | 時間追蹤器    | [/time-tracker](https://henryleelab.com/time-tracker)   | 記錄與統計活動時間，不在導覽列上                           |
 | 隱私權政策    | [/privacy](https://henryleelab.com/privacy)             | 網站與自用 Google OAuth 應用程式的資料處理方式，連結在頁尾 |
@@ -24,7 +24,7 @@
 - **框架**：Next.js 16（App Router）、React 19、TypeScript
 - **樣式**：Tailwind CSS 4、DaisyUI、Framer Motion
 - **內容**：Velite、MDX、Shiki
-- **AI**：Vercel AI SDK、Google Gemini、Groq、Mistral
+- **AI**：Vercel AI SDK、Google Gemini、Groq
 - **工程**：Turborepo、pnpm workspace、Vitest、ESLint、Prettier，部署於 Vercel
 
 ## 開始開發
@@ -40,11 +40,10 @@ pnpm dev
 
 接著開啟 <http://localhost:3000>。
 
-| 環境變數          | 必填 | 用途                                                    |
-| ----------------- | ---- | ------------------------------------------------------- |
-| `GEMINI_API_KEY`  | 是   | AI Dictionary、AI Analyzer，以及 AI Chat 的 Gemini 模型 |
-| `GROQ_API_KEY`    | 否   | AI Chat 的 Groq 模型                                    |
-| `MISTRAL_API_KEY` | 否   | AI Chat 的 Mistral 模型                                 |
+| 環境變數         | 必填 | 用途                                                    |
+| ---------------- | ---- | ------------------------------------------------------- |
+| `GEMINI_API_KEY` | 是   | AI Dictionary、AI Analyzer，以及 AI Chat 的 Gemini 模型 |
+| `GROQ_API_KEY`   | 否   | AI Chat 的 Groq 模型                                    |
 
 ## 常用指令
 

@@ -2,7 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { DICTIONARY_GEMINI_FALLBACK_MODELS } from "@packages/shared/constants";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { analyzeWord } from "../dictionary.service";
+import { analyzeWord, MODEL_TIMEOUT_MS } from "../dictionary.service";
 
 vi.mock("@google/generative-ai", () => ({
   GoogleGenerativeAI: vi.fn(),
@@ -270,6 +270,31 @@ describe("analyzeWord", () => {
     expect(getGenerativeModel).toHaveBeenNthCalledWith(2, {
       model: SECOND_MODEL,
     });
+  });
+
+  it("stops waiting for a slow model and falls back", async () => {
+    const { generateContentByModel, getGenerativeModel } = setupModelResponses({
+      [PRIMARY_MODEL]: new Error(
+        "[GoogleGenerativeAI Error]: Request aborted when fetching the model: This operation was aborted",
+      ),
+      [SECOND_MODEL]: validChineseResponse,
+    });
+
+    const result = await analyzeWord("學習", "test-api-key");
+
+    expect(result).toEqual(validChineseResponse);
+    expect(getGenerativeModel).toHaveBeenCalledTimes(2);
+    expect(generateContentByModel.get(PRIMARY_MODEL)).toHaveBeenCalledWith(expect.any(String), {
+      timeout: MODEL_TIMEOUT_MS,
+    });
+  });
+
+  it("reports a timeout when every model is too slow", async () => {
+    setupModelResponses(respondFromEveryModel(new Error("This operation was aborted")));
+
+    await expect(analyzeWord("學習", "test-api-key")).rejects.toThrow(
+      "AI 字典服務回應時間過長，請稍後再試。",
+    );
   });
 
   it("falls back when the primary model returns invalid JSON", async () => {

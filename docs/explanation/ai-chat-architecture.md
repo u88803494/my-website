@@ -24,7 +24,7 @@ AI Chat 是一個支援多 AI Provider 的即時對話功能，採用 **Vercel A
 **核心設計原則**：
 
 - 🔄 **串流優先**：即時顯示 AI 回應，提升使用者體驗
-- 🔌 **多 Provider 支援**：Google、Groq、Mistral 可無縫切換
+- 🔌 **多 Provider 支援**：Google、Groq 可無縫切換
 - 🛡️ **安全第一**：多層防護機制
 - 📦 **DRY 原則**：前後端共用配置和型別
 
@@ -66,8 +66,8 @@ AI Chat 是一個支援多 AI Provider 的即時對話功能，採用 **Vercel A
 │  ┌─────────────────────────────▼───────────────────────────┐    │
 │  │                  Provider Router                         │    │
 │  │  ┌──────────┐  ┌──────────┐  ┌──────────┐               │    │
-│  │  │  Google  │  │   Groq   │  │ Mistral  │               │    │
-│  │  │ (Gemini) │  │ (Llama)  │  │ (Mistral)│               │    │
+│  │  │  Google  │  │   Groq   │                             │    │
+│  │  │ (Gemini) │  │(GPT-OSS) │                             │    │
 │  │  └──────────┘  └──────────┘  └──────────┘               │    │
 │  └─────────────────────────────────────────────────────────┘    │
 │                                                                   │
@@ -386,7 +386,7 @@ function parseAIErrorMessage(message: string): ParsedAIError {
 2. 更新 `aiModels.ts`：
 
    ```typescript
-   export type AIModelProvider = "google" | "groq" | "mistral" | "newprovider";
+   export type AIModelProvider = "google" | "groq" | "newprovider";
 
    export const AI_MODELS: AIModelInfo[] = [
      // ... existing
