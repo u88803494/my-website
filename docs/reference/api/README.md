@@ -29,8 +29,15 @@ my-website 應用程式所有 API 端點的完整參考文件。
 
 ### 速率限制
 
-- `/api/chat`: 已實作 IP-based Rate Limiting (20 req/min)
-- 其他 API: 依賴 Vercel 的預設限制
+每個 IP 分開計算，三支 AI API 的次數也互不影響。數值定義在 `packages/shared/src/constants/rateLimit.ts`。
+
+| API                | 每分鐘 | 每日 |
+| ------------------ | ------ | ---- |
+| `/api/chat`        | 20     | 100  |
+| `/api/define`      | 30     | 200  |
+| `/api/ai-analyzer` | 10     | 50   |
+
+次數暫存在伺服器的記憶體，不會寫入資料庫。
 
 ---
 
