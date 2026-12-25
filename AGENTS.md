@@ -204,7 +204,10 @@ ComponentName/
   - `refactor: simplify time calculation logic`
   - `chore: upgrade dependencies`
 - **Branch Naming**: Use descriptive names with prefixes (`feat/`, `fix/`, `refactor/`)
-- **Pull Requests**: Create PR before merging to main branch
+- **Pull Requests**: Create PR before merging to main branch. Make it obvious which feature changed:
+  - **Title**: for features in `apps/my-website`, put the feature in brackets: `fix(my-website): [time-tracker] Label date fields`. Features with their own package use that scope: `fix(ai-dictionary): ...`. Leave the brackets out when a change spans the whole site.
+  - **Description**: follow `.github/pull_request_template.md`. Start with where it changed, what visitors will notice (or 「沒有」), and the issue: new work, or a follow-up to an earlier PR.
+  - **Labels**: add every `area:*` label the PR touches. Resume changes use `area:resume-zh`, `area:resume-en`, or both. Use `scope:blog` for the blog and `scope:devops` for CI, deployment, and tooling. Label issues the same way.
 - **No Direct Pushes to main**: Never push directly to `main`. Push a branch and open a PR; the owner merges it on GitHub. The `.husky/pre-push` hook rejects pushes to `main`/`master`.
 
 ## Environment Variables
