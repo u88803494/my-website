@@ -99,7 +99,7 @@ const PrivacyPolicyFeature: React.FC = () => (
           <strong>AI Analyzer：</strong>輸入的需求內容
         </li>
       </ul>
-      <p>AI Chat 另外會用 IP 位址計算請求次數。次數只暫存在伺服器的記憶體，不會寫入資料庫。</p>
+      <p>請求次數限制會用到 IP 位址。次數只暫存在伺服器的記憶體，不會寫入資料庫。</p>
 
       <h3>時間紀錄</h3>
       <p>
