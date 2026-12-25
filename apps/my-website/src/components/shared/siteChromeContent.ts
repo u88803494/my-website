@@ -4,6 +4,7 @@ import { siteConfig } from "@/constants/siteConfig";
 
 export interface FooterContent {
   connectLabel: string;
+  legalLinks: NavRoute[];
   role: string;
   summary: string;
 }
@@ -31,6 +32,11 @@ export const globalEnglishSiteChrome: SiteChromeContent = {
   contactLabel: "Contact",
   footer: {
     connectLabel: "Let's stay connected",
+    // Google OAuth requires the homepage to link to the privacy policy, so keep /privacy here.
+    legalLinks: [
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Service" },
+    ],
     role: siteConfig.jobTitle.en,
     summary: "Specializing in Frontend, AI, and Full-Stack Web Development with Next.js, React, and TypeScript.",
   },

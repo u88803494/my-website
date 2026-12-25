@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import ContactLinks from "@/components/shared/ContactLinks";
 import type { FooterContent } from "@/components/shared/siteChromeContent";
 
@@ -34,6 +36,15 @@ const Footer: React.FC<FooterProps> = ({ content, locale }) => {
 
           {/* 分隔線 */}
           <div className="border-base-content/10 w-full border-t" />
+
+          {/* 隱私權政策與服務條款 */}
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {content.legalLinks.map(({ href, label }) => (
+              <Link className="link link-hover text-base-content/70" href={href} key={href}>
+                {label}
+              </Link>
+            ))}
+          </nav>
 
           {/* 版權資訊 */}
           <div className="text-base-content/70 text-center text-sm">

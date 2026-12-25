@@ -6,16 +6,18 @@
 
 ## 頁面
 
-| 頁面          | 網址                                                    | 說明                                      |
-| ------------- | ------------------------------------------------------- | ----------------------------------------- |
-| 英文履歷      | [/](https://henryleelab.com/)                           | 首頁，包含經歷、專案、技能與精選文章      |
-| 中文履歷      | [/resume-zh](https://henryleelab.com/resume-zh)         | 繁體中文版履歷                            |
-| 部落格        | [/blog](https://henryleelab.com/blog)                   | 以 MDX 撰寫，由本站自行發布               |
-| AI Dictionary | [/ai-dictionary](https://henryleelab.com/ai-dictionary) | 查詢中英文詞彙的常見意思與字源            |
-| AI Analyzer   | [/ai-analyzer](https://henryleelab.com/ai-analyzer)     | 把模糊的想法整理成結構化的提示詞模板      |
-| AI Chat       | [/ai-chat](https://henryleelab.com/ai-chat)             | 可切換 Gemini、Groq、Mistral 的多模型對話 |
-| 關於我        | [/about](https://henryleelab.com/about)                 | 個人介紹                                  |
-| 時間追蹤器    | [/time-tracker](https://henryleelab.com/time-tracker)   | 記錄與統計活動時間，不在導覽列上          |
+| 頁面          | 網址                                                    | 說明                                                       |
+| ------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
+| 英文履歷      | [/](https://henryleelab.com/)                           | 首頁，包含經歷、專案、技能與精選文章                       |
+| 中文履歷      | [/resume-zh](https://henryleelab.com/resume-zh)         | 繁體中文版履歷                                             |
+| 部落格        | [/blog](https://henryleelab.com/blog)                   | 以 MDX 撰寫，由本站自行發布                                |
+| AI Dictionary | [/ai-dictionary](https://henryleelab.com/ai-dictionary) | 查詢中英文詞彙的常見意思與字源                             |
+| AI Analyzer   | [/ai-analyzer](https://henryleelab.com/ai-analyzer)     | 把模糊的想法整理成結構化的提示詞模板                       |
+| AI Chat       | [/ai-chat](https://henryleelab.com/ai-chat)             | 可切換 Gemini、Groq、Mistral 的多模型對話                  |
+| 關於我        | [/about](https://henryleelab.com/about)                 | 個人介紹                                                   |
+| 時間追蹤器    | [/time-tracker](https://henryleelab.com/time-tracker)   | 記錄與統計活動時間，不在導覽列上                           |
+| 隱私權政策    | [/privacy](https://henryleelab.com/privacy)             | 網站與自用 Google OAuth 應用程式的資料處理方式，連結在頁尾 |
+| 服務條款      | [/terms](https://henryleelab.com/terms)                 | 使用網站與 AI 功能的說明，連結在頁尾                       |
 
 ## 技術
 
