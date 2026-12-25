@@ -296,8 +296,11 @@ Request
    │   └─ 空白內容檢查
    │
    └─▶ Layer 5: Output 限制
-       └─ MAX_OUTPUT_TOKENS: 4096
+       ├─ MAX_OUTPUT_TOKENS: 4096
+       └─ 回應時間上限: 60 秒
 ```
+
+請求進入這些檢查之前，會先確認是從本站頁面送出（`apps/my-website/src/lib/requestOrigin.ts`）。
 
 ### Rate Limiting 實作
 

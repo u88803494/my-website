@@ -1,9 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { type AIErrorType,getErrorStatusCode, parseAIErrorMessage } from "../aiErrorParser";
+import { AI_RESPONSE_TIMEOUT_ERROR, type AIErrorType, getErrorStatusCode, parseAIErrorMessage } from "../aiErrorParser";
 
 describe("aiErrorParser", () => {
   describe("parseAIErrorMessage", () => {
+    it("should tell a slow AI response apart from a network timeout", () => {
+      const result = parseAIErrorMessage(AI_RESPONSE_TIMEOUT_ERROR);
+      expect(result.type).toBe("response_timeout");
+      expect(result.isRetryable).toBe(false);
+      expect(result.suggestAlternative).toBe(true);
+    });
+
     describe("quota_exceeded errors", () => {
       it("should detect 'quota' keyword", () => {
         const result = parseAIErrorMessage("You have exceeded your quota");
@@ -200,6 +207,10 @@ describe("aiErrorParser", () => {
 
     it("should return 502 for network_error", () => {
       expect(getErrorStatusCode("network_error")).toBe(502);
+    });
+
+    it("should return 504 for response_timeout", () => {
+      expect(getErrorStatusCode("response_timeout")).toBe(504);
     });
 
     it("should return 500 for unknown", () => {
