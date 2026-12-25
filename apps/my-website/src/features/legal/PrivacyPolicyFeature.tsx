@@ -68,7 +68,8 @@ const PrivacyPolicyFeature: React.FC = () => (
 
       <h3>流量與效能統計</h3>
       <p>
-        全站使用 Vercel Analytics 與 Vercel Speed Insights，用來了解哪些頁面有人看，以及頁面載入的速度。收集的資料包含瀏覽的頁面、來源網站、大約的地區、裝置類型、作業系統與瀏覽器，只用來看整體統計，不會用來辨識個人。
+        全站使用 Vercel Analytics 與 Vercel Speed
+        Insights，用來了解哪些頁面有人看，以及頁面載入的速度。收集的資料包含瀏覽的頁面、來源網站、大約的地區、裝置類型、作業系統與瀏覽器，只用來看整體統計，不會用來辨識個人。
       </p>
 
       <h3>AI 功能</h3>
