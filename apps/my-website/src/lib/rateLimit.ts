@@ -46,18 +46,18 @@ function cleanupExpiredDailyEntries(): void {
 }
 
 // Evict oldest entries when map exceeds size limit
-function evictOldestEntries(): void {
-  if (rateLimitMap.size <= MAX_MAP_SIZE) return;
+function evictOldestEntries(map: Map<string, RateLimitRecord>): void {
+  if (map.size <= MAX_MAP_SIZE) return;
 
   // Sort by resetTime and remove oldest entries
-  const entries = Array.from(rateLimitMap.entries()).sort((a, b) => a[1].resetTime - b[1].resetTime);
+  const entries = Array.from(map.entries()).sort((a, b) => a[1].resetTime - b[1].resetTime);
 
   // Remove 10% of oldest entries
-  const toRemove = Math.ceil(rateLimitMap.size * 0.1);
+  const toRemove = Math.ceil(map.size * 0.1);
   for (let i = 0; i < toRemove && i < entries.length; i++) {
     const entry = entries[i];
     if (entry) {
-      rateLimitMap.delete(entry[0]);
+      map.delete(entry[0]);
     }
   }
 }
@@ -77,7 +77,7 @@ export interface RateLimitResult {
  */
 export function checkRateLimit(identifier: string, limit: number = 20, windowMs: number = 60000): RateLimitResult {
   cleanupExpiredEntries();
-  evictOldestEntries();
+  evictOldestEntries(rateLimitMap);
 
   const now = Date.now();
   const record = rateLimitMap.get(identifier);
@@ -124,6 +124,7 @@ export function checkDailyLimit(
   windowMs: number = 24 * 60 * 60 * 1000,
 ): RateLimitResult {
   cleanupExpiredDailyEntries();
+  evictOldestEntries(dailyLimitMap);
 
   const now = Date.now();
   const record = dailyLimitMap.get(identifier);

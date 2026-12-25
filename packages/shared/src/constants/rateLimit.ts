@@ -13,11 +13,17 @@ export const RATE_LIMIT_CONFIG = {
   },
   define: {
     limit: 30,
+    unknownIpLimit: 5,
     windowMs: 60 * 1000,
+    dailyLimit: 200,
+    dailyWindowMs: 24 * 60 * 60 * 1000,
   },
   aiAnalyzer: {
     limit: 10,
+    unknownIpLimit: 5,
     windowMs: 60 * 1000,
+    dailyLimit: 50,
+    dailyWindowMs: 24 * 60 * 60 * 1000,
   },
 } as const;
 

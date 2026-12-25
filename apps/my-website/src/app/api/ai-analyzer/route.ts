@@ -1,20 +1,46 @@
 import { analyzeWithAI } from "@packages/ai-analyzer/services";
-import { createLogger, logError } from "@packages/shared/utils";
+import { RATE_LIMIT_CONFIG } from "@packages/shared/constants";
+import { type AIErrorType, createLogger, logError, parseAIErrorMessage } from "@packages/shared/utils";
 import { type NextRequest, NextResponse } from "next/server";
 
 import { env } from "@/env";
+import { checkApiRateLimit } from "@/lib/apiRateLimit";
 
 const logger = createLogger({ context: "api/ai-analyzer" });
 
+const DEFAULT_FAILURE_MESSAGE = "分析失敗，請稍後再試";
+
+// The shared parser's messages suggest switching models, which this tool does not offer
+const AI_FAILURE_MESSAGES: Partial<Record<AIErrorType, string>> = {
+  model_unavailable: "AI 模型暫時無法使用，請稍後再試",
+  network_error: "AI 服務連線暫時異常，請稍後再試",
+  quota_exceeded: "AI 服務目前請求量過高或免費額度已用完，請稍後再試",
+  rate_limited: "AI 服務目前請求量過高或免費額度已用完，請稍後再試",
+};
+
 export async function POST(request: NextRequest) {
+  const rateLimit = checkApiRateLimit(request, "ai-analyzer", RATE_LIMIT_CONFIG.aiAnalyzer);
+  if (rateLimit.blockedResponse) {
+    logger.warn({ errorType: rateLimit.errorType }, "Usage limit reached");
+    return rateLimit.blockedResponse;
+  }
+
+  let body: { need?: unknown; prompt?: unknown } | null;
   try {
-    const { need, prompt } = await request.json();
+    body = (await request.json()) as { need?: unknown; prompt?: unknown } | null;
+  } catch {
+    return NextResponse.json({ error: "請提供有效的 JSON 請求內容" }, { status: 400 });
+  }
 
-    if (!need || !prompt) {
-      logger.warn({ hasNeed: !!need, hasPrompt: !!prompt }, "Missing required parameters");
-      return NextResponse.json({ error: "缺少必要參數" }, { status: 400 });
-    }
+  const need = body?.need;
+  const prompt = body?.prompt;
 
+  if (typeof need !== "string" || typeof prompt !== "string" || !need || !prompt) {
+    logger.warn({ hasNeed: !!need, hasPrompt: !!prompt }, "Missing required parameters");
+    return NextResponse.json({ error: "缺少必要參數" }, { status: 400 });
+  }
+
+  try {
     logger.info({ need }, "AI analysis request received");
 
     // Get validated API key from env
@@ -22,11 +48,13 @@ export async function POST(request: NextRequest) {
 
     const result = await analyzeWithAI(need, prompt, apiKey);
     logger.info({ need, success: true }, "AI analysis completed");
-    return NextResponse.json(result);
+    return NextResponse.json(result, { headers: rateLimit.headers });
   } catch (error) {
     logError("AI analysis failed", error, { route: "/api/ai-analyzer" });
+    const { type } = parseAIErrorMessage(error instanceof Error ? error.message : String(error));
+
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "分析失敗,請稍後再試" },
+      { error: AI_FAILURE_MESSAGES[type] ?? DEFAULT_FAILURE_MESSAGE, errorType: "ai_service" },
       { status: 500 },
     );
   }

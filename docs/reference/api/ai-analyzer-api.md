@@ -153,8 +153,15 @@ fetch("/api/ai-analyzer", {
 
 ## 速率限制
 
-- **Gemini 免費版**: 每分鐘 60 個請求
-- 與 `/api/define` 共用限制
+每個 IP 每分鐘 10 次、每日 50 次，超過時回傳 429 與 `Retry-After` header。次數與其他 AI API 分開計算。
+
+錯誤回應的 `errorType` 用來區分原因：
+
+| errorType      | 說明                          | 狀態碼 |
+| -------------- | ----------------------------- | ------ |
+| `minute_limit` | 超過每分鐘次數                | 429    |
+| `daily_limit`  | 超過每日次數                  | 429    |
+| `ai_service`   | Gemini 的額度、模型或連線異常 | 500    |
 
 ## 錯誤代碼
 
@@ -162,7 +169,6 @@ fetch("/api/ai-analyzer", {
 | -------------- | ------------------- | ------ |
 | MISSING_FIELDS | 缺少 need 或 prompt | 400    |
 | API_ERROR      | Gemini API 失敗     | 500    |
-| RATE_LIMIT     | 超過速率限制        | 429    |
 | NO_API_KEY     | 缺少 API 金鑰       | 500    |
 
 ## React Query 整合

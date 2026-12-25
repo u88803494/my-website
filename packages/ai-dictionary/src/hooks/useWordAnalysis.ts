@@ -2,11 +2,17 @@ import { API_PATHS } from "@packages/shared";
 import type { WordAnalysisResponse } from "@packages/shared/types";
 import { useMutation } from "@tanstack/react-query";
 
+interface WordAnalysisVariables {
+  word: string;
+  /** Ask for a new answer instead of a recently cached one */
+  refresh?: boolean;
+}
+
 export const useWordAnalysis = () => {
-  return useMutation<WordAnalysisResponse, Error, string>({
-    mutationFn: async (word: string) => {
+  return useMutation<WordAnalysisResponse, Error, WordAnalysisVariables>({
+    mutationFn: async ({ refresh = false, word }) => {
       const response = await fetch(API_PATHS.DICTIONARY_DEFINE, {
-        body: JSON.stringify({ word }),
+        body: JSON.stringify({ refresh, word }),
         headers: {
           "Content-Type": "application/json",
         },

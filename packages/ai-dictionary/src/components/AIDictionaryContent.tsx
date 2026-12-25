@@ -16,14 +16,17 @@ const AIDictionaryContent: React.FC = () => {
   const [isDonateModalOpen, setIsDonateModalOpen] = useState(false);
 
   const handleSubmit = (word: string) => {
-    mutation.mutate(word, {
-      onError: (error) => {
-        addResult(word, { error: error.message });
+    mutation.mutate(
+      { word },
+      {
+        onError: (error) => {
+          addResult(word, { error: error.message });
+        },
+        onSuccess: (data) => {
+          addResult(word, data);
+        },
       },
-      onSuccess: (data) => {
-        addResult(word, data);
-      },
-    });
+    );
   };
 
   const handleRegenerate = (cardId: string) => {
@@ -32,16 +35,19 @@ const AIDictionaryContent: React.FC = () => {
     if (!targetResult) return;
 
     // 重新生成該字詞的定義
-    mutation.mutate(targetResult.word, {
-      onError: (error) => {
-        // 更新現有結果為錯誤狀態
-        updateResult(cardId, { error: error.message });
+    mutation.mutate(
+      { refresh: true, word: targetResult.word },
+      {
+        onError: (error) => {
+          // 更新現有結果為錯誤狀態
+          updateResult(cardId, { error: error.message });
+        },
+        onSuccess: (data) => {
+          // 更新現有結果為新的成功數據
+          updateResult(cardId, data);
+        },
       },
-      onSuccess: (data) => {
-        // 更新現有結果為新的成功數據
-        updateResult(cardId, data);
-      },
-    });
+    );
   };
 
   const handleOpenDonateModal = () => {
