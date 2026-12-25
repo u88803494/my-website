@@ -301,7 +301,7 @@ export async function POST(request: NextRequest) {
 
     logger.info({ model: actualModelId }, "Streaming response started");
 
-    // Add rate limit headers to response (security headers come from next.config.ts)
+    // Add rate limit and security headers to response
     const response = result.toUIMessageStreamResponse();
     response.headers.set("X-RateLimit-Remaining", String(rateLimitResult.remaining));
     response.headers.set("X-RateLimit-Reset", String(Math.floor(rateLimitResult.resetTime / 1000)));
