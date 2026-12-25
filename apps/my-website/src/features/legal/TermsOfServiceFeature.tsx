@@ -23,7 +23,7 @@ const TermsOfServiceFeature: React.FC = () => (
       <h2>AI 功能</h2>
       <ul>
         <li>AI 產生的內容可能有錯，請自行查證後再使用。</li>
-        <li>請不要濫用 AI 功能，例如用程式大量發送請求。AI Chat 有請求次數限制，超過時會暫時無法使用。</li>
+        <li>請不要濫用 AI 功能，例如用程式大量發送請求。請求次數可能受到限制，超過時會暫時無法使用。</li>
         <li>
           請不要輸入個人資料或機密資料。輸入內容的處理方式請看<Link href="/privacy">隱私權政策</Link>。
         </li>
