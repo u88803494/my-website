@@ -16,7 +16,7 @@ ai_context: |
 
 # POST /api/ai-analyzer
 
-使用 Google Gemini 2.5 Flash Lite 進行通用 AI 分析。
+使用 Google Gemini 3.5 Flash-Lite 進行通用 AI 分析。
 
 ## 端點
 
@@ -98,7 +98,7 @@ apps/my-website/src/app/api/ai-analyzer/route.ts
 ### 依賴項目
 
 - **Gemini API**: Google Generative AI SDK
-- **模型**: gemini-2.5-flash-lite
+- **模型**: gemini-3.5-flash-lite
 - **環境變數**: 必須設定 `GEMINI_API_KEY`
 
 ## 速率限制

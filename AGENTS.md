@@ -224,5 +224,5 @@ NODE_ENV=development
 **Core**: Next.js 16, React 19, TypeScript, pnpm, Turborepo
 **Styling**: Tailwind CSS 4, DaisyUI, Framer Motion
 **Data & State**: React Query, date-fns
-**AI Integration**: Google Gemini API (Gemini 2.5 Flash Lite)
+**AI Integration**: Google Gemini API (Gemini 3.5 Flash-Lite)
 **Development Tools**: ESLint 9, Prettier, TypeScript ESLint, husky + lint-staged

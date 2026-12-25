@@ -1,6 +1,5 @@
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createGroq } from "@ai-sdk/groq";
-import { createMistral } from "@ai-sdk/mistral";
 import {
   AI_MODELS,
   type AIModelId,
@@ -78,10 +77,6 @@ function getProviderConfig(): Record<AIModelProvider, ProviderConfig> {
       apiKey: env.GROQ_API_KEY,
       models: AI_MODELS.filter((m) => m.provider === "groq").map((m) => m.id),
     },
-    mistral: {
-      apiKey: env.MISTRAL_API_KEY,
-      models: AI_MODELS.filter((m) => m.provider === "mistral").map((m) => m.id),
-    },
   };
 }
 
@@ -108,8 +103,6 @@ function createProviderInstance(provider: AIModelProvider, apiKey: string) {
       return createGoogleGenerativeAI({ apiKey });
     case "groq":
       return createGroq({ apiKey });
-    case "mistral":
-      return createMistral({ apiKey });
   }
 }
 

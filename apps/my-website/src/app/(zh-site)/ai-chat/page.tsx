@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: absoluteUrl("/ai-chat"),
   },
-  description: "與多種 AI 模型對話，可切換 Gemini、Groq、Mistral 的模型",
+  description: "與多種 AI 模型對話，可切換 Gemini 與 GPT-OSS 的模型",
   title: "AI Chat - Henry Lee",
 };
 
