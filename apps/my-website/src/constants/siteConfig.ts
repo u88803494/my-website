@@ -24,13 +24,17 @@ export const siteConfig = {
   resumePdf: {
     en: {
       fileName: "Henry-Lee-Resume-EN-2026.pdf",
-      path: "/documents/henry-lee-resume-en-20261223.pdf",
-      retiredPaths: ["/documents/henry-lee-resume-en-20260823.pdf"],
+      path: "/documents/henry-lee-resume-en-20261225.pdf",
+      retiredPaths: ["/documents/henry-lee-resume-en-20260823.pdf", "/documents/henry-lee-resume-en-20261223.pdf"],
     },
     "zh-Hant": {
       fileName: "Henry-Lee-Resume-2026.pdf",
-      path: "/documents/henry-lee-resume-20261224.pdf",
-      retiredPaths: ["/documents/henry-lee-resume-20260822.pdf", "/documents/henry-lee-resume-20261223.pdf"],
+      path: "/documents/henry-lee-resume-20261225.pdf",
+      retiredPaths: [
+        "/documents/henry-lee-resume-20260822.pdf",
+        "/documents/henry-lee-resume-20261223.pdf",
+        "/documents/henry-lee-resume-20261224.pdf",
+      ],
     },
   },
   social: {
