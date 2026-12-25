@@ -31,6 +31,24 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pino", "pino-pretty"],
 
   /**
+   * Standard browser security headers for every page, file and API response.
+   * The site uses no camera, microphone or location, and is not meant to be
+   * shown inside other sites' frames.
+   */
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=()" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "DENY" },
+      ],
+    },
+  ],
+
+  /**
    * - /projects had no content of its own, so send it to the projects section
    *   on the homepage. statusCode 301 (not `permanent: true`, which is a 308).
    *   Delete this rule when a real /projects page ships (issue #79).

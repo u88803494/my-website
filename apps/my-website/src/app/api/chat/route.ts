@@ -301,16 +301,12 @@ export async function POST(request: NextRequest) {
 
     logger.info({ model: actualModelId }, "Streaming response started");
 
-    // Add rate limit and security headers to response
+    // Add rate limit headers to response (security headers come from next.config.ts)
     const response = result.toUIMessageStreamResponse();
     response.headers.set("X-RateLimit-Remaining", String(rateLimitResult.remaining));
     response.headers.set("X-RateLimit-Reset", String(Math.floor(rateLimitResult.resetTime / 1000)));
     response.headers.set("X-DailyLimit-Remaining", String(dailyLimitResult.remaining));
     response.headers.set("X-DailyLimit-Reset", String(Math.floor(dailyLimitResult.resetTime / 1000)));
-    // Security headers
-    response.headers.set("X-Content-Type-Options", "nosniff");
-    response.headers.set("X-Frame-Options", "DENY");
-    response.headers.set("X-XSS-Protection", "1; mode=block");
 
     return response;
   } catch (error) {

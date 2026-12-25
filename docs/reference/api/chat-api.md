@@ -95,7 +95,6 @@ X-RateLimit-Remaining: 19
 X-RateLimit-Reset: 1704531600
 X-Content-Type-Options: nosniff
 X-Frame-Options: DENY
-X-XSS-Protection: 1; mode=block
 ```
 
 ### 錯誤回應
