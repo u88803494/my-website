@@ -9,6 +9,7 @@ export type AIErrorType =
   | "model_unavailable"
   | "auth_error"
   | "network_error"
+  | "response_timeout"
   | "unknown";
 
 export interface ParsedAIError {
@@ -20,6 +21,9 @@ export interface ParsedAIError {
   model?: string;
 }
 
+/** Sent by the chat API when the model does not finish in time */
+export const AI_RESPONSE_TIMEOUT_ERROR = "ai_response_timeout";
+
 /**
  * Parse AI-related errors into user-friendly messages
  * @param errorMessage - The error message string to parse
@@ -27,6 +31,17 @@ export interface ParsedAIError {
  */
 export function parseAIErrorMessage(errorMessage: string): ParsedAIError {
   const lowerMessage = errorMessage.toLowerCase();
+
+  // Check first, because the generic "timeout" check below means a network problem
+  if (errorMessage === AI_RESPONSE_TIMEOUT_ERROR) {
+    return {
+      type: "response_timeout",
+      message: "AI 回應時間過長，已停止產生。請再問一次，或選擇其他模型",
+      isQuotaError: false,
+      isRetryable: false,
+      suggestAlternative: true,
+    };
+  }
 
   // Check for quota exceeded
   if (
@@ -134,6 +149,8 @@ export function getErrorStatusCode(errorType: AIErrorType): number {
       return 503;
     case "network_error":
       return 502; // Bad Gateway
+    case "response_timeout":
+      return 504; // Gateway Timeout
     default:
       return 500;
   }

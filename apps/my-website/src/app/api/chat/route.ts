@@ -10,12 +10,25 @@ import {
   isValidModelId,
   RATE_LIMIT_CONFIG,
 } from "@packages/shared";
-import { createLogger, getErrorStatusCode, logError, parseAIErrorMessage } from "@packages/shared/utils";
-import { convertToModelMessages, streamText, type UIMessage } from "ai";
+import {
+  AI_RESPONSE_TIMEOUT_ERROR,
+  createLogger,
+  getErrorStatusCode,
+  logError,
+  parseAIErrorMessage,
+} from "@packages/shared/utils";
+import {
+  convertToModelMessages,
+  createUIMessageStreamResponse,
+  streamText,
+  type UIMessage,
+  type UIMessageChunk,
+} from "ai";
 import { type NextRequest, NextResponse } from "next/server";
 
 import { env } from "@/env";
 import { checkDailyLimit, checkRateLimit, getClientIP } from "@/lib/rateLimit";
+import { isSameOriginRequest } from "@/lib/requestOrigin";
 
 const logger = createLogger({ context: "api/chat" });
 
@@ -42,6 +55,8 @@ const MAX_PAYLOAD_SIZE = 512 * 1024; // 512KB total request size
 const MAX_MESSAGES = 50;
 const MAX_MESSAGE_LENGTH = 32 * 1024; // 32KB per message
 const MAX_OUTPUT_TOKENS = 4096;
+// Long answers from the slower models can take over 30 seconds, so leave room for them
+const RESPONSE_TIMEOUT_MS = 60 * 1000;
 const VALID_ROLES = ["user", "assistant", "system"] as const;
 
 // =============================================================================
@@ -184,6 +199,15 @@ const SYSTEM_PROMPT = `你是一個友善且專業的 AI 助手。請用繁體�
 - 對於技術問題，提供具體的程式碼範例
 - 保持友善但專業的語氣`;
 
+// The client ignores "abort" chunks, so send an error that the chat page can show.
+// Text received before the timeout stays on the page.
+const reportTimeoutAsError = () =>
+  new TransformStream<UIMessageChunk, UIMessageChunk>({
+    transform(chunk, controller) {
+      controller.enqueue(chunk.type === "abort" ? { type: "error", errorText: AI_RESPONSE_TIMEOUT_ERROR } : chunk);
+    },
+  });
+
 // Handle unsupported HTTP methods
 export async function GET() {
   logger.warn({ method: "GET" }, "Unsupported HTTP method");
@@ -191,6 +215,12 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  // The API only serves this site's own chat page
+  if (!isSameOriginRequest(request)) {
+    logger.warn("Request from another origin");
+    return NextResponse.json({ error: "請從本站的 AI Chat 頁面使用" }, { status: 403 });
+  }
+
   const clientIP = getClientIP(request);
 
   // Payload size check (DoS protection)
@@ -291,18 +321,24 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "模型設定錯誤" }, { status: 500 });
     }
 
-    // Stream the response with output token limit
+    // Stream the response with output token and time limits
     const result = streamText({
       model: provider(modelInfo.apiName),
       messages: await convertToModelMessages(messages as UIMessage[]),
       system: SYSTEM_PROMPT,
       maxOutputTokens: MAX_OUTPUT_TOKENS,
+      abortSignal: AbortSignal.timeout(RESPONSE_TIMEOUT_MS),
+      onAbort: () => {
+        logger.warn({ model: actualModelId, timeoutMs: RESPONSE_TIMEOUT_MS }, "AI response timed out");
+      },
     });
 
     logger.info({ model: actualModelId }, "Streaming response started");
 
     // Add rate limit and security headers to response
-    const response = result.toUIMessageStreamResponse();
+    const response = createUIMessageStreamResponse({
+      stream: result.toUIMessageStream().pipeThrough(reportTimeoutAsError()),
+    });
     response.headers.set("X-RateLimit-Remaining", String(rateLimitResult.remaining));
     response.headers.set("X-RateLimit-Reset", String(Math.floor(rateLimitResult.resetTime / 1000)));
     response.headers.set("X-DailyLimit-Remaining", String(dailyLimitResult.remaining));

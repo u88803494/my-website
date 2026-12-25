@@ -61,15 +61,17 @@ type AIModelId =
 
 ### 範例
 
-```bash
-curl -X POST https://henryleelab.com/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{
-    "messages": [
-      { "role": "user", "content": "什麼是 TypeScript?" }
-    ],
-    "model": "gemini-2.5-flash"
-  }'
+在本站頁面上：
+
+```javascript
+const response = await fetch("/api/chat", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    messages: [{ role: "user", content: "什麼是 TypeScript?" }],
+    model: "gpt-oss-20b",
+  }),
+});
 ```
 
 ## 回應
@@ -170,6 +172,9 @@ X-RateLimit-Reset: 1704531600
 | 訊息數量     | 50     | 單次請求最大訊息數     |
 | 單一訊息長度 | 32 KB  | 每則訊息的最大字元數   |
 | 輸出 Token   | 4096   | AI 回應的最大 token 數 |
+| 回應時間     | 60 秒  | 超過就停止產生         |
+
+只接受從本站頁面送出的請求，其他來源回傳 403。
 
 ### Rate Limiting
 
@@ -210,7 +215,10 @@ apps/my-website/src/app/api/chat/route.ts
 | model_unavailable | 模型不可用     | 503    | 否     |
 | auth_error        | API Key 無效   | 503    | 否     |
 | network_error     | 網路連線問題   | 503    | 是     |
+| response_timeout  | 回應時間過長   | -      | 否     |
 | unknown           | 未知錯誤       | 500    | 是     |
+
+`response_timeout` 在串流途中送出，HTTP 狀態碼仍是 200，已經收到的文字會保留。
 
 ## 使用範例
 
