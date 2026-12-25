@@ -205,6 +205,7 @@ ComponentName/
   - `chore: upgrade dependencies`
 - **Branch Naming**: Use descriptive names with prefixes (`feat/`, `fix/`, `refactor/`)
 - **Pull Requests**: Create PR before merging to main branch
+- **No Direct Pushes to main**: Never push directly to `main`. Push a branch and open a PR; the owner merges it on GitHub. The `.husky/pre-push` hook rejects pushes to `main`/`master`.
 
 ## Environment Variables
 
