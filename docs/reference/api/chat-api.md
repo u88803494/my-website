@@ -3,7 +3,7 @@ title: "POST /api/chat - AI Chat Streaming API"
 type: reference
 status: stable
 audience: [developer, ai]
-tags: [api, ai, chat, streaming, gemini, groq, mistral]
+tags: [api, ai, chat, streaming, gemini, groq]
 created: 2026-01-06
 updated: 2026-01-06
 related:
@@ -12,7 +12,7 @@ related:
   - explanation/ai-chat-architecture.md
 ai_context: |
   API endpoint for AI-powered chat with streaming responses.
-  Supports multiple providers (Google Gemini, Groq, Mistral) with automatic
+  Supports multiple providers (Google Gemini, Groq) with automatic
   rate limiting, input validation, and security hardening.
 ---
 
@@ -28,7 +28,7 @@ POST /api/chat
 
 ## 說明
 
-處理使用者訊息並回傳 AI 助手的串流回應。支援 Google Gemini、Groq、Mistral 三個 Provider。
+處理使用者訊息並回傳 AI 助手的串流回應。支援 Google Gemini 與 Groq 兩個 Provider。
 
 ## 請求
 
@@ -43,7 +43,7 @@ Content-Type: application/json
 ```typescript
 interface ChatRequest {
   messages: Message[]; // 對話歷史
-  model?: AIModelId; // 選用，預設為 "gemini-2.5-flash"
+  model?: AIModelId; // 選用，預設為 "gemini-3.5-flash-lite"
 }
 
 interface Message {
@@ -52,11 +52,10 @@ interface Message {
 }
 
 type AIModelId =
-  | "gemini-2.5-flash"
-  | "gemini-2.0-flash-exp"
-  | "llama-3.3-70b"
-  | "deepseek-r1"
-  | "mistral-large";
+  | "gemini-3.5-flash-lite"
+  | "gemini-4-hydrogen"
+  | "gpt-oss-120b"
+  | "gpt-oss-20b";
 ```
 
 ### 範例
@@ -154,13 +153,12 @@ X-RateLimit-Reset: 1704531600
 
 ## 支援的模型
 
-| Model ID             | Provider | 說明                    |
-| -------------------- | -------- | ----------------------- |
-| gemini-2.5-flash     | Google   | Gemini 2.5 Flash (預設) |
-| gemini-2.0-flash-exp | Google   | Gemini 2.0 Flash 實驗版 |
-| llama-3.3-70b        | Groq     | Llama 3.3 70B           |
-| deepseek-r1          | Groq     | DeepSeek R1             |
-| mistral-large        | Mistral  | Mistral Large           |
+| Model ID              | Provider | 說明                         |
+| --------------------- | -------- | ---------------------------- |
+| gemini-3.5-flash-lite | Google   | Gemini 3.5 Flash-Lite (預設) |
+| gemini-4-hydrogen     | Google   | Gemini 4 Hydrogen            |
+| gpt-oss-120b          | Groq     | GPT-OSS 120B                 |
+| gpt-oss-20b           | Groq     | GPT-OSS 20B                  |
 
 ## 限制
 
@@ -182,6 +180,7 @@ X-RateLimit-Reset: 1704531600
 | ------- | ----------- | -------- |
 | 一般 IP | 20 requests | 1 分鐘   |
 | 未知 IP | 5 requests  | 1 分鐘   |
+| 每個 IP | 30 requests | 24 小時  |
 
 ## 實作
 
@@ -195,16 +194,14 @@ apps/my-website/src/app/api/chat/route.ts
 
 - **@ai-sdk/google**: Google Gemini SDK
 - **@ai-sdk/groq**: Groq SDK
-- **@ai-sdk/mistral**: Mistral SDK
 - **ai**: Vercel AI SDK Core
 
 ### 環境變數
 
-| 變數名稱        | 必要性 | 說明              |
-| --------------- | ------ | ----------------- |
-| GEMINI_API_KEY  | 必要   | Google Gemini Key |
-| GROQ_API_KEY    | 選用   | Groq API Key      |
-| MISTRAL_API_KEY | 選用   | Mistral API Key   |
+| 變數名稱       | 必要性 | 說明              |
+| -------------- | ------ | ----------------- |
+| GEMINI_API_KEY | 必要   | Google Gemini Key |
+| GROQ_API_KEY   | 選用   | Groq API Key      |
 
 ## 錯誤代碼
 
@@ -244,7 +241,7 @@ import { useChat } from "@ai-sdk/react";
 
 const { messages, sendMessage, status } = useChat({
   api: "/api/chat",
-  body: { model: "gemini-2.5-flash" },
+  body: { model: "gemini-3.5-flash-lite" },
 });
 
 // 發送訊息
@@ -259,7 +256,7 @@ const response = await fetch("/api/chat", {
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
     messages: [{ role: "user", content: "寫一個排序演算法" }],
-    model: "mistral-large", // 指定要使用的模型
+    model: "gemini-4-hydrogen", // 指定要使用的模型
   }),
 });
 ```
@@ -278,10 +275,9 @@ GET /api/chat/health
   "timestamp": "2026-01-06T12:00:00.000Z",
   "providers": {
     "google": { "configured": true, "modelCount": 2 },
-    "groq": { "configured": true, "modelCount": 2 },
-    "mistral": { "configured": false, "modelCount": 2 }
+    "groq": { "configured": true, "modelCount": 2 }
   },
-  "totalModels": 6,
+  "totalModels": 4,
   "availableModels": 4
 }
 ```

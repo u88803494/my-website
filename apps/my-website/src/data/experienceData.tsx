@@ -37,7 +37,7 @@ const experiences: Experience[] = [
             title: "平台架構",
           },
           { description: <>中英字源字典，Gemini 模型失敗時自動換備援模型</>, title: "AI Dictionary" },
-          { description: <>可切換 Gemini、Groq、Mistral 的模型，支援串流回應</>, title: "AI Chat" },
+          { description: <>可切換 Gemini、GPT-OSS 等模型，支援串流回應</>, title: "AI Chat" },
         ],
       },
       {

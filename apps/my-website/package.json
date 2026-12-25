@@ -23,7 +23,6 @@
   "dependencies": {
     "@ai-sdk/google": "^3.0.2",
     "@ai-sdk/groq": "^3.0.2",
-    "@ai-sdk/mistral": "^3.0.2",
     "@ai-sdk/react": "^3.0.5",
     "@google/generative-ai": "^0.24.1",
     "@packages/ai-analyzer": "workspace:*",

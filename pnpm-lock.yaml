@@ -60,9 +60,6 @@ importers:
       "@ai-sdk/groq":
         specifier: ^3.0.2
         version: 3.0.2(zod@4.3.2)
-      "@ai-sdk/mistral":
-        specifier: ^3.0.2
-        version: 3.0.2(zod@4.3.2)
       "@ai-sdk/react":
         specifier: ^3.0.5
         version: 3.0.5(react@19.2.3)(zod@4.3.2)
@@ -509,15 +506,6 @@ packages:
     resolution:
       {
         integrity: sha512-Gs7Ir9cUSYlbDIArNMt3+0Ql+OrEKELQhYfji5CCxQ8MdcJGbhbyPf9AQralu9PMxq/QEy2JSOgYW5zOnHDd2g==,
-      }
-    engines: { node: ">=18" }
-    peerDependencies:
-      zod: ^3.25.76 || ^4.1.8
-
-  "@ai-sdk/mistral@3.0.2":
-    resolution:
-      {
-        integrity: sha512-I2wPbhh3uzSqPA/OdU+PNOT5RZMhnJz86wHhMq8KEDSQEo6kDt82X5OlpL3LFdG0wlPYfZZnWhKpDFn7lcy/2Q==,
       }
     engines: { node: ">=18" }
     peerDependencies:
@@ -8525,12 +8513,6 @@ snapshots:
       zod: 4.3.2
 
   "@ai-sdk/groq@3.0.2(zod@4.3.2)":
-    dependencies:
-      "@ai-sdk/provider": 3.0.1
-      "@ai-sdk/provider-utils": 4.0.2(zod@4.3.2)
-      zod: 4.3.2
-
-  "@ai-sdk/mistral@3.0.2(zod@4.3.2)":
     dependencies:
       "@ai-sdk/provider": 3.0.1
       "@ai-sdk/provider-utils": 4.0.2(zod@4.3.2)
