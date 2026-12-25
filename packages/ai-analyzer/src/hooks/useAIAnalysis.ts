@@ -45,8 +45,9 @@ export const useAIAnalysis = () => {
 
       if (!response.ok) {
         // Show the server's reason (usage limit or AI service issue) when there is one
-        const errorBody = (await response.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(errorBody?.error || "分析失敗，請稍後再試");
+        const errorBody = (await response.json().catch(() => null)) as { error?: unknown } | null;
+        // The hosting platform can also answer with an error object instead of our text
+        throw new Error(typeof errorBody?.error === "string" ? errorBody.error : "分析失敗，請稍後再試");
       }
 
       const data = await response.json();

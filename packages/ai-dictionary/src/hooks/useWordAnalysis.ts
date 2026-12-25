@@ -22,7 +22,8 @@ export const useWordAnalysis = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || `HTTP error! status: ${response.status}`);
+        // The hosting platform can also answer with an error object instead of our text
+        throw new Error(typeof data.error === "string" ? data.error : "查詢失敗，請稍後再試");
       }
 
       return data;
