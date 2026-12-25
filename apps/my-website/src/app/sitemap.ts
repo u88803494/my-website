@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { absoluteUrl, siteConfig } from "@/constants/siteConfig";
+import { LEGAL_LAST_UPDATED } from "@/features/legal";
 import { getAllPosts, getPostUrl } from "@/lib/content/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -58,6 +59,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
+    },
+    {
+      url: absoluteUrl("/privacy"),
+      lastModified: LEGAL_LAST_UPDATED.privacy,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: absoluteUrl("/terms"),
+      lastModified: LEGAL_LAST_UPDATED.terms,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
   ];
 

@@ -15,6 +15,7 @@
 | 部落格文章                                    | `content/blog/*.mdx`                                                                         |
 | 導覽列與頁尾                                  | `src/components/shared/siteChromeContent.ts`                                                 |
 | 關於我                                        | `src/features/about/data/aboutContent.ts`，網站由來在 `components/WebsiteStorySection.tsx`   |
+| 隱私權政策與服務條款                          | `src/features/legal/`，內容改動時一起更新 `constants/lastUpdated.ts` 的日期                  |
 
 中英文履歷的內容分開存放，修改時兩邊都要更新。
 
@@ -66,7 +67,7 @@ src/
 ├── components/          # 跨頁面共用的元件
 ├── constants/           # siteConfig 與其他常數
 ├── data/                # 中文履歷的經歷、專案與技能
-├── features/            # about、ai-chat、resume 等頁面功能
+├── features/            # about、ai-chat、legal、resume 等頁面功能
 └── lib/                 # 文章處理、日期與限流等工具
 ```
 
