@@ -18,7 +18,7 @@ const Footer: React.FC<FooterProps> = ({ content, locale }) => {
           <div className="text-center">
             <h3 className="mb-2 text-2xl font-bold">Henry Lee</h3>
             <p className="text-base-content/70 text-lg">{content.role}</p>
-            <p className="text-base-content/60 mt-1 max-w-md text-sm">{content.summary}</p>
+            <p className="text-base-content/70 mt-1 max-w-md text-sm">{content.summary}</p>
           </div>
 
           {/* 分隔線 */}
@@ -36,7 +36,7 @@ const Footer: React.FC<FooterProps> = ({ content, locale }) => {
           <div className="border-base-content/10 w-full border-t" />
 
           {/* 版權資訊 */}
-          <div className="text-base-content/60 text-center text-sm">
+          <div className="text-base-content/70 text-center text-sm">
             <p>© {currentYear} Henry Lee. All rights reserved.</p>
             <p className="mt-1">Built with Next.js & TypeScript</p>
           </div>

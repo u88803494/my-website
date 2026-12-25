@@ -6,7 +6,12 @@ import { useState } from "react";
 
 import type { AnalysisResultProps } from "../types";
 
-const AnalysisResult: React.FC<AnalysisResultProps> = ({ isCopying, onChange, onCopy, value }) => {
+const AnalysisResult: React.FC<AnalysisResultProps> = ({
+  isCopying,
+  onChange,
+  onCopy,
+  value,
+}) => {
   const [showCopySuccess, setShowCopySuccess] = useState(false);
 
   const handleCopy = async () => {
@@ -22,7 +27,10 @@ const AnalysisResult: React.FC<AnalysisResultProps> = ({ isCopying, onChange, on
       <div className="flex items-center justify-between">
         <h3 className="text-base-content text-lg font-semibold">AI 分析結果</h3>
         <button
-          className={cn("btn btn-outline btn-sm gap-2", showCopySuccess && "btn-success")}
+          className={cn(
+            "btn btn-outline btn-sm gap-2",
+            showCopySuccess && "btn-success",
+          )}
           disabled={isCopying}
           onClick={handleCopy}
         >
@@ -52,11 +60,14 @@ const AnalysisResult: React.FC<AnalysisResultProps> = ({ isCopying, onChange, on
           value={value}
         />
 
-        <div className="text-base-content/40 absolute top-2 right-2 text-xs">{value.length} 字元</div>
+        <div className="text-base-content/70 absolute top-2 right-2 text-xs">
+          {value.length} 字元
+        </div>
       </div>
 
-      <div className="text-base-content/60 text-center text-sm">
-        您可以自由編輯上面的分析結果，然後複製到 ChatGPT、Claude 等 AI 工具中使用
+      <div className="text-base-content/70 text-center text-sm">
+        您可以自由編輯上面的分析結果，然後複製到 ChatGPT、Claude 等 AI
+        工具中使用
       </div>
     </div>
   );

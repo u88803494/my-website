@@ -40,11 +40,11 @@ const DateTimeInputs: React.FC<DateTimeInputsProps> = ({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
         {/* 日期選擇器 */}
         <div className="flex items-center gap-2">
-          <label className="text-base-content text-sm font-medium whitespace-nowrap">
+          <label htmlFor="time-entry-date" className="text-base-content text-sm font-medium whitespace-nowrap">
             日期<span className="text-error ml-1">*</span>
           </label>
           <DatePicker
-            aria-label="日期"
+            id="time-entry-date"
             className={`input input-bordered input-sm w-32 ${getFieldError(errors, "date") ? "input-error" : ""}`}
             dateFormat="yyyy-MM-dd"
             disabled={isDisabled}
@@ -55,11 +55,11 @@ const DateTimeInputs: React.FC<DateTimeInputsProps> = ({
 
         {/* 開始時間 */}
         <div className="flex items-center gap-2">
-          <label className="text-base-content text-sm font-medium whitespace-nowrap">
+          <label htmlFor="time-entry-start" className="text-base-content text-sm font-medium whitespace-nowrap">
             開始時間<span className="text-error ml-1">*</span>
           </label>
           <DatePicker
-            aria-label="開始時間"
+            id="time-entry-start"
             className={`input input-bordered input-sm w-24 ${getFieldError(errors, "startTime") ? "input-error" : ""}`}
             dateFormat="HH:mm"
             disabled={isDisabled}
@@ -76,11 +76,11 @@ const DateTimeInputs: React.FC<DateTimeInputsProps> = ({
 
         {/* 結束時間 */}
         <div className="flex items-center gap-2">
-          <label className="text-base-content text-sm font-medium whitespace-nowrap">
+          <label htmlFor="time-entry-end" className="text-base-content text-sm font-medium whitespace-nowrap">
             結束時間<span className="text-error ml-1">*</span>
           </label>
           <DatePicker
-            aria-label="結束時間"
+            id="time-entry-end"
             className={`input input-bordered input-sm w-24 ${getFieldError(errors, "endTime") ? "input-error" : ""}`}
             dateFormat="HH:mm"
             disabled={isDisabled}
@@ -106,7 +106,7 @@ const DateTimeInputs: React.FC<DateTimeInputsProps> = ({
       )}
 
       {/* 時間輸入區域下方加註 24 小時制提示 */}
-      <div className="text-base-content/60 text-xs">※ 所有時間皆以 24 小時制（00:00~23:59）輸入與顯示</div>
+      <div className="text-base-content/70 text-xs">※ 所有時間皆以 24 小時制（00:00~23:59）輸入與顯示</div>
     </>
   );
 };

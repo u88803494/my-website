@@ -24,17 +24,17 @@ const RecordInfo: React.FC<RecordInfoProps> = ({ displayDate, formattedRecord })
             <span>{formattedRecord.timeRange}</span>
           </div>
           {formattedRecord.description && (
-            <span className="text-base-content/60 max-w-xs truncate text-sm">{formattedRecord.description}</span>
+            <span className="text-base-content/70 max-w-xs truncate text-sm">{formattedRecord.description}</span>
           )}
         </div>
 
         {/* 右側：持續時間 + 日期 */}
         <div className="flex items-center gap-4">
-          <div className="text-base-content/60 flex items-center gap-1 text-sm">
+          <div className="text-base-content/70 flex items-center gap-1 text-sm">
             <span>{formattedRecord.duration}</span>
             <span className="ml-2 text-xs">({formattedRecord.decimalDuration})</span>
           </div>
-          <div className="text-base-content/50 flex items-center gap-1 text-xs">
+          <div className="text-base-content/70 flex items-center gap-1 text-xs">
             <Calendar aria-hidden="true" className="h-3 w-3" />
             <span>{displayDate}</span>
           </div>
@@ -55,7 +55,7 @@ const RecordInfo: React.FC<RecordInfoProps> = ({ displayDate, formattedRecord })
         </div>
 
         {/* 第二行：描述 + 持續時間 + 日期 */}
-        <div className="text-base-content/60 flex items-center justify-between text-xs">
+        <div className="text-base-content/70 flex items-center justify-between text-xs">
           <div className="mr-2 min-w-0 flex-1">
             {formattedRecord.description && <span className="block truncate">{formattedRecord.description}</span>}
           </div>

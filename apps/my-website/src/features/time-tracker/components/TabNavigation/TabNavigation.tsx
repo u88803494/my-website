@@ -14,19 +14,22 @@ export const TabNavigation: React.FC<TabNavigationProps> = ({ activeTab, onChang
 
   return (
     <>
-      <button className={`tab ${activeTab === Tab.MAIN ? "tab-active" : ""}`} onClick={() => onChange(Tab.MAIN)}>
+      <button
+        className={`tab ${activeTab === Tab.MAIN ? "tab-active" : "text-base-content/70"}`}
+        onClick={() => onChange(Tab.MAIN)}
+      >
         <List className={ICON_CLASS} />
         {TIME_TRACKER_I18N.TABS.MAIN}
       </button>
       <button
-        className={`tab ${activeTab === Tab.WEEKLY_STATS ? "tab-active" : ""}`}
+        className={`tab ${activeTab === Tab.WEEKLY_STATS ? "tab-active" : "text-base-content/70"}`}
         onClick={() => onChange(Tab.WEEKLY_STATS)}
       >
         <BarChart3 className={ICON_CLASS} />
         {TIME_TRACKER_I18N.TABS.WEEKLY_STATS}
       </button>
       <button
-        className={`tab ${activeTab === Tab.STATISTICS ? "tab-active" : ""}`}
+        className={`tab ${activeTab === Tab.STATISTICS ? "tab-active" : "text-base-content/70"}`}
         onClick={() => onChange(Tab.STATISTICS)}
       >
         <BarChart3 className={ICON_CLASS} />

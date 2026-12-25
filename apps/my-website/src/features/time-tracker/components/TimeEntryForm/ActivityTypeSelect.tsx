@@ -23,7 +23,7 @@ const ActivityTypeSelect = ({ disabled = false, error, onChange, value }: Activi
 
   return (
     <div className="form-control w-full">
-      <label className="label">
+      <label className="label text-base-content/70">
         <span className="label-text font-medium">活動類型</span>
         <span className="label-text-alt text-error">*</span>
       </label>
@@ -47,7 +47,7 @@ const ActivityTypeSelect = ({ disabled = false, error, onChange, value }: Activi
       </select>
 
       {error && (
-        <label className="label">
+        <label className="label text-base-content/70">
           <span className="label-text-alt text-error" id="activity-type-error" role="alert">
             {error}
           </span>

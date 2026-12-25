@@ -52,7 +52,7 @@ const WeekNavigation: React.FC<WeekNavigationProps> = ({
           <ClientSideDate date={currentWeekStart} locale="zh-TW" options={{ day: "numeric", month: "long" }} /> -{" "}
           <ClientSideDate date={weekEnd} locale="zh-TW" options={{ day: "numeric", month: "long" }} />
         </div>
-        <div className="text-base-content/60 text-sm">
+        <div className="text-base-content/70 text-sm">
           <ClientSideYear date={currentWeekStart} />
           {isCurrentWeek && <span className="badge badge-primary badge-sm ml-2">本週</span>}
         </div>

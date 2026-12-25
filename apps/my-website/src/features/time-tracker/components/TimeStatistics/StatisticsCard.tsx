@@ -37,7 +37,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({ activityType, isTotal =
           {isTotal ? (
             <TrendingUp aria-hidden="true" className="text-primary h-4 w-4" />
           ) : (
-            <Clock aria-hidden="true" className="text-base-content/60 h-4 w-4" />
+            <Clock aria-hidden="true" className="text-base-content/70 h-4 w-4" />
           )}
         </div>
 
@@ -54,13 +54,13 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({ activityType, isTotal =
             {value === 0 ? "0" : formattedTime}
           </div>
 
-          {value > 0 && <div className="text-base-content/60 text-sm">{decimalHours}</div>}
+          {value > 0 && <div className="text-base-content/70 text-sm">{decimalHours}</div>}
         </div>
 
         {/* 百分比顯示 */}
         {percentage !== undefined && percentage > 0 && (
           <div className="mt-2">
-            <div className="text-base-content/60 mb-1 flex items-center justify-between text-xs">
+            <div className="text-base-content/70 mb-1 flex items-center justify-between text-xs">
               <span>佔比</span>
               <span>{percentage}%</span>
             </div>
@@ -79,7 +79,7 @@ const StatisticsCard: React.FC<StatisticsCardProps> = ({ activityType, isTotal =
         )}
 
         {/* 空狀態 */}
-        {value === 0 && <div className="text-base-content/40 mt-1 text-xs">尚無記錄</div>}
+        {value === 0 && <div className="text-base-content/70 mt-1 text-xs">尚無記錄</div>}
       </div>
     </div>
   );

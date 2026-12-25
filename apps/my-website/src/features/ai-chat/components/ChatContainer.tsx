@@ -47,7 +47,7 @@ const ChatContainer: React.FC<ChatContainerProps> = ({ messages, isLoading }) =>
 
   if (messages.length === 0) {
     return (
-      <div className="text-base-content/60 from-base-100 to-base-200/50 flex flex-1 flex-col items-center justify-center bg-gradient-to-b">
+      <div className="text-base-content/70 from-base-100 to-base-200/50 flex flex-1 flex-col items-center justify-center bg-gradient-to-b">
         <div className="mb-6 text-7xl opacity-80" aria-hidden="true">
           💬
         </div>

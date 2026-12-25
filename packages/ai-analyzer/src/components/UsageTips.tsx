@@ -25,12 +25,14 @@ const UsageTips: React.FC<UsageTipsProps> = ({ tips }) => {
           >
             <div className="flex items-center gap-2">
               <Lightbulb className="text-warning h-5 w-5" />
-              <h3 className="text-base-content text-sm font-semibold">分析指南</h3>
+              <h3 className="text-base-content text-sm font-semibold">
+                分析指南
+              </h3>
             </div>
             {isExpanded ? (
-              <ChevronUp className="text-base-content/60 h-4 w-4" />
+              <ChevronUp className="text-base-content/70 h-4 w-4" />
             ) : (
-              <ChevronDown className="text-base-content/60 h-4 w-4" />
+              <ChevronDown className="text-base-content/70 h-4 w-4" />
             )}
           </button>
 
@@ -42,7 +44,10 @@ const UsageTips: React.FC<UsageTipsProps> = ({ tips }) => {
           >
             <ul className="mt-3 space-y-2">
               {tips.map((tip, index) => (
-                <li className="text-base-content/80 flex items-start gap-2 text-sm" key={index}>
+                <li
+                  className="text-base-content/80 flex items-start gap-2 text-sm"
+                  key={index}
+                >
                   <span className="text-primary mt-0.5">•</span>
                   {tip}
                 </li>
