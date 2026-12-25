@@ -6,7 +6,7 @@ export const projects: Project[] = [
     category: "AI 工具 (個人獨立專案)",
     description: {
       features: [
-        "多模型切換：整合 Gemini、Groq、Mistral，可依需求即時切換，不受單一模型的配額或能力限制",
+        "多模型切換：整合 Gemini、GPT-OSS 等模型，可依需求即時切換，不受單一模型的配額或能力限制",
         "Streaming UI：讓 AI 回應逐字出現，不用等整段生成完",
         "完整 Markdown 渲染，支援程式碼語法高亮、清單與標題",
         "以 Vercel AI SDK 統一各家模型的串接介面",
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     description: {
       features: [
         "採用 Next.js 16 + TypeScript + Tailwind CSS 打造，支援 App Router",
-        "整合 AI Chat、AI Dictionary、AI Analyzer 三款自研 AI 工具，串接 Google Gemini、Groq、Mistral",
+        "整合 AI Chat、AI Dictionary、AI Analyzer 三款自研 AI 工具，串接 Google Gemini、Groq",
         "自架部落格：把 Medium 文章轉成 MDX，改由自己的網站發布，支援程式碼標示與文章目錄",
         "響應式設計、豐富動畫",
         "技能矩陣、專案卡片、工作經驗時間軸等多元展示",

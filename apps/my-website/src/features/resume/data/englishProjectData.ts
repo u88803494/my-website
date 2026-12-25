@@ -7,7 +7,7 @@ const projectTranslations: Array<Pick<Project, "category" | "description" | "tit
     category: "AI Tool · Independent Project",
     description: {
       features: [
-        "Switches between Gemini, Groq, and Mistral models, so users are not limited by a single model's quota or capability",
+        "Switches between models such as Gemini and GPT-OSS, so users are not limited by a single model's quota or capability",
         "Streams responses as they are generated, without waiting for the full reply",
         "Renders full Markdown, including syntax-highlighted code, lists, and headings",
         "Uses the Vercel AI SDK as a unified model interface",
@@ -22,7 +22,7 @@ const projectTranslations: Array<Pick<Project, "category" | "description" | "tit
     description: {
       features: [
         "Built with Next.js 16, TypeScript, Tailwind CSS, and the App Router",
-        "Integrates three self-built AI tools (AI Chat, AI Dictionary, and AI Analyzer), connected to Google Gemini, Groq, and Mistral",
+        "Integrates three self-built AI tools (AI Chat, AI Dictionary, and AI Analyzer), connected to Google Gemini and Groq",
         "Self-hosted blog: converted Medium articles to MDX and now publishes them on this site, with syntax highlighting and a table of contents",
         "Responsive design with purposeful motion",
         "Presents skills, projects, and professional experience",
