@@ -40,7 +40,7 @@ export const projects: Project[] = [
         url: "https://medium.com/@hugh-program-learning-diary-js/next-js-ai-一天搞定個人網站-0dddd23f4db3",
       },
     ],
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "React Query", "DaisyUI", "Shadcn UI", "Google Gemini API"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "React Query", "DaisyUI", "Google Gemini API"],
     title: "Henry Lee 個人網站",
   },
   {
