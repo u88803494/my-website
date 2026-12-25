@@ -1,0 +1,3 @@
+# Leave blog posts and test fixtures out of GitHub's language stats, so they show the code.
+apps/my-website/content/** linguist-detectable=false
+apps/my-website/scripts/medium-to-mdx/__tests__/fixtures/** linguist-detectable=false
