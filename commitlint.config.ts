@@ -14,10 +14,14 @@ import type { UserConfig } from "@commitlint/types";
  * use the my-website scope with feature name in subject:
  *
  *   feat(my-website): [resume] add new project
+ *   fix(my-website): [resume-zh] fix a typo in the Chinese resume
  *   fix(my-website): [time-tracker] correct calculation
  *   feat(my-website): [about] update bio
  *
- * Available features: resume, time-tracker, about, not-found
+ * Available features: resume (both languages), resume-zh, resume-en, about,
+ * ai-chat, time-tracker, not-found
+ *
+ * ai-dictionary, ai-analyzer and blog have their own scope.
  *
  * @see https://commitlint.js.org/
  * @see https://www.conventionalcommits.org/

@@ -71,6 +71,19 @@ ai_context: |
 - `scope:blog` - 📝 Blog 功能
 - `scope:devops` - 🔧 DevOps/部署
 
+### 功能 Labels（可複選，issue 與 PR 共用）
+
+改到哪個功能就貼哪個。部落格用 `scope:blog`，CI、部署與開發工具用 `scope:devops`。
+
+- `area:resume-zh` - 中文履歷頁（`/resume-zh`）
+- `area:resume-en` - 英文履歷頁（首頁 `/`）
+- `area:about` - 關於頁
+- `area:ai-chat` - AI Chat
+- `area:ai-dictionary` - AI Dictionary
+- `area:ai-analyzer` - AI Analyzer
+- `area:time-tracker` - 時間紀錄
+- `area:site` - 全站共用：導覽列、頁尾、設定檔、SEO
+
 ### 工作量 Labels（可選）
 
 - `effort:1-small` - 🕐 1-2 小時
@@ -98,7 +111,7 @@ ai_context: |
 
 - 確認優先級，加上 `p0-p3` label
 - 加上類型 label（`bug`, `enhancement`, 等）
-- 加上範圍 label（`scope:frontend`, 等）
+- 加上範圍 label（`scope:frontend`, 等）與功能 label（`area:about`, 等）
 - 評估工作量（可選）
 - 移除 `status:needs-triage`，加上 `status:ready`
 
