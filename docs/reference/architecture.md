@@ -81,7 +81,7 @@ my-website/
 
 **執行環境與框架：**
 
-- **Next.js**：15.4.7（App Router、RSC、SSG）
+- **Next.js**：16.5.3（App Router、RSC、SSG）
 - **React**：19.0.0（Server Components、hooks）
 - **TypeScript**：5.9.3（strict mode）
 - **Node.js**：>= 20.x
