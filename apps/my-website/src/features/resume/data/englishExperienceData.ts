@@ -89,7 +89,7 @@ export const englishExperiences: Experience[] = [
           },
           {
             title: "AI Chat",
-            description: "Switches between models such as Gemini and GPT-OSS, with streaming responses.",
+            description: "Switches between multiple AI models, including Gemini, with streaming responses.",
           },
         ],
       },
