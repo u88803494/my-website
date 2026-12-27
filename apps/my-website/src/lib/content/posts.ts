@@ -1,5 +1,5 @@
 // Value import uses the "@velite/*" tsconfig path alias (not the
-// "#site/content" subpath import) because Turbopack (Next.js 16.1.1) fails
+// "#site/content" subpath import) because Turbopack (seen in Next.js 16.1.1) fails
 // to resolve package.json "imports" field entries at runtime, silently
 // producing `undefined` for the module. "@velite/*" avoids the "#"-prefixed
 // specifier entirely, going through the same resolver-alias mechanism that
