@@ -30,10 +30,6 @@ export async function GET() {
       configured: Boolean(env.GROQ_API_KEY),
       modelCount: AI_MODELS.filter((m) => m.provider === "groq").length,
     },
-    mistral: {
-      configured: Boolean(env.MISTRAL_API_KEY),
-      modelCount: AI_MODELS.filter((m) => m.provider === "mistral").length,
-    },
   };
 
   const configuredProviders = Object.values(providers).filter((p) => p.configured);

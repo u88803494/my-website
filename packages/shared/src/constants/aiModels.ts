@@ -1,32 +1,27 @@
-// Legacy constants (for backwards compatibility)
+export const GEMINI_3_5_FLASH_LITE = "gemini-3.5-flash-lite";
 export const GEMINI_3_1_FLASH_LITE = "gemini-3.1-flash-lite";
 export const GEMINI_2_5_FLASH_LITE = "gemini-2.5-flash-lite";
-export const GEMINI_2_5_PRO = "gemini-2.5-pro";
-export const GEMINI_2_5_FLASH = "gemini-2.5-flash";
 
 export const DICTIONARY_GEMINI_FALLBACK_MODELS = [
+  GEMINI_3_5_FLASH_LITE,
   GEMINI_3_1_FLASH_LITE,
   GEMINI_2_5_FLASH_LITE,
-  GEMINI_2_5_FLASH,
 ] as const;
 
 // AI Chat Model Configuration
-// Last updated: 2026-08-21
+// Last updated: 2026-12-25
 // References:
 // - Groq: https://console.groq.com/docs/models
 // - Google: https://ai.google.dev/gemini-api/docs/pricing
-// - Mistral: https://docs.mistral.ai/models
 export const AI_MODEL_IDS = [
-  "gemini-3.7-flash",
   "gemini-3.5-flash-lite",
+  "gemini-4-hydrogen",
   "gpt-oss-120b",
   "gpt-oss-20b",
-  "mistral-large",
-  "mistral-medium",
 ] as const;
 
 export type AIModelId = (typeof AI_MODEL_IDS)[number];
-export type AIModelProvider = "google" | "groq" | "mistral";
+export type AIModelProvider = "google" | "groq";
 
 export interface AIModelInfo {
   id: AIModelId;
@@ -38,18 +33,18 @@ export interface AIModelInfo {
 
 export const AI_MODELS: AIModelInfo[] = [
   {
-    id: "gemini-3.7-flash",
-    name: "Gemini 3.7 Flash",
-    provider: "google",
-    description: "Google 最新旗艦 Flash 模型，速度與推理能力兼具",
-    apiName: "gemini-3.7-flash",
-  },
-  {
     id: "gemini-3.5-flash-lite",
     name: "Gemini 3.5 Flash-Lite",
     provider: "google",
-    description: "最新輕量模型，適合高頻率簡單任務",
-    apiName: "gemini-3.5-flash-lite",
+    description: "回應快速穩定，適合日常問答",
+    apiName: GEMINI_3_5_FLASH_LITE,
+  },
+  {
+    id: "gemini-4-hydrogen",
+    name: "Gemini 4 Hydrogen",
+    provider: "google",
+    description: "回答較完整，等待較久，每日次數有限",
+    apiName: "gemini-4-hydrogen",
   },
   {
     id: "gpt-oss-120b",
@@ -65,30 +60,20 @@ export const AI_MODELS: AIModelInfo[] = [
     description: "OpenAI 開權重輕量模型，速度快",
     apiName: "openai/gpt-oss-20b",
   },
-  {
-    id: "mistral-large",
-    name: "Mistral Large",
-    provider: "mistral",
-    description: "開源旗艦模型，推理能力強",
-    apiName: "mistral-large-latest",
-  },
-  {
-    id: "mistral-medium",
-    name: "Mistral Medium 3.5",
-    provider: "mistral",
-    description: "新一代主力模型，針對 Agentic 與程式碼場景優化",
-    apiName: "mistral-medium-latest",
-  },
-] as const;
+];
 
-export const DEFAULT_MODEL_ID: AIModelId = "gpt-oss-20b";
+// Free quotas are shared by all visitors. On 2026-12-25 the daily limits were:
+// Gemini 3.5 Flash-Lite 500, GPT-OSS 100 per model, Gemini 4 Hydrogen 20
+export const DEFAULT_MODEL_ID: AIModelId = "gemini-3.5-flash-lite";
 
 // Helper functions
 export const getModelById = (id: string): AIModelInfo | undefined => {
   return AI_MODELS.find((model) => model.id === id);
 };
 
-export const getModelsByProvider = (provider: AIModelProvider): AIModelInfo[] => {
+export const getModelsByProvider = (
+  provider: AIModelProvider,
+): AIModelInfo[] => {
   return AI_MODELS.filter((model) => model.provider === provider);
 };
 

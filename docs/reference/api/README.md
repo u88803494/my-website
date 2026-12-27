@@ -147,7 +147,6 @@ API 功能所需的環境變數：
 ```bash
 GEMINI_API_KEY=your_key_here   # AI 功能必填
 GROQ_API_KEY=your_key_here     # Groq 模型 (選用)
-MISTRAL_API_KEY=your_key_here  # Mistral 模型 (選用)
 NODE_ENV=development           # 環境模式
 ```
 

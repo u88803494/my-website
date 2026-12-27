@@ -32,5 +32,6 @@ apps/my-website/scripts/medium-to-mdx/__tests__/__snapshots__/
 apps/my-website/scripts/medium-to-mdx/__tests__/fixtures/
 
 # Auto-generated
+pnpm-lock.yaml
 apps/my-website/.velite/
 CONVERSION_CHECKLIST.md

@@ -27,7 +27,7 @@ export const UI_STRINGS = {
   modelSelectorPlaceholder: "選擇模型",
 
   // Errors
-  quotaErrorSuggestion: "建議使用 Groq 或 Mistral 系列模型",
+  quotaErrorSuggestion: "建議改用另一家的模型（Gemini 或 GPT-OSS）",
   markdownErrorFallback: "無法渲染內容",
 
   // Accessibility (ARIA labels)

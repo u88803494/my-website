@@ -10,7 +10,6 @@ export const env = createEnv({
     // AI Provider API Keys
     GEMINI_API_KEY: z.string().min(1, "GEMINI_API_KEY is required"),
     GROQ_API_KEY: z.string().optional(),
-    MISTRAL_API_KEY: z.string().optional(),
 
     // Runtime
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -32,7 +31,6 @@ export const env = createEnv({
     // Server
     GEMINI_API_KEY: process.env.GEMINI_API_KEY,
     GROQ_API_KEY: process.env.GROQ_API_KEY,
-    MISTRAL_API_KEY: process.env.MISTRAL_API_KEY,
     NODE_ENV: process.env.NODE_ENV,
   },
 
