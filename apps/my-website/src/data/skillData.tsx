@@ -2,6 +2,7 @@ import { type ComponentType, type ReactNode, type SVGProps } from "react";
 import {
   SiClaude,
   SiExpress,
+  SiGithubactions,
   SiGitlab,
   SiGooglegemini,
   SiMongodb,
@@ -9,11 +10,11 @@ import {
   SiReact,
   SiReactquery,
   SiRedux,
-  SiSupabase,
   SiTailwindcss,
   SiTurborepo,
   SiTypescript,
   SiVercel,
+  SiVitest,
 } from "react-icons/si";
 import { TbMessageChatbot } from "react-icons/tb";
 
@@ -59,7 +60,6 @@ export const skillData: SkillCategory[] = [
     skills: [
       { icon: icon(SiExpress), name: "Node.js / Express" },
       { icon: icon(SiMongodb), name: "MongoDB" },
-      { icon: icon(SiSupabase), name: "Supabase" },
     ],
     title: "後端",
   },
@@ -69,6 +69,8 @@ export const skillData: SkillCategory[] = [
       { icon: icon(SiTurborepo), name: "Nx / Turborepo (Monorepo)" },
       { icon: icon(SiTailwindcss), name: "Tailwind CSS" },
       { icon: icon(SiGitlab), name: "GitLab CI/CD" },
+      { icon: icon(SiGithubactions), name: "GitHub Actions" },
+      { icon: icon(SiVitest), name: "Vitest" },
       { icon: icon(SiClaude), name: "Claude Code" },
     ],
     title: "工具與流程",
