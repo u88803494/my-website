@@ -41,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- Mistral models from AI Chat. Codestral went first, ahead of its shutdown on 2026-12-31 (#169, #191)
+- Mistral models and Gemini 3.7 Flash from AI Chat. Codestral went first, ahead of its shutdown on 2026-12-31. The others no longer answered when tested on the live site (#169, #191)
 - Shadcn UI from the listed tech stack, because the site does not use it (#190)
 
 ## 2026-11
