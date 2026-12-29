@@ -116,11 +116,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Upgraded to Next.js 16 (#61)
+- Upgraded to Next.js 16 and React 19.2.3, to fix known security issues (#61)
 
 ### Fixed
 
-- "No QueryClient set" errors, by using one React and React Query version across the monorepo. This also fixed known React security issues (#61)
+- "No QueryClient set" errors, by using one React and React Query version across the monorepo (#61)
 
 ## 2025-11
 
