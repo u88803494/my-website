@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-> Entries from August 2025 onwards were filled in with AI on 2026-12-29, using merged pull requests, commits and ADRs. They are grouped by the month a change reached `main` (Taiwan time), newest first. Reasons are only given where the repo records them.
+> Entries from August 2025 onwards were filled in with AI on 2026-12-29 and 2026-12-30, using merged pull requests, commits and ADRs. They are grouped by the month a change reached `main` (Taiwan time), newest first. Reasons are only given where there is a record of them.
 
 ## 2026-12
 
@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The AI Analyzer prompt is built on the server instead of in the browser (#189)
 - `/projects` redirects to the projects section on the homepage, because the page was only a placeholder (#164)
 - Pushes to `main` are blocked by a git hook, so every change goes through a pull request (#178)
-- Pull requests have a template, `area:*` labels and a fixed five-line description (#180, #193)
+- Pull requests have a template, `area:*` labels and a fixed five-line description, to settle what every description should say (#180, #193)
 - Blog posts no longer count towards GitHub's language statistics (#183)
 
 ### Fixed
@@ -132,7 +132,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- React Query 5.84.1, which fixes a bug that blocked static generation. See [ADR 001](../../docs/adr/001-react-query-ssg-pattern.md) (#45)
+- The October dependency upgrade went back in, with React Query 5.84.1, which fixes a bug that blocked static generation. See [ADR 001](../../docs/adr/001-react-query-ssg-pattern.md) (#45)
 - Docs reorganised with the Diataxis framework (#52)
 - The full AI Dictionary moved to its own repo, and this site keeps a demo version (#55)
 
@@ -146,7 +146,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Blog, AI Dictionary, AI Analyzer and shared code split into packages (#29)
 - The blog page loads its first posts on the server and is built as a static page (#42)
-- A large dependency upgrade was merged and then reverted on the same day (#39)
+- A large dependency upgrade was merged and then reverted on the same day, because static generation of the React Query pages failed with it (#39, #41)
 
 ### Fixed
 
