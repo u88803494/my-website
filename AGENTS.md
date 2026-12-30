@@ -214,6 +214,7 @@ ComponentName/
     4. What to do after merging, such as a separate deployment.
     5. The issue: `Closes #123` closes it on merge; repeat `Closes` for each issue. For a follow-up, name the earlier PR.
   - **Labels**: add every `area:*` label the PR touches. Resume changes use `area:resume-zh`, `area:resume-en`, or both. Use `scope:blog` for the blog and `scope:devops` for CI, deployment, and tooling. Label issues the same way.
+- **Changelog**: Add one line to `apps/my-website/CHANGELOG.md` for every change, whether it goes through a PR or straight to `main`. Put it under the current month and the matching heading (Added, Changed, Fixed, Removed), say what changed, and give the reason only when the repo records it. This repository is public, so leave out private details and conversations.
 - **No Direct Pushes to main**: Never push directly to `main`. Push a branch and open a PR; the owner merges it on GitHub. The `.husky/pre-push` hook rejects pushes to `main`/`master`.
 
 ## Environment Variables
