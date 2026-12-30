@@ -77,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Decided to self-host the blog with MDX and Velite, after looking into Sanity first. See [ADR 007](../../docs/adr/007-self-hosted-blog.md) (#112)
 - Homepage title, introduction and SEO metadata rewritten (#99)
 - AI Chat model list replaced after testing, because several older models were no longer available (#102)
+- The Arisan role on both resumes gained an achievement about end-to-end feature work, because the Full-Stack title was backed only by frontend items (#100)
 
 ### Fixed
 
@@ -135,6 +136,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The October dependency upgrade went back in, with React Query 5.84.1, which fixes a bug that blocked static generation. See [ADR 001](../../docs/adr/001-react-query-ssg-pattern.md) (#45)
 - Docs reorganised with the Diataxis framework (#52)
 - The full AI Dictionary moved to its own repo, and this site keeps a demo version (#55)
+
+### Removed
+
+- Old Qwen and Warp config files, replaced by `AGENTS.md`
 
 ## 2025-10
 
